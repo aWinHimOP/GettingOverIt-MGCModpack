@@ -1,12 +1,12 @@
 {
-  "version": "1.28.0-beta.3",
-  "build": 117,
-  "createdAt": "2026-12-01 19:24:39",
+  "version": "1.28.0-beta.4",
+  "build": 118,
+  "createdAt": "2026-12-01 19:46:31",
   "generatedBy": "mgcpush (lock v1)",
   "components": {
-    "loader": "1.28.0-beta.3",
+    "loader": "1.28.0-beta.4",
     "mod": "1.2.18",
-    "map": "1.0.0",
+    "map": "?",
     "bundles": "5"
   },
   "files": [
