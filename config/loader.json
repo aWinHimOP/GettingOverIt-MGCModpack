@@ -2,7 +2,8 @@
   "version": 1,
   "syncSkipPrefixes": [
     "mod/",
-    "map/"
+    "map/",
+    "bundles/"
   ],
-  "note": "syncSkipPrefixes：启动时版本同步整段跳过的路径前缀。mod/ 和 map/ 是游戏内按需下载的内容（MGCModpack.dll 的 ModpackDownloader 负责）；picture/（海报图/图标/面板底图）故意不排除：2026-11-14 用户要求改回由 loader 在加载页统一同步，避免进游戏后还缺图。改完这个文件不用重发 DLL。"
+  "note": "syncSkipPrefixes：启动时版本同步整段跳过的路径前缀。mod/ 和 map/ 是游戏内按需下载的内容（MGCModpack.dll 的 ModpackDownloader 负责）；bundles/ 由 BundleSync 按站点根 bundle/ 清单同步——release 归档里的 bundle 可能比站点根旧，ReleaseSync 再碰一次会和 assets 段哈希打架，导致每次启动重复下载；picture/ 故意不排除：2026-11-14 用户要求改回由 loader 在加载页统一同步，避免进游戏后还缺图。改完这个文件不用重发 DLL。"
 }
