@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 683,
-  "generatedAt": "2026-12-01T19:08:49",
+  "rev": 684,
+  "generatedAt": "2026-12-01T19:26:25",
   "channels": {
     "stable": {
       "label": "正式",
@@ -12,7 +12,6 @@
       "release": "1.28.0-beta.3(113)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.3(113)",
-        "map:MGCModpack": "1.0.0",
         "mod:MGCModpack": "1.2.18"
       }
     },
@@ -29,7 +28,6 @@
       "release": "1.28.0-beta.3(117)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.3(117)",
-        "map:MGCModpack": "1.0.0",
         "mod:MGCModpack": "1.2.18"
       }
     }
@@ -158,23 +156,6 @@
       "description": "MGCMopdack默认的Mod整合包，集合了大部分常见Mod"
     },
     {
-      "id": "map:MGCModpack",
-      "kind": "map",
-      "name": "MGCMappack",
-      "category": "official",
-      "versions": [
-        {
-          "version": "1.0.0",
-          "file": "map/official/MGCModpack.mappack",
-          "sha256": "d6e42b54394fbf13dc29d7db2b33706b84cbed23ac4c63f40be0ed5cffcba8f5",
-          "size": 40086493,
-          "category": "official"
-        }
-      ],
-      "author": "Various Map Developer",
-      "description": "MGCMopdack内置的Map整合包，集合了大部分常见Map"
-    },
-    {
       "id": "loader:MGCModpack",
       "kind": "loader",
       "name": "MGCModpack",
@@ -284,7 +265,7 @@
       "build": 117,
       "note": "从 1.28.0-beta.3(116) 全量复制，替换 1 个文件",
       "createdAt": "2026-12-01T19:08:16",
-      "totalSize": 45002126,
+      "totalSize": 4915468,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -337,11 +318,6 @@
           "size": 801280
         },
         {
-          "path": "map/MGCModpack.mappack",
-          "sha256": "d6e42b54394fbf13dc29d7db2b33706b84cbed23ac4c63f40be0ed5cffcba8f5",
-          "size": 40086493
-        },
-        {
           "path": "mod/MGCModpack.modpack",
           "sha256": "02a378a5f3c0f2548c0d42abec339dfcba6790898d6f3a5a31dc847ab6dd6dac",
           "size": 143260
@@ -363,8 +339,8 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "0c336aa7541017f7264c92f77ebbd58f1f98d3ea4f5a25b89095fa1de9913748",
-          "size": 2807
+          "sha256": "e5735d06a5f4ab85a8765cef9e4f792ff801af69243c957c6519e2610a5f9bc4",
+          "size": 2642
         }
       ]
     },
@@ -374,7 +350,7 @@
       "build": 113,
       "note": "从 1.28.0-beta.3(112) 全量复制，替换 2 个文件",
       "createdAt": "2026-11-24T02:32:58",
-      "totalSize": 44997518,
+      "totalSize": 4910860,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -427,11 +403,6 @@
           "size": 796672
         },
         {
-          "path": "map/MGCModpack.mappack",
-          "sha256": "d6e42b54394fbf13dc29d7db2b33706b84cbed23ac4c63f40be0ed5cffcba8f5",
-          "size": 40086493
-        },
-        {
           "path": "mod/MGCModpack.modpack",
           "sha256": "02a378a5f3c0f2548c0d42abec339dfcba6790898d6f3a5a31dc847ab6dd6dac",
           "size": 143260
@@ -453,8 +424,8 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "0065328f6a58f5171f1c01b5d4a6550f51b4a6a47f3849a796567d7f03619b80",
-          "size": 2807
+          "sha256": "369aa44900838659ee09178ee05c80b38ee290638f08ca9ba7b6469ffceb1292",
+          "size": 2642
         }
       ]
     }
