@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 682,
-  "generatedAt": "2026-12-01T18:41:31",
+  "rev": 683,
+  "generatedAt": "2026-12-01T19:08:49",
   "channels": {
     "stable": {
       "label": "正式",
@@ -26,9 +26,9 @@
           "14fd08c4b94dd59264a2d5eac7e6a28c"
         ]
       },
-      "release": "1.28.0-beta.3(116)",
+      "release": "1.28.0-beta.3(117)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.3(116)",
+        "loader:MGCModpack": "1.28.0-beta.3(117)",
         "map:MGCModpack": "1.0.0",
         "mod:MGCModpack": "1.2.18"
       }
@@ -180,9 +180,9 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.3(116)",
-          "file": "releases/1.28.0-beta.3(116)/dll/MGCModpack.dll",
-          "sha256": "5cbf582d6afdf742c1c97992a16323bf79e79cc1155e913d2b1334013c82fd8b",
+          "version": "1.28.0-beta.3(117)",
+          "file": "releases/1.28.0-beta.3(117)/dll/MGCModpack.dll",
+          "sha256": "eb20c5071cc339a6d025dd4b3cfe2d15aff7c04a59cb16353092520d5ed4382b",
           "size": 801280
         },
         {
@@ -279,11 +279,11 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.3(116)",
+      "id": "1.28.0-beta.3(117)",
       "version": "1.28.0-beta.3",
-      "build": 116,
-      "note": "从 1.28.0-beta.3(115) 全量复制，替换 1 个文件",
-      "createdAt": "2026-12-01T18:40:55",
+      "build": 117,
+      "note": "从 1.28.0-beta.3(116) 全量复制，替换 1 个文件",
+      "createdAt": "2026-12-01T19:08:16",
       "totalSize": 45002126,
       "files": [
         {
@@ -333,7 +333,7 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "5cbf582d6afdf742c1c97992a16323bf79e79cc1155e913d2b1334013c82fd8b",
+          "sha256": "eb20c5071cc339a6d025dd4b3cfe2d15aff7c04a59cb16353092520d5ed4382b",
           "size": 801280
         },
         {
@@ -363,7 +363,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "b873c7e7ca337dd25b15a2362e11f30b7e5967a58d816b3c0850967b9854998f",
+          "sha256": "0c336aa7541017f7264c92f77ebbd58f1f98d3ea4f5a25b89095fa1de9913748",
           "size": 2807
         }
       ]
