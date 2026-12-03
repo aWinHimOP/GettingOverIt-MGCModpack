@@ -88,20 +88,31 @@
     width: 22px; flex: 0 0 22px; text-align: center; cursor: pointer;
     color: var(--text-muted); font-size: 10px; user-select: none;
     line-height: 1; padding: 6px 0;
+    transition: color .2s ease, transform .28s cubic-bezier(.4,0,.2,1);
+    transform-origin: center;
   }
   #nav .twisty:hover { color: var(--accent); }
-  #nav .subnav { display: none; padding: 2px 0 6px; }
-  #nav .subnav.open { display: block; }
+  #nav .twisty.open { transform: rotate(90deg); color: var(--accent); }
+  /* 用 max-height + opacity 做展开/收起动画（display:none 无法过渡） */
+  #nav .subnav {
+    max-height: 0; opacity: 0; overflow: hidden;
+    transition: max-height .32s cubic-bezier(.4,0,.2,1), opacity .22s ease;
+  }
+  #nav .subnav.open { max-height: 2400px; opacity: 1; }
   #nav .subnav a {
+    display: block;
     padding: 4px 20px 4px 42px; font-size: 12.5px; color: var(--text-muted);
     border-left: 3px solid transparent; line-height: 1.45;
+    transition: background .16s ease, color .16s ease, transform .16s ease;
   }
   #nav .subnav a.lvl3 { padding-left: 54px; font-size: 12px; }
-  #nav .subnav a:hover { background: #eaeaea; color: var(--text); }
+  #nav .subnav a:hover { background: #eaeaea; color: var(--text); transform: translateX(2px); }
   #nav .subnav a.sub-active {
     color: var(--link); border-left-color: var(--accent);
     background: var(--active); font-weight: 600;
   }
+  /* 文档项激活态的左侧强调条平滑过渡 */
+  #nav a[data-doc] { transition: background .18s ease, color .18s ease, border-color .18s ease; }
   #sidebar footer {
     padding: 10px 20px;
     border-top: 1px solid var(--border);
@@ -468,24 +479,53 @@
     }
   })();
 
+  // 展开一个文档的二级目录，同时收起其他所有（手风琴：任何时刻只有一个展开）
+  function openOnly(file) {
+    var subs = nav.querySelectorAll('.subnav');
+    for (var i = 0; i < subs.length; i++) {
+      var s = subs[i];
+      var f = s.getAttribute('data-sub');
+      var isTarget = (f === file);
+      if (s.classList.contains('open') !== isTarget) {
+        if (isTarget) s.classList.add('open'); else s.classList.remove('open');
+        var tw = nav.querySelector('[data-twist="' + f + '"]');
+        if (tw) {
+          if (isTarget) tw.classList.add('open'); else tw.classList.remove('open');
+        }
+        expanded[f] = isTarget;
+      }
+    }
+  }
+
+  // 收起某文档（点箭头时用）
+  function toggleSub(file) {
+    var sub = nav.querySelector('[data-sub="' + file + '"]');
+    if (!sub) return;
+    var willOpen = !sub.classList.contains('open');
+    if (willOpen) {
+      openOnly(file);                       // 展开它、收起其他
+      ensureHeadings(file, function () { renderSubnav(file, sub); });
+    } else {
+      sub.classList.remove('open');
+      var tw = nav.querySelector('[data-twist="' + file + '"]');
+      if (tw) tw.classList.remove('open');
+      expanded[file] = false;
+    }
+  }
+
   function setActive(file) {
     var links = nav.querySelectorAll('a[data-doc]');
     for (var j = 0; j < links.length; j++) {
       if (links[j].getAttribute('data-doc') === file) links[j].classList.add('active');
       else links[j].classList.remove('active');
     }
-    // 当前文档的二级目录自动展开
+    // 只展开当前激活文档的二级目录
+    openOnly(file);
     var sub = nav.querySelector('[data-sub="' + file + '"]');
-    if (sub) {
-      expanded[file] = true;
-      sub.classList.add('open');
-      var tw = nav.querySelector('[data-twist="' + file + '"]');
-      if (tw) tw.textContent = '▾';
-      if (!headingCache[file]) {
-        ensureHeadings(file, function () { renderSubnav(file, sub); });
-      } else {
-        renderSubnav(file, sub);
-      }
+    if (sub && !headingCache[file]) {
+      ensureHeadings(file, function () { renderSubnav(file, sub); });
+    } else if (sub) {
+      renderSubnav(file, sub);
     }
   }
 
@@ -558,16 +598,7 @@
   nav.addEventListener('click', function (e) {
     var tw = e.target.closest('[data-twist]');
     if (tw) {
-      var f = tw.getAttribute('data-twist');
-      var sub = nav.querySelector('[data-sub="' + f + '"]');
-      if (!sub) return;
-      var willOpen = !sub.classList.contains('open');
-      if (willOpen) {
-        ensureHeadings(f, function () { renderSubnav(f, sub); });
-        sub.classList.add('open'); tw.textContent = '▾'; expanded[f] = true;
-      } else {
-        sub.classList.remove('open'); tw.textContent = '▸'; expanded[f] = false;
-      }
+      toggleSub(tw.getAttribute('data-twist'));
       return;
     }
     var sub = e.target.closest('a[data-subdoc]');
