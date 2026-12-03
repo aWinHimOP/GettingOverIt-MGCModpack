@@ -10,6 +10,20 @@
 - 字段大多是 Unity 序列化字段（`public`），运行时可通过引用直接读写，但**改游戏对象状态可能导致存档/成绩异常**，谨慎。
 -  freezing layer：游戏本体改动要重打 APK，走热更推不上去。
 
+## 目录
+
+- [1. References 全局引用](#1-goigameapireferences-全局引用入口最常用) — 拿 Player/Canvas/Narrator/PlayerControl/Saviour 等
+- [2. MGCBridge 插桩桥](#2-goigameapimgcbridge-插桩桥) — 框架与游戏的底层通道
+- [3. Narrator 计时/对话/样条](#3-narrator-计时-对话-山体样条) — 计时数据源 `timePlayedThisGame`
+- [4. PlayerControl 输入/灵敏度](#4-playercontrol-玩家输入-灵敏度) — 灵敏度/输入/锤子
+- [5. Saviour / SaveState 存档](#5-saviour-savestate-存档) — 读写存档快照
+- [6. 相机/姿态/场景](#6-相机-姿态-场景) — `CameraControl` / `PoseControl` / `ScreenFader` / `GravityControl`
+- [7. 碰撞/物理](#7-碰撞-物理) — `HammerCollisions` / `IndexedCollision` / 地面碰撞
+- [8. 其他游戏类](#8-其他游戏类按需查) — 设置/对话/进度/卡住/场景物件/触发器/背景/录屏
+- [9. 附录：完整类型签名索引](#9-附录完整类型签名索引) — 261 个类型逐类签名
+
+> 附录里还有大量第三方类型（`FogVolume*`、`I2.*`、`DigitalOpus.MB.*`、`Noodle.*`、`TapticPlugin.*` 等）——与 mod 开发基本无关，只在附录备查。
+
 ---
 
 ## 1. GOI.GameAPI.References —— 全局引用入口（最常用）
@@ -167,16 +181,70 @@ s.ResetPlayerButNotDialogue();        // 重置玩家（保留对话）
 
 ## 8. 其他游戏类（按需查）
 
-| 类 | 用途 |
+按用途细分，全部来自附录的真实签名。字段多为 Unity 序列化字段，运行时可读；**改它们可能影响存档/成绩**。
+
+### 设置与对话
+
+| 类 | 用途与关键成员 |
 |---|---|
-| `SettingsManager` | 游戏设置菜单（音量/灵敏度/语言 Toggle/Slider 字段） |
-| `DialogLine` / `Narrator.DialogBit` | 对话行（样条位置 + 字幕 + 音频） |
-| `ProgressMeter` | 进度条 |
-| `StuckDetector` | 卡住检测 |
-| `Teleporter` / `CraneMove` / `BatControl` / `BatGen` | 场景物件行为 |
-| `CustomTrigger` / `RestartOnContact` / `OpenGift` | 触发器 |
-| `Parallax` / `FogControl` / `ConformBackground` | 背景/雾 |
-| `ReplayKitManager` | 录屏（平台相关） |
+| `SettingsManager` | 游戏设置菜单（音量/灵敏度/语言的 Toggle/Slider 字段），`References.SettingsManager` 拿引用 |
+| `DialogLine` | 对话行组件 |
+| `Narrator.DialogBit` | 一条对话数据（样条位置 + 字幕 + 音频），`Narrator.SayDialog(DialogBit)` 播放 |
+| `FillTextWithFPS` | 游戏内 FPS 文本填充（性能监控 mod 参考） |
+
+### 进度与判定
+
+| 类 | 用途与关键成员 |
+|---|---|
+| `ProgressMeter` | 进度条（山体进度） |
+| `StuckDetector` | 卡住检测（长时间无进展判定） |
+| `GravityControl` | 见 [§6](#6-相机-姿态-场景)；`Win(WinTime)` 是通关判定入口，`winVerified` 标志 |
+| `ReplayKitManager` | 录屏（平台相关，一般不用） |
+
+### 场景物件行为
+
+| 类 | 用途与关键成员 |
+|---|---|
+| `Teleporter` | 传送点 |
+| `CraneMove` | 吊车移动 |
+| `BatControl` / `BatGen` | 蝙蝠行为/生成（`mainCam` / `batPrefab` / `batCam`） |
+| `ExplorationCamera` | 探索模式相机 |
+| `FakeCursor` | 假光标（触摸可视化参考） |
+| `AnimCallbacks` | 开场动画回调，`EndIntroAnim()` |
+
+### 触发器与碰撞相关
+
+| 类 | 用途与关键成员 |
+|---|---|
+| `CustomTrigger` | 自定义触发器（进入区域触发） |
+| `RestartOnContact` | 触碰重开 |
+| `OpenGift` | 开礼盒 |
+| `CustomGroundCol` | 自定义地面碰撞（见 [§7](#7-碰撞-物理)） |
+| `CustomHitSound` / `CustomHitSoundProvider` | 自定义命中音效 |
+| `CustomScriptSupport` / `CustomScriptSupportManager` | 自定义脚本支持（地图自定义逻辑） |
+
+### 背景 / 视觉
+
+| 类 | 用途与关键成员 |
+|---|---|
+| `Parallax` | 视差背景 |
+| `FogControl` | 雾效控制（地图可配 `Fog` / `Farplane`） |
+| `ConformBackground` / `ConformTerrain` | 背景/地形贴合 |
+| `ColorSet` | 颜色集（`sun / sky / fog / exposure / saturation / contrast`） |
+| `ColorAnimation` | 颜色动画（`_ColorSpeed`） |
+| `EnableDepthInForwardCamera` | 相机深度（渲染相关） |
+
+### 工具类
+
+| 类 | 用途与关键成员 |
+|---|---|
+| `ComponentHelper` | `Instance` / `player` / `cursor` / `camera`；`EnsureInstance()` / `Teleport(location)` |
+| `CheatDragControl` / `CheatDragRuntime` | 拖拽调试（`Power` / `isDragging`） |
+| `DebugPanel` / `DebugSpawn` | 游戏调试面板 / 生成点 |
+| `FindLarge` | 大型物体查找 |
+| `BatGen` / `BatControl` | 见上 |
+
+> 完整的 261 个类型（含上面未列的第三方类）逐类签名见[附录](#9-附录完整类型签名索引)。
 
 ---
 

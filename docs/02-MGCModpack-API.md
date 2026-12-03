@@ -5,60 +5,83 @@
 
 ## 阅读方式
 
-- 上半部分是**按功能分组的导览**：讲最常用的类型、调用示例、坑。
+- 上半部分是**按功能分组的导览**：每个具体类型一条，写清它是什么、什么时候用、关键 API 和坑。
 - 末尾[附录 A](#附录-a完整类型签名索引)是**完整签名索引**：167 个类型逐类列出字段/属性/方法，查某个方法到底叫什么、几个参数时看这里。
 - 所有 `public static` 方法可以直接调；`protected` 方法只在 `ModBase` 子类里能调（见 [04](04-Mod开发契约.md)）。
+- 想按名字反查类型，用附录的 `### 类型名` 标题；想按用途找，用下面的目录。
 
 ---
 
 ## 目录
 
-- [核心入口](#核心入口)
-- [日志 DebugLogger / Logging](#日志)
-- [Mod 系统](#mod-系统)
-- [快捷键 Shortcuts](#快捷键)
-- [Hook 系统](#hook-系统)
-- [存储 MGCStorage](#存储)
-- [分段计时 Timer](#分段计时)
-- [地图系统 MapSystem](#地图系统)
-- [UI 与主题](#ui-与主题)
-- [Managers](#managers)
-- [服务与工具 Services / Utils](#服务与工具)
+- [一、核心入口](#核心入口)
+  - [MGCInitializer](#mgcinitializer) · [MGCConfig](#mgcconfig) · [MGCState](#mgcstate) · [MGCSelfTestRunner](#mgcselftestrunner)
+- [二、日志](#日志)
+  - [DebugLogger](#debuglogger) · [Logging 命名空间](#logging-命名空间) · [LogEntry / LogRegistry / LogCategoryInfo](#logentry-logregistry-logcategoryinfo) · [UnityLogHook](#unityloghook) · [XmlDiag](#xmldiag)
+- [三、Mod 系统](#mod-系统)
+  - [IMod / ModBase](#imod-modbase) · [ModHelper](#modhelper) · [ModManager](#modmanager) · [ModAction / ModActionRegistry](#modaction-modactionregistry) · [ModActionGate](#modactiongate) · [ModpackManager / ModpackConfig / ModpackDownloader](#modpackmanager-modpackconfig-modpackdownloader) · [ModpackEncryption](#modpackencryption) · [PackSource / CommunitySource / NetdiskSource](#packsource-communitysource-netdisksource)
+- [四、快捷键](#快捷键)
+  - [ShortcutManager](#shortcutmanager) · [ModShortcutHandle](#modshortcuthandle) · [ShortcutItem / ShortcutLayout / ShortcutStorage](#shortcutitem-shortcutlayout-shortcutstorage) · [ShortcutCatalog / ShortcutActionInfo](#shortcutcatalog-shortcutactioninfo) · [ShortcutOverlay / ShortcutButtonView / ShortcutEditor](#shortcutoverlay-shortcutbuttonview-shortcuteditor) · [ShortcutUIKit](#shortcutuikit)
+- [五、Hook 系统](#hook-系统)
+  - [HookBus](#hookbus) · [HookSites](#hooksites) · [HookContext / HookHandler](#hookcontext-hookhandler) · [FastReflect](#fastreflect) · [GameHookBridge](#gamehookbridge)
+- [六、存储](#存储)
+  - [MGCStorage](#mgcstorage)
+- [七、分段计时](#分段计时)
+  - [SegmentTimerManager](#segmenttimermanager) · [SegmentTimerData / SegmentProgress](#segmenttimerdata-segmentprogress) · [BestRecords / RunRecord / SegmentTimerStorage](#bestrecords-runrecord-segmenttimerstorage) · [RunSplitsSnapshot / RunSplitsArchive](#runsplitssnapshot-runsplitsarchive) · [ISegmentProvider](#isegmentprovider) · [SplitsTimerView](#splitstimerview)
+- [八、地图系统](#地图系统)
+  - [IMap / MapBase / MapConfig](#imap-mapbase-mapconfig) · [MapManager](#mapmanager) · [ExternalMap / FolderMap](#externalmap-foldermap) · [MapPackManager](#mappackmanager) · [MappackDownloader](#mappackdownloader) · [LevelImporter 子命名空间](#levelimporter-子命名空间) · [MapLoadScreen](#maploadscreen) · [DefaultMap](#defaultmap)
+- [九、UI 与主题](#ui-与主题)
+  - [ThemeManager](#thememanager) · [UIRegistry](#uiregistry) · [UIInitializer](#uiinitializer) · [ToastStack](#toaststack) · [VersionBadge / RewardBadge / RewardWinLock](#versionbadge-rewardbadge-rewardwinlock) · [UserInfoPanelView / UserInfoManager](#userinfopanelview-userinfomanager) · [新游戏锁](#新游戏锁) · [ShellBinder / UIGraphic](#shellbinder-uigraphic) · [SplitsTableView](#splitstableview) · [MGCWatermark](#mgcwatermark) · [UI 控件库](#ui-控件库)
+- [十、Managers](#managers)
+  - [成绩与统计](#成绩与统计) · [设置与页面](#设置与页面) · [系统服务](#系统服务) · [Diagnostics 子命名空间](#diagnostics-子命名空间)
+- [十一、服务与工具](#服务与工具)
+  - [ConfigService](#configservice) · [AssetBundleLoader](#assetbundleloader) · [IconLoader / ImageCache](#iconloader-imagecache) · [GoldPotFix](#goldpotfix) · [IServices](#iservices) · [MemoryCacheManager](#memorycachemanager)
+  - [Utils 工具](#utils-工具) · [Structure](#structure)
 - [附录 A：完整类型签名索引](#附录-a完整类型签名索引)
 
 ---
 
 ## 核心入口
 
-### `MGC.MGCInitializer`
+### MGCInitializer
 
-启动总入口。mod 开发者一般**不需要**调它（框架自动执行），但要知道它的顺序约束：
+启动总入口（`MonoBehaviour`）。mod 开发者**不需要**调它，框架自动执行。要知道的顺序约束：
 
 - `AutoUpdateManager.Boot()` 必须先于 `UIInitializer.Initialize()`。
-- 它在 UI 初始化后调 `ShortcutManager.Initialize()` 与各 Manager 初始化。
+- UI 初始化后才调 `ShortcutManager.Initialize()` 与各 Manager 初始化。
 
-### `MGC.MGCConfig`
+### MGCConfig
 
 全局配置（版本、频道、白名单等）。常用静态字段：
 
 ```csharp
-string ver = MGCConfig.Version;          // 完整版本，如 1.28.0-beta.4(125)
-string[] wl = MGCConfig.DefaultWhitelistMods;  // 默认白名单 12 项
+string ver = MGCConfig.Version;                    // 完整版本，如 1.28.0-beta.4(125)
+string[] wl = MGCConfig.DefaultWhitelistMods;      // 默认计成绩白名单 12 项
+string type = MGCConfig.VersionType;               // beta / stable
+string panelImg = MGCConfig.PanelImageName;        // 远程面板图
+double alpha = MGCConfig.PanelAlpha;               // 面板透明度
 ```
 
+实例属性：`DisplayVersion` / `RKSWhitelistMods` / `RKSNeutralMods` / `ServerConfigPath` / `ServerMainPanelPath`。
+
 > `Version` 来自加载器写的 `dll/version.txt`（不硬编码）。改版本不要改源码常量。
+> `DefaultWhitelistMods` 与站点 `config/rks.json` 必须同步，改名两边同改。
 
-### `MGC.MGCState`
+### MGCState
 
-暴露给 mod 的全局状态，如 `IsRightHanded`。具体字段见[附录](#附录-a完整类型签名索引)。
+暴露给 mod 的全局状态。目前只有静态字段 `IsRightHanded`（是否左手模式）。字段少但会随版本增加，具体看[附录](#mgcstate)。
+
+### MGCSelfTestRunner
+
+框架自检脚本（MonoBehaviour），仅内部使用，mod 不用。
 
 ---
 
 ## 日志
 
-### `MGC.DebugLogger`（最常用）
+### DebugLogger
 
-环形缓冲 + 分级日志，游戏内调试面板可查看，同时落盘到 `Logs/session_*.log`。
+环形缓冲 + 分级日志，游戏内调试面板可查，同时落盘到 `Logs/session_*.log`。
 
 ```csharp
 DebugLogger.Log("我的mod", "普通信息");
@@ -71,36 +94,44 @@ DebugLogger.LogException("我的mod", ex);
 
 | 方法 | 用途 |
 |---|---|
-| `Log(string msg)` / `Log(string category, string msg)` | 写日志，category 便于筛选 |
-| `Log(LogLevel lv, string category, string msg)` | 带级别 |
-| `LogStack(...)` | 带自定义堆栈 |
-| `LogException(category, msg, ex)` | 异常 + 上下文 |
-| `SetLevelEnabled(LogLevel, bool)` / `IsLevelEnabled` | 级别开关 |
+| `Log(msg)` / `Log(category, msg)` / `Log(level, category, msg)` | 写日志 |
+| `LogStack(...)` / `LogBulk(...)` / `LogException(category, msg, ex)` | 带堆栈 / 批量 / 异常 |
+| `SetLevelEnabled(level, bool)` / `IsLevelEnabled(level)` | 级别开关 |
 | `SetCapacity(int)` | 环形缓冲容量（默认 5000，上限 200000） |
 | `SetRateLimit(perCategoryPerSecond, totalPerSecond)` | 限流，防刷屏 |
 | `Snapshot()` / `GetAt(i)` / `Count` | 读取缓冲 |
 | `SaveToString()` / `SaveToFile(path)` | 导出 |
 
-**坑**：
-- 频繁在 `Update` 里 `Log` 会被限流丢弃；调试用一次性日志或 `LogBulk`。
-- `category` 用 mod 名或固定短标签，别每帧拼接字符串。
-- 后台线程日志默认不开（`LogFromBackgroundThreads=false`），需要时手动打开。
+静态字段：`GeneralCategory=General` / `DefaultCapacity=5000` / `CapacityCeiling=200000` / `CaptureCaller` / `EchoToUnityConsole` / `LogFromBackgroundThreads` / `DedupeWindowSeconds` / `MaxPerCategoryPerSecond` / `MaxPerSecond` / `LogDirectory` / `LastSessionCrashed` / `LastCrashLogPath`。
 
-### `MGC.Logging.*`
+**坑**：频繁在 `Update` 里 `Log` 会被限流丢弃；调试用一次性日志或 `LogBulk`。`category` 用 mod 名固定短标签，别每帧拼字符串。后台线程日志默认不开（`LogFromBackgroundThreads=false`）。
 
-`LogEntry`（单条日志）、`LogRegistry`（分类注册）、`DebugLogView`（游戏内日志面板）、`UnityLogHook`（拦截 Unity 日志）。一般只读，不直接用。
+### Logging 命名空间
 
-### `MGC.XmlDiag`
+`LogLevel`（枚举）、`LogEntry`（单条）、`LogRegistry`（分类注册）、`DebugLogView`（游戏内日志面板）、`UnityLogHook`（拦截 Unity 日志）。一般只读，不直接用。
 
-存档 XML 诊断探针（双重 URL 编码修复相关），见 [03](03-Assembly-CSharp-API.md#5-saviour-savestate-存档)。
+### LogEntry / LogRegistry / LogCategoryInfo
+
+- `LogEntry`：一条日志，字段 `Index / Time / Frame / Level / Category / Message / StackTrace / TimestampTicks / ThreadId / Caller / MainThread`，属性 `HasStack / HasCaller / WallClock`。
+- `LogRegistry`：分类与级别的注册表。`RegisterCategory(name, color, enabled)` / `GetOrRegister` / `SetLevelName` / `SetLevelColor` / `GetCategoryColor` / `IsCategoryEnabled`；`MaxCategories=128`。
+- `LogCategoryInfo`：一个分类的 `Name / Color / Enabled`。
+- `DebugLogView`：游戏内面板的 `ScrollRect`、行高、字号、斑马纹颜色、搜索文本等序列化字段。
+
+### UnityLogHook
+
+把 Unity 的 `Debug.Log` / 异常 / 断言拦截进环形缓冲，分类 `Unity` / `Unity/Exception` / `Unity/Assert`。属性 `IsInstalled` / `CapturedCount`；`Install()` / `Uninstall()`。框架自动装，mod 不用管。
+
+### XmlDiag
+
+存档 XML 诊断探针（saviour 双重 URL 编码修复相关）。internal 类型，mod 拿不到，了解即可。见 [03](03-Assembly-CSharp-API.md#5-saviour-savestate-存档)。
 
 ---
 
 ## Mod 系统
 
-### `MGC.ModSystem.IMod` / `ModBase`
+### IMod / ModBase
 
-**写 mod 必读**。接口定义完整生命周期， mod 一律继承 `ModBase`（它已实现 `IMod` 全部方法）。
+**写 mod 必读**。接口定义完整生命周期；mod 一律继承 `ModBase`（已实现 `IMod` 全部方法，只 override 需要的）。
 
 ```csharp
 public class MyMod : ModBase
@@ -109,71 +140,87 @@ public class MyMod : ModBase
     public override string ModVersion { get { return "1.0.0"; } }
     public override string SupportedModpackVersion { get { return "1.28.0"; } }
     public override string Description { get { return "..."; } }
-
     protected override void OnLoad() { /* 注册动作/快捷键/事件 */ }
     protected override void OnUnload() { /* 清理 */ }
-    // 需要时 override Update / FixedUpdate / LateUpdate / OnGUI / OnSceneLoaded
 }
 ```
 
-`IMod` 契约（全部成员）：
+- 属性：`Name` / `ModVersion` / `SupportedModpackVersion` / `Description` / `HotReload` / `Enabled` / `WillBeEnabled`；`ModBase` 另有 `SourcePackName` / `PlayerDeviceId` / `AuthorMark`。
+- 生命周期：`Load()` / `Unload()` / `OnModEnabled()` / `OnModDisabled()`。
+- 帧回调：`Update(dt, player)` / `FixedUpdate(dt, player)` / `LateUpdate(dt, player)` / `OnGUI(dt, player)` / `OnSceneLoaded(scene, mode)`。
+- UI：`OnCreateModSettingUI(parent)` / `OnCreateModUI(parent)`；配置：`SaveConfig()` / `LoadConfig()`。
+- 注册便捷方法：`RegisterAction` / `RegisterShortcut` / `SetShortcutsHidden` / `SetConfig` / `GetConfig`。
 
-- 属性：`Name` / `ModVersion` / `SupportedModpackVersion` / `Description` / `HotReload` / `Enabled` / `WillBeEnabled`
-- 生命周期：`Load()` / `Unload()` / `OnModEnabled()` / `OnModDisabled()`
-- 帧回调：`Update(dt, player)` / `FixedUpdate(dt, player)` / `LateUpdate(dt, player)` / `OnGUI(dt, player)` / `OnSceneLoaded(scene, mode)`
-- UI：`OnCreateModSettingUI(parent)` / `OnCreateModUI(parent)`
-- 配置：`SaveConfig()` / `LoadConfig()`
+**版本门禁**：`SupportedModpackVersion` 只比第一段（如 `1.28.0`），写错会让 mod 被禁。**`Name` 是身份**：白名单、配置目录都按它识别，改名等于新 mod。完整规则见 [04-mod 开发契约](04-Mod开发契约.md#生命周期)。
 
-**版本门禁**：`SupportedModpackVersion` 只比第一段（如 `1.28.0`），写错会让你 mod 被禁。
+### ModHelper
 
-完整生命周期与显隐规则见 [04-Mod开发契约](04-Mod开发契约.md)。
-
-### `MGC.ModSystem.ModHelper`（静态便捷 API）
+静态便捷 API，mod 之间互查/互控：
 
 ```csharp
 bool on = ModHelper.IsModEnabled("游戏计时器");
 bool exists = ModHelper.IsModExists("存档");
 var timer = ModHelper.GetMod<TimerMod>("游戏计时器");
-ModHelper.EnableMod("xxx");   // 注意：会写启用状态
+ModHelper.EnableMod("xxx");     // 会写启用状态，慎用
 ModHelper.GetAllMods();
 ```
 
-### `MGC.ModSystem.ModManager`
+方法：`IsModEnabled` / `IsModExists` / `GetMod`（泛型和非泛型） / `EnableMod` / `DisableMod` / `ToggleMod` / `GetAllMods`。
 
-Mod 容器（MonoBehaviour）。`Instance` 取单例，`EnsureExists()` 确保存在。一般通过 `ModHelper` 访问即可。
+### ModManager
 
-### `MGC.ModSystem.ModActionRegistry` / `ModAction`
+Mod 容器（MonoBehaviour）。`Instance` 取单例；`ModSettingUIRoot`（设置页列表父节点）、`ModUIRoot` / `ModUIRootStatic`（各 mod UI 父节点）。`Initialize()` / `RegisterMod` / `RegisterModType` / `EnableMod` / `DisableMod` / `GetMod` / `GetAllMods` / `IsModEnabled` / `IsModExists`。
 
-动作注册表——快捷键/侧栏/手势共用的动作。`RegisterAction` 底层就是写这里。
+> **绝不整体 `ModUIRoot.SetActive(false)`**——会藏掉设置页列表。显隐只用 `ModActionGate` 守卫（见 [04](04-Mod开发契约.md#mod-ui-显隐铁律)）。
 
-### `MGC.ModSystem.ModActionGate`（显隐铁律核心）
+### ModAction / ModActionRegistry
+
+动作注册表——快捷键/侧栏/手势共用的动作，`RegisterAction` 底层写这里。
+
+- `ModAction`：`Id` / `Title` / `Category` / `IconPath` / `Owner` / `Handler`。
+- `ModActionRegistry`：`Register(action)` / `Unregister(id)` / `UnregisterAllOf(ownerName)` / `Find(id)` / `GetAll()` / `Invoke(id)` / `Version`（Unload 框架自动调 `UnregisterAllOf(Name)`）。
+
+### ModActionGate
+
+**显隐铁律核心**：菜单/通关页等屏蔽源统一通知守卫，mod 只藏自己的 uiRoot。
 
 ```csharp
-ModActionGate.RegisterMenuGuard("我的mod");                    // 注册守卫
-ModActionGate.RegisterMenuGuard("我的mod", on => { /* 自己隐藏 uiRoot */ });
+ModActionGate.RegisterMenuGuard("我的mod");                    // 只登记，框架按约定找 uiRoot
+ModActionGate.RegisterMenuGuard("我的mod", on => { if (uiRoot) uiRoot.SetActive(!on); });
 bool blocked = ModActionGate.IsBlocked("我的mod");              // 菜单/通关页/手动屏蔽
 ModActionGate.SetBlocked("我的mod", true);                      // 手动屏蔽（通用）
+bool menuOpen = ModActionGate.IsMenuOpen;
 ```
 
-**铁律**：只通知守卫 mod 隐藏自己的 uiRoot，**绝不整体 `ModUIRoot.SetActive(false)`**（会藏掉设置页列表）。详见 [04](04-Mod开发契约.md#mod-ui-显隐铁律)。
+`InstallSceneHook()` / `SetRewardScene(bool)` 由框架调。**与 `SetShortcutsHidden` 同源**：后者底层也走它，只是 requester 是"快捷键"。
 
-### `MGC.ModSystem.ModpackManager` / `ModpackDownloader` / `ModpackConfig`
+### ModpackManager / ModpackConfig / ModpackDownloader
 
-modpack 加载/下载/配置。版本不同拒绝加载旧包。详见 [06](06-发布机制简介.md)。
+- `ModpackManager`：整合包管理。`Instance` / `Modpacks` / `CacheDir`；`Initialize(modManager[,loadEnabled])` / `LoadEnabledModpacks()` / `RefreshScan()` / `EnableModpack(info)` / `DisableModpack(info)` / `GetCachedAssetPath(packName, relativePath)`。
+- `ModpackConfig`：`name / version / author / description / encrypted / entryDll / minModpackVersion / isEnabled / installPath / loadedModNames / PlayerDeviceId / AuthorMark`。
+- `ModpackDownloader`：下载栈。`KIND=mod` / `MOD` / `MAP` / `Server`；`GetIndex(type)` / `Kick(done)` / `RefreshIndex` / `IsDownloaded` / `IsDownloading` / `Progress` / `FailReason` / `LocalDir(type)` / `IndexUrl(type)`。
 
-### `MGC.ModSystem.ModpackEncryption`
+版本不同拒绝加载旧包。详见 [06-发布机制简介](06-发布机制简介.md)。
 
-RSA/AES 包加解密。`DeviceIdentifier` 派生密钥。普通 mod 开发者用不到（除非做加密分发），见 `IL加密方案.md`（私有仓）。
+### ModpackEncryption
 
-### 社区源 / 网盘源
+RSA/AES 包加解密，配合 `DeviceIdentifier` 派生密钥。`HasKeyPair()` / `GetPublicKeyContent()` / `EnsureKeyPair()` / `ClearPrivateKeyCache()` / `DecryptModpack(data, out playerDeviceId, out authorMark)`。普通 mod 开发者用不到，除非做加密分发（内部文档 `IL加密方案.md`）。
 
-`CommunitySource` / `NetdiskSource` / `PackSource`（各带 `Host`）：modpack 的三种来源抽象。
+### PackSource / CommunitySource / NetdiskSource
+
+modpack 的三种来源抽象（各带 `*Host` MonoBehaviour）：
+
+- `PackSource`：`PagesBase`（站点根）、`Candidates(file, fallbackUrl)` / `NewStructurePath(file)` / `Kick([force])` / `Describe`。
+- `CommunitySource`：`Packs` / `Merged()` / `ForceRefresh()`；社区投稿清单。
+- `NetdiskSource`：`Items` / `Kick()`；网盘备用渠道。
+
+三者都带 `Loaded / Loading / LastError / OnUpdated`，供下载页展示。
 
 ---
 
 ## 快捷键
 
-> 命名空间 `MGC.Shortcuts`。默认关闭，用户要在设置页手动打开「显示快捷键」。
+> 命名空间 `MGC.Shortcuts`。**默认关闭**，用户要在设置页手动打开「显示快捷键」。UGUI 渲染，非 OnGUI；只在 dirty / 目录版本 / 屏幕变化才 Rebuild，不每帧重建。
 
 ### 典型用法（三种显示控制）
 
@@ -183,18 +230,20 @@ RegisterShortcut("my.main", "my.action", (Func<bool>)delegate { return Enabled &
 
 // ② 拿句柄后续控制
 ModShortcutHandle h = RegisterShortcut("my.main", "my.action", 72f, 400f);
-h.SetVisible(false);                       // 直接收起
-h.SetVisibleWhen(() => 有目标());           // 挂条件
-h.ClearVisibleCondition();                 // 清除条件
-h.SetPosition(100f, 200f);                 // 移动（落盘）
-h.SetAction("my.other");                   // 改绑动作（落盘）
+h.SetVisible(false);
+h.SetVisibleWhen(() => 有目标());
+h.ClearVisibleCondition();
+h.SetPosition(100f, 200f);
+h.SetAction("my.other");
 
 // ③ 显示自己 UI 时隐藏所有快捷键
-SetShortcutsHidden(true);                  // ModBase 封装，按 mod 名引用计数
-SetShortcutsHidden(false);                 // 关闭 UI 时恢复（Unload 会自动撤销）
+SetShortcutsHidden(true);      // ModBase 封装，按 mod 名引用计数
+SetShortcutsHidden(false);     // 关闭 UI 时恢复（Unload 自动撤销）
 ```
 
-### `MGC.Shortcuts.ShortcutManager`（核心）
+### ShortcutManager
+
+核心管理器。
 
 | API | 用途 |
 |---|---|
@@ -205,70 +254,110 @@ SetShortcutsHidden(false);                 // 关闭 UI 时恢复（Unload 会�
 | `SetModKeyPosition` / `SetModKeyAction` | 移动/改绑（落盘） |
 | `UnregisterModShortcuts(owner)` | 卸载清理（mod Unload 自动调） |
 | `SetEnabled` / `ResetLayout` / `OpenEditor` / `CloseEditor` | 设置/编辑 |
-| `ShowToast(msg)` | 轻量提示条 |
-| `Layout` / `EditorOpen` / `CountItems` / `FindItem` | 查询 |
+| `Initialize` / `EnsureLayout` / `Save` / `NotifyChanged(persist)` | 生命周期/落盘 |
+| `CountItems` / `FindItem` / `AddItem` / `DeleteItem` | 条目操作 |
+| `Layout` / `EditorOpen` / `HasModKeyConditions` / `GuardName=快捷键` | 查询 |
 
-**坑**：
-- 显示条件每帧求值，**回调里只做轻量判断**，别做 IO/复杂计算。
-- 条件与 `_modKeyVisible` 是「与」关系：两个都允许才显示。
-- 多个 mod 各自 `SetAllShortcutsHidden` 互不覆盖；某 mod 卸载时自动撤销它的请求。
-- 排序 `sortingOrder` 是 16 位有符号，顶到最高别超过 32767。
+**坑**：显示条件每帧求值，**回调里只做轻量判断**，异常按"不显示"处理并告警；条件与 `_modKeyVisible` 是「与」关系；多 mod 各自 `SetAllShortcutsHidden` 互不覆盖；`sortingOrder` 16 位有符号，顶到最高别超 32767。
 
-### `ModShortcutHandle` / `ShortcutItem` / `ShortcutLayout`
+### ModShortcutHandle
 
-- `ModShortcutHandle`：`SetVisible` / `SetVisibleWhen` / `ClearVisibleCondition` / `SetPosition` / `SetAction`。
+注册返回的句柄：`OwnerMod` / `Key` / `ActionId` / `Created`；`SetVisible(bool)` / `SetVisibleWhen(Func<bool>)` / `ClearVisibleCondition()` / `SetPosition(x,y)` / `SetAction(actionId)`。后两者落盘。
+
+### ShortcutItem / ShortcutLayout / ShortcutStorage
+
 - `ShortcutItem`：`Number / ActionId / X / Y / Size / Alpha / Color / ShowIcon / Visible / ConfirmTap / OwnerMod / OwnerKey`。
-- `ShortcutLayout`：`Enabled / ClaimedKeys[] / Items[]`，落盘 `state/shortcuts_v1.json`。
+- `ShortcutLayout`：`Version / LastScreenW / LastScreenH / Enabled / ClaimedKeys[] / Items[]`（落盘 `state/shortcuts_v1.json`）。
+- `ShortcutStorage`：`CurrentVersion=4` / `DefaultSize=104` / `DefaultAlpha=0.5` / `DefaultX=72` / `DefaultY=280` / `DefaultColor=#23262E`；`Load()` / `Save(layout)` / `CreateDefault()` / `Normalize(layout)` / `FilePath`。
+
+**坑**：`CreateDefault` 与 `Parse` 兜底都把 `Enabled=false`（用户要求默认关闭）；用户删掉的键进 `ClaimedKeys` 不再自动重建。
+
+### ShortcutCatalog / ShortcutActionInfo
+
+- `ShortcutCatalog`：动作目录。`CategoryBuiltin=MGCModpack` / `CategoryMod=模组功能` / `ActionNewGame=builtin.newgame`；`GetAll()` / `Find(id)` / `Invoke(id)` / `GetIcon(info)` / `Invalidate()`。
+- `ShortcutActionInfo`：`Id / Title / Category / IconPath / Owner / Builtin / Handler / Icon`。
+
+### ShortcutOverlay / ShortcutButtonView / ShortcutEditor
+
+渲染与编辑层，mod 一般不直接用：
+
+- `ShortcutOverlay`：浮层，`MarkDirty()` / `SetConfirmDimmed(number, bool)`。
+- `ShortcutButtonView`：`Create(parent, name)` / `Apply(item, icon, editor)` / `SetDimmed` / `SetPosition` / `SetHighlight`，事件 `Clicked / DoubleClicked / Dragged / DragEnded`。
+- `ShortcutListRow`：设置页列表行，`SingleClicked / DoubleClicked`。
+- `ShortcutEditor` / `ShortcutDragWindow`：编辑模式与拖拽窗口。
+- `ShortcutToast`：`Show(message)` 轻量提示。
+
+### ShortcutUIKit
+
+internal 工具类，颜色常量与快捷建 UI 的方法（`Node` / `RT` / `Stretch` / `TopCanvasOrder(minimum, margin)`）。**`TopCanvasOrder` 已把 sortingOrder 钳到 ≤32767**，mod 想置顶调用它即可，别自己写 33000（会溢出成负数）。
 
 ---
 
 ## Hook 系统
 
-> 命名空间 `MGC.Hooks`。订阅游戏侧事件（如 `win.check` 通关判定）。
+> 命名空间 `MGC.Hooks`。订阅游戏侧事件（如 `win.check` 通关判定）。事件回调里别做重活。
 
-### `MGC.Hooks.HookBus`
+### HookBus
 
 ```csharp
 HookBus.On("win.check", delegate(HookContext ctx)
 {
-    // ctx.target: 目标对象；ctx.o1 / f1/f2/f3 / i1 / b1: 事件参数
-    // 需要阻止时按站点语义改 ctx 的标志
+    // ctx.target: 目标对象；ctx.o1 / f1/f2/f3 / i1 / b1 / s1: 事件参数
 });
 HookBus.Off("win.check", handler);
 ```
 
 | API | 用途 |
 |---|---|
-| `On(site, handler)` / `Off(site, handler)` / `OffAll(site)` | 订阅/退订 |
-| `Sites()` / `Has(site)` / `Count(site)` | 查站点 |
-| `Fire(...)` / `FireAndRead(...)` / `FireContext(ctx)` | 触发（框架内部） |
-| `Sink` / `SinkValue` / `InstallIntoSocket` | 桥接游戏侧（框架内部） |
-| `FireCountOf(site)` / `DumpStats()` / `ReportUnfired()` | 诊断 |
+| `On(site, handler)` / `Off(site, handler)` / `OffAll(site)` / `Clear()` | 订阅/退订 |
+| `Sites()` / `Has(site)` / `Count(site)` / `Any` | 查站点 |
+| `Fire(site, target, o1, f1, f2, f3, i1, b1)` | 触发（框架/游戏侧） |
+| `FireCountOf(site)` / `FireCount` / `HandlerCallCount` / `ThrowCount` | 诊断 |
+| `ValueSocketInstalled` | 值 socket 是否装好 |
 
-`HookSites` 定义全部站点名常量。`FastReflect` 是零分配反射缓存。
+**坑**：退订要在 `OnUnload` 里做（或用 `UnsubscribeAll()`），否则 mod 卸载后回调还在 → 空引用。`win.check` 在主线程关键路径，别阻塞。
 
-**坑**：退订要在 `OnUnload` 里做（或用 `UnsubscribeAll()`），否则 mod 卸载后回调还在 → 空引用。
+### HookSites
+
+全部站点名常量（用常量别硬编码字符串）：
+
+| 常量 | 值 | 时机 |
+|---|---|---|
+| `WinCheck` / `WinDone` | `win.check` / `win.done` | 通关判定 / 完成 |
+| `PoseOpening` / `GravityWin` | `pose.opening` / `gravity.win` | 开场姿态 / 重力通关 |
+| `PlayerCursor` / `PlayerTouch` / `PlayerHinge` | `player.*` | 光标 / 触摸 / 铰链 |
+| `MenuToggled` | `menu.toggled` | 菜单开关 |
+| `SubtitlesToggle` | `subtitles.toggle` | 字幕开关 |
+| `ModpacksChanged` | `modpacks.changed` | 整合包增删启用 |
+| `RewardBadgeShow` / `RewardBestTime` | `reward.*` | 通关徽章 / 最佳时间 |
+| `ScreenMode` | `screen.mode` | 屏幕模式 |
+| `MGCReady` | `mgc.ready` | 框架就绪 |
+
+### HookContext / HookHandler
+
+`HookContext`（struct）：`Target / O1 / F1 / F2 / F3 / I1 / B1 / S1 / Handled / Site / Frame / Flags`——事件参数与回写位。`HookHandler`：回调委托 `void (ref HookContext ctx)`。
+
+### FastReflect
+
+零分配反射缓存：`FindMethod` / `HasMethod` / `Invoke`（泛型/非泛型） / `Call` / `Bind`（委托） / `BindStatic` / `FindField`；诊断 `CacheHits / CacheMisses / BindFailures / LastBindError`。框架 hook 用，mod 少用。
+
+### GameHookBridge
+
+把游戏侧事件引到 HookBus 的底层桥：`Install()` / `Uninstall()` / `Emit(site, target, payload, f1, f2, f3, i1, b1)`；`ForwardCount`。框架自动装。
 
 ---
 
 ## 存储
 
-### `MGC.MGCStorage`（公共/私有双根）
+### MGCStorage
 
-mod 的文件读写**一律走这里**，不要自己拼 `/sdcard/...` 路径。
+mod 的文件读写**一律走这里**，不要自己拼 `/sdcard/...` 路径。玩家可选公共根 `/sdcard/MGCModpack` 或私有目录，框架自动跟 `ActiveRoot`。
 
 ```csharp
-// 读
 string text = MGCStorage.ModReadText("我的mod", "config.json");
-
-// 写（原子写，防半截文件）
-MGCStorage.ModWriteTextAtomic("我的mod", "config.json", json);
-
-// 追加
+MGCStorage.ModWriteTextAtomic("我的mod", "config.json", json);   // 原子写
 MGCStorage.ModAppendText("我的mod", "log.txt", "line\n");
-
-// 拿目录
-string dir = MGCStorage.ModDir("我的mod");
+string dir  = MGCStorage.ModDir("我的mod");
 string path = MGCStorage.ModPath("我的mod", "data.bin");
 ```
 
@@ -277,18 +366,14 @@ string path = MGCStorage.ModPath("我的mod", "data.bin");
 | 属性 | 含义 |
 |---|---|
 | `Root` / `ActiveRoot` | 当前根（玩家可选公共/私有） |
-| `PublicRoot` / `UsePublicStorage` | 公共根 `/sdcard/MGCModpack` 与开关 |
-| `ModsDir` / `MapsDir` / `SharedDir` | 各数据目录 |
-| `RecordDataDir` / `ScreenshotsDir` | 成绩 / 截图目录 |
+| `PublicRoot` / `UsePublicStorage` | 公共根与开关 |
+| `ModsDir` / `MapsDir` / `SharedDir` / `MGCModpackDir` | 各数据目录 |
 | `DataScanRoots` | 扫描根（双根） |
 | `PublicRootFallback` | 公共目录无权限时回退私有 |
 
-**安全边界**：`GetModDir/GetMapDir` 经 `SafeChildPath` 清洗 `../` 并校验仍在 `ActiveRoot` 内。写入越界会被 `ModWriteGuard` 拦截并记录（`CheckOutOfScope` / `AuditOutOfScope`）。
+安全边界：`GetModDir/GetMapDir` 经 `SafeChildPath` 清洗 `../` 并校验仍在 `ActiveRoot` 内；越界写入被 `ModWriteGuard` 拦截（`ModWriteGuardReject` / `OutOfScopeCount` / `LastOutOfScopePath`）。
 
-**坑**：
-- 公共模式需 Android 11+ 的「所有文件访问」权限；没权限会回退私有，别假设一定是公共根。
-- 用 `WriteAllTextAtomic` 而不是 `File.WriteAllText`，避免写一半崩溃留下坏文件。
-- 目录名/文件名别带 `..`、`/`、`\`、`:`，会被清洗成 `_`。
+**坑**：公共模式需 Android 11+「所有文件访问」权限，没权限回退私有，别假设一定在公共根；用原子写而非 `File.WriteAllText`；文件名别带 `.. / \ :`（会被清洗成 `_`）。详见 [04-文件存储契约](04-Mod开发契约.md#文件存储契约)。
 
 ---
 
@@ -296,26 +381,51 @@ string path = MGCStorage.ModPath("我的mod", "data.bin");
 
 > 命名空间 `MGC.Timer`。游戏计时器 mod 的分段表底座；其他 mod 可复用分段数据。
 
-主要类型：
+### SegmentTimerManager
 
-| 类型 | 用途 |
-|---|---|
-| `SegmentTimerManager` | 自驱采样（用时=`Narrator.timePlayedThisGame`，位置=`ModManager.PlayerCached()`） |
-| `SegmentTimerData` / `SegmentProgress` | 分段数据 / 进度 |
-| `BestRecords` / `RunRecord` | 历史最好 / 单局记录 |
-| `SegmentTimerStorage` | PB 落盘 |
-| `RunSplitsSnapshot` / `RunSplitsArchive` | 快照 / 回档（回档不计成绩） |
-| `ISegmentProvider` | 分段来源接口 |
-| `SplitsTimerView` | 分段表渲染（游戏内 + 通关页） |
+自驱采样（MonoBehaviour，`SelfDrive=true`）：用时=`Narrator.timePlayedThisGame`，位置=`ModManager.PlayerCached()`，provider 由 `MapManager.ActivateMap` 初始化。
+
+- 属性：`Instance` / `SelfDrive` / `IsRunScored` / `IsVanillaMode` / `SegmentProvider` / `BestData` / `IsRunDirty` / `RunDirtyReason`。
+- 静态：`LastRunBrokeRecord` / `LastRunTotal` / `LastRunKey`。
+- 方法：`Initialize(provider)` / `CaptureArchive(ended)` / `FinalizeRunAtWin(totalTime)`。
+- `UpdateTimer` 开头同帧去重（`_drivenFrame==Time.frameCount`）。收集逻辑不塞回 TimerMod。
+
+### SegmentTimerData / SegmentProgress
+
+- `SegmentTimerData`：`BestSplits / BestSegments / BestRunTotal / BestRunSplits / BestRunSegments`。
+- `SegmentProgress`（struct）：`CurrentSegmentIndex / IsStarted / IsFinished / Splits[] / Segments[]`。
+
+### BestRecords / RunRecord / SegmentTimerStorage
+
+- `BestRecords`：`BestSplits / BestSegments / BestRunTotal / BestRunSplits / BestRunSegments` + 三套基线 `RunBaselineSplits / RunBaselineSegments / RunBaselineBestSegments / RunBaselineBestSplits` + `HasRunBaseline / UseBestSegmentBaseline`。
+- `RunRecord`（落盘）：上面各字段 + `ClearCount / BestTime / LastClearTicks / Version`。
+- `SegmentTimerStorage`：`EnsureDir()` / `GetRecordPath(runKey)` / `Load(runKey)` / `Save(runKey, record)` / `Delete(runKey)` / `Root`。
+
+### RunSplitsSnapshot / RunSplitsArchive
+
+- `RunSplitsSnapshot`：`MapName / Names[] / Splits[] / Segments[] / BestSplits[] / BestSegments[] / BaselineSplits[] / BaselineSegments[] / BaselineBestSegments[] / BaselineBestSplits[] / HasBaseline / UseBestSegmentBaseline / Scored / BestRunTotal`。
+- `RunSplitsArchive`：快照管理与回档。`Install()` / `Capture(provider, splits, segments, currentIndex, started, finished, best, ended, baselineSplits, baselineSegments, hasBaseline, scored)` / `ForRewardPage()` / `NormalizeForDisplay(s, out usedPbFallback)` / `Best()` / `DisplayProgress(s)` / `IsUsable(s)` / `HasAnyPositive(a)` / `ResetMemory()`；`Working / Last / FilePath`；`FormatVersion=1`。
+
+**回档局不计成绩**：`Capture` 的 `scored` 参数把关，回档快照不提升 `Last`、不落盘。
+
+### ISegmentProvider
+
+分段来源接口：`SegmentCount` / `IsPlayerInStartArea(pos)` / `IsPlayerInSegment(pos, index)`。地图实现它来告诉计时器"玩家在第几段"。
+
+### SplitsTimerView
+
+分段表渲染（游戏内单例 + 通关页 `forceNew` 独立副本，共用同一个类）。
+
+- 常量：`BundleName=ui_splitstimer` / `PrefabPath=Assets/Prefab/SplitsTimer.prefab` / `RefHeight=1080`。
+- 属性：`Instance` / `IsCreated` / `Root` / `Panel` / `Height` / `Scale` / `UsePbRunBaseline` / `UseSegmentPb` / `ShowDeltas` / `FontScale` / `RowScale`。
+- 静态 helper 在 `SplitsTableView`（见 [九](#splitstableview)）：`BestSplit` / 各颜色，别删。
 
 **口径要点**（写计时相关 mod 必知）：
 
 - 金色判据用**冻结基线**：Segment↔`RunBaselineBestSegments`，Time↔`RunBaselineBestSplits`，差值↔`RunBaselineSplits`。
 - 颜色只是显示反馈；"算不算成绩"由 `IsRunScored` 独立控制，两者解耦。
 - PB 落盘按可比性拆：`BestSegments` 任何时候写，`BestSplits` 只计成绩局写。
-- 两张分段表共用同一个 `SplitsTimerView`，改一处两张生效。
-
-详见私有仓 MEMORY.md §2-4。
+- 两张分段表共用同一个 `SplitsTimerView`，改一处两张生效。通关页 `ShowSnapshot` 先 `UsePbRunBaseline=false; UseSegmentPb=false`。
 
 ---
 
@@ -323,66 +433,141 @@ string path = MGCStorage.ModPath("我的mod", "data.bin");
 
 > 命名空间 `MGC.MapSystem` + `MGC.Mappack`。写自定义地图 / 地图包时用。
 
-### 接口与基类
+### IMap / MapBase / MapConfig
+
+- `IMap`（接口）：`Name / Splitsname[] / Splitsrule[] / Author / Version / Description / ReleaseDate / Thumbnail / SupportedModpackVersion / CustomConfig / enabled / willbeenabled / Teleportsavestates[]` + `Load()`。
+- `MapBase`（抽象基类）：实现上面属性 + `SegmentCount`。自定义地图继承它，`override Load()` / `Unload()`。
+- `MapConfig`：`name / author / version / description / releaseDate / supportedModpackVersion / customConfig / splits[]`（地图包内的 config.json 模型）。
+- `MapPackConfig`：`name / version / author / description / dlls[] / entryDll / minModpackVersion`。
 
 ```csharp
-public class MyMap : MapBase  // 实现 IMap
+public class MyMap : MapBase
 {
     public override string Name { get { return "我的地图"; } }
-    // ...
+    // override Load()/Unload()，填 Splitsname/Splitsrule
 }
 ```
 
-`IMap` / `MapBase` / `HiddenState`：地图接口与基类。`MapConfig` / `SplitConfig` / `MapPackConfig`：配置。
+### MapManager
 
-### 外部地图
+地图注册与激活（MonoBehaviour）：`Instance` / `CurrentMap` / `ExternalMapsDirty`；`Initialize()` / `RegisterMap` / `UnloadMap(name)` / `LoadMap(name)` / `GetAllMaps()` / `GetMap(name)` / `GetMap<T>()` / `RescanExternalMaps()` / `MarkExternalMapsDirty()` / `MarkAsExternal(name)`。
+
+**坑**：地图切换「下次启动生效」；启动早期别同步 `LoadMap`（包内图要等 MainMenu + 30 帧，否则 SIGSEGV）；`OnMapPageShown` 只在 dirty 时才 `RescanExternalMaps`。
+
+### ExternalMap / FolderMap
+
+- `ExternalMap`：`ctor(MapConfig, zipPath)` / `EnsureExtracted()` / `GetExtractedDir()`——地图包条目。
+- `FolderMap`：`ctor(mapName, mapDir, scenePath)`——文件夹地图，**`.scene` 必须放 `Maps/<名字>/` 子目录**（provider 只扫子目录）。
+- `FolderMapProvider`：`ScanAndRegister(rootDir)`——扫描注册文件夹地图。
+
+### MapPackManager
+
+地图包扫描 / 真解压 / 缓存判据：
+
+| API | 用途 |
+|---|---|
+| `ScanMapPacks(dir[, clear])` / `LoadEnabledMapPacks()` | 扫描 / 加载启用包 |
+| `EnsureEnabledPacksExtractedOnMapPage()` / `ResetMapPageExtractionFlag()` | 首次进地图页解压启用包 |
+| `EnsurePackExtracted(mapName)` / `EnsurePackExtractedByPackName(packName)` | 按地图 / 按包名解压 |
+| `GetMapAssetDirectory(mapName[, ensureExtracted])` | 取资源目录（缩略图传 `false` 只读不触发解压） |
+| `EnableMapPack(packName)` / `DisableMapPack(packName)` | 启停 |
+| `GetDiscoveredPacks()` / `GetMapPackThumbnail(packName)` / `ReadDescriptionFromZip(zipPath)` | 查询 |
+
+**坑**：包只在**启用 + 首次进地图页**时解压；只有内容变化（指纹=条目名|size|压缩size|CRC）才清空重解；缓存目录 `Cache/Maps/<pack>/.extracted`，**不用 mtime**（公共目录 FUSE 回读不稳）。判断"是否真解压"只看 `[MapPackManager] 开始解压` 日志。
+
+### MappackDownloader
+
+地图包下载：`KIND=map`；`GetIndex()` / `Kick(onReady)` / `Reload()` / `IsDownloaded` / `IsUpdateAvailable` / `IsDownloading` / `Progress` / `FailReason` / `ClearFail` / `FormatSize(bytes)` / `MapsDir` / `Ready`。官方地图包已下架站点，改 QQ 群分发，玩家放 `/sdcard/MGCModpack/Maps/`。
+
+### LevelImporter 子命名空间
+
+关卡导入（自定义 .unity3d 地图的核心）：
 
 | 类型 | 用途 |
 |---|---|
-| `ExternalMap` | 外部地图包条目 |
-| `FolderMap` / `FolderMapProvider` | 文件夹地图（`.scene` 必须放 `Maps/<名字>/` 子目录） |
-| `MapPackManager` | 地图包扫描/真解压/缓存判据 |
-| `MappackDownloader` / `PackEntry` | 下载 |
+| `LevelMetadata` | 元数据：`LevelName / Author / Description / ReplacementMap / settings / CameraMode / StartScene / ReplaceSky / Fog / Farplane / zPlane / HideShadow / FixHammerMaterial / hasThumbnail` |
+| `LevelRuntime` | 运行时状态：`CurrentMetadata / CurrentLevelPath / IsDefault`；`Reset()` / `Set(metadata, path)` |
+| `LevelSegmentProvider` | 分段判定：`SegmentCount` / `IsPlayerInStartArea(pos)` / `IsPlayerInSegment(pos, index)` |
+| `MapApplyOptions` | 应用元数据：`ApplyFromScene(sceneAbsPath, player)` / `Apply(metadata, player)` |
+| `MapBundleLoader` | AB 加载：`LoadFromPath` / `UnloadPath` / `EnumerateSceneFiles` / `FindSceneFile` / `ReadMetadata` / `LoadThumbnail` / `GetMetadataPath` / `GetThumbnailPath` |
+| `MapSceneLoader` | 场景加载：`Load(sceneAbsPath, onDone[, waitSceneRoutine])` / `Unload(bundle, scene)` / `LoadBundle` / `ReleaseAllBundles` / `ForceReset` |
+| `MapSceneRoutineWaiter` | 协程等待：`EnsureSubscribed()` / `WaitForNext()` / `Reset()` / `Unsubscribe()` |
 
-### 加载链路
+### MapLoadScreen
 
-`MapManager`（激活地图、`ChangeTreeCamera`）、`MapLoadScreen`（加载遮罩）、`LevelImporter.*`（关卡导入：元数据/运行时/分段/AB 加载/场景加载）。
+加载遮罩：`IsActive` / `Begin()` / `Finish()` / `Tick()`。
 
-**坑**：
-- 地图切换「下次启动生效」。
-- 地图包只在**启用状态 + 首次进地图页**时解压；只有包内容变化才清空重解。缓存目录 `Cache/Maps/<pack>/.extracted` 记内容指纹（不用 mtime——公共目录 FUSE 回读不稳）。
-- 判断"是否真解压"只看 `[MapPackManager] 开始解压` 日志。
+### DefaultMap
+
+内置默认地图（`MGC.Mappack.DefaultMap`，继承 `MapBase`）——不要改它，也不要给它碰相机。
 
 ---
 
 ## UI 与主题
 
-> 命名空间 `MGC.UI` + `MGC.UI.Controls`。
+> 命名空间 `MGC.UI` + `MGC.UI.Controls`。UI 资源来自 AB 包，见 [05-AB资源包](05-AB资源包.md)。
 
 ### 主题铁律（用户反复强调）
 
 - 默认浅色主题 = **白字**；深色/翡翠主题激活项才深墨字。
 - 海报/插画**不染色**；顶部按键不跟主题。
-- 公告面板底板完全不透明；右上红退出键里 ✕ 深色。
+- 公告面板底板完全不透明；右上红退出键里 ✕ 深色；左列薄荷药丸字深墨色。
 - UI 形状都是 `RoundedRect`；同形状遮罩要 `AddComponent<RoundedRect>()` 抄参数。
+- 通关页留白 60px；`Canvas.sortingOrder` 顶到最高 ≤32767。
 
-### `MGC.Managers.ThemeManager`
+### ThemeManager
 
-主题色定义与每块 UI 染色。mod 自定义 UI 时若想吃主题，参考它的配色入口。
+主题色定义与每块 UI 染色。`CurrentThemeName` / `Current` / `IsThemed`；`RegisterTheme` / `GetAllThemes` / `Initialize` / `ApplyTheme(name[,save])` / `ApplyThemeToMainMenu` / `ApplyThemeToAnnouncementPanel` / `EnsureAnnouncementTicker`；取色 `ThemedTextPrimary(fallback)` / `ThemedTextSecondary` / `ThemedHighlight` / `ThemedCardBg`。mod 自定义 UI 想吃主题，用这些取色入口。
 
-### 常用 UI 控件（`MGC.UI.Controls`）
+### UIRegistry
 
-`RoundedRect`（+`UIFill/Anim/Morph`）、`AccordionItem`、`AutoLayoutHeight`、`CustomDropdown`、`DoubleClickConfirmButton`、`FoldoutControl`、`PanelLink`、`PanelTransition`、`PolygonGraphic`、`ShapeMorph`、`TextHeightUpdater` 等。
+面板注册表：`MainMenu` / `MainPanel` / `MainMenu_GameSetting` / `PauseButton` / `MainMenu_MainPanel` / `NewGameButton` / `SkipCreditsButton` / `ExitGameButton` / `ModPanel` / `DebugPanel` / `MapPanel` / `AnnounceMentPanel` / `MGCSettingPanel` / `AboutPanel`（均为 `GameObject`）。
 
-### `MGC.UI.UIRegistry`
+**坑**：`UIRegistry.Get` 在对象销毁时移除并返回 null，调用方仍要判空；引用失效可从 `ModPanel` 重解析，失效就 `RelocatePanel()` 全场景找。
 
-面板注册表（`MainMenu` / `ModPanel` 等）。`Get` 时对象销毁即返回 null，调用方要判空。
+### UIInitializer
 
-**坑**：`Canvas.sortingOrder` 是 16 位有符号，超 32767 会溢出成负数被盖住。`ShortcutUIKit.TopCanvasOrder` 已钳制。
+UI 初始化（`Initialize()`）：从 AB 包加载 MainMenu/Pause 等面板并注册。`SkipCredits()` / `NewGame()` / `ExitGame()` / `ToggleSubtitles()` / `RefreshGameInfo()`。mod 一般只读，不主动调。
 
-### `MGC.UI.MGCWatermark`（通用水印，独立源码）
+### ToastStack
 
-> 这是独立组件 `01_源码/通用组件/MGCWatermark.cs`，不在 DLL 里——mod 用 csproj 链接源码复用。
+轻量提示条：`Instance` / `EnsureExists()` / `Show(text[,duration,fontSize,textColor])` / `ShowLoadedMods()`。mod 想弹一句提示用它，别自己搭 UI。
+
+### VersionBadge / RewardBadge / RewardWinLock
+
+- `VersionBadge`：版本号角标。`Instance` / `Refresh()` / `Show()` / `Hide()` / `SetExtra(text)` / `ClearExtra()` / `EnsureExists()`；`BuildModLine/MapLine/ModpackLine/MapPackLine(dim)` / `AccumulateSession()`。读 `dll/version.txt` 显示完整版本（含 build）。
+- `RewardBadge`：通关页徽章。`Instance` / `EnsureExists()` / `Show()` / `Hide()` / `Refresh()` / `AddExtraLine(text)` / `SetExtraLine(key, text)` / `ClearExtraLine(key)` / `ClearExtraLines()` / `ClearSnapshot()`。留白 60px；`[附加]` 区由 `SetExtraLine` 管理。
+- `RewardWinLock`：破纪录锁与截图。`IsNewRecord` / `ShotSaved` / `LastShotPath`；`Begin(target)` / `NotifyGameBest(broke)`。截图前透明折叠面板护住、必须裁黑边。
+
+### UserInfoPanelView / UserInfoManager
+
+- `UserInfoPanelView`：通关页右上角用户面板（从 `ui_mainmenu` 的 MainMenu 预制体复制）。`Instance` / `Ensure()` / `Create()` / `Root` / `IsCreated` / `RefreshValues()` / `CacheLiveAvatar()` / `LivePanelVisible()` / `SetActive(on)` / `Destroy()` / `InstallSceneHook()`。留白 `MarginX/MarginY=60`。
+- `UserInfoManager`：主菜单用户信息（头像/昵称）。`userInfoPanel / userHeadImage / userNameText / defaultAvatar / DefaultNickname=Player`；`SetAvatar` / `GetUserId` / `GetNickname` / `GetAvatarURL` / `GetAvatarSprite` / `LoadFromPrefs`。
+
+### 新游戏锁
+
+主菜单「新游戏」破纪录锁：
+
+- `MainMenuRecordGuard`：`UnlockHoldSeconds=1.5` / `UnlockedForThisRun`；`MarkUnlocked()` / `EnsureTicker()` / `Apply()` / `Release()`。半透明黑 Image 吃点击，长按校验手指仍按着。
+- `NewGameGuard`（internal，MonoBehaviour）：点击/按下/抬起事件。
+- `RecordGuardTicker`（internal）：定时校验。
+
+### ShellBinder / UIGraphic
+
+- `ShellBinder`：`ShellTypeName=MGC.UI.MGCScriptShell` / `Bind(root)`——AB 打包时自定义组件换成壳，实例化后必须还原成真组件。自己 `LoadAsset+Instantiate` 时手动调（见 [05](05-AB资源包.md#32-实例化后必须绑定壳组件shellbinder)）。
+- `UIGraphic`：`HasFill(tr)` / `GetColor(tr)` / `SetColor(tr, color)` / `SetOpaque(tr, color)` / `CollectFills(root, includeInactive)` / `GetRect(tr)`——按 Transform 走查并改 UI 颜色（主题染色底层）。
+
+### SplitsTableView
+
+旧建表类，**建表已弃用**（用 `SplitsTimerView`），但静态 helper 仍用，**别删**：
+
+- 颜色：`GreenColor / RedColor / DeepRedColor / DeepGreenColor / GoldColor / DimColor / RowBgA / RowBgB / PanelBgColor`。
+- 静态：`BestSplit(...)` / `DefaultFontResource=Arial.ttf` / `RefHeight=1080`。
+- 实例：`Root / Panel / IsCreated`（仅供老代码读取）。
+
+### MGCWatermark
+
+> 独立组件 `01_源码/通用组件/MGCWatermark.cs`，**不在 DLL 里**——mod 用 csproj `<Compile Include=... Link=...>` 链接源码复用。
 
 ```csharp
 MGC.UI.MGCWatermark.Show("kdivTAS", "玩家昵称");   // 左下角 20% 透明，DDOL
@@ -390,52 +575,140 @@ MGC.UI.MGCWatermark.SetText("kdivTAS", "新昵称");
 MGC.UI.MGCWatermark.HideAll();
 ```
 
+API：`Show(key, text[, style])` / `SetText` / `SetColor` / `Hide` / `HideAll`。四角、key 隔离、自建 Canvas sortingOrder 钳 32767。**每个方法带 try/catch + 局部变量**，否则被 IL 方法级加密空壳化。
+
+### UI 控件库
+
+`MGC.UI.Controls.*`——搭设置页/自定义面板的积木：
+
+| 类型 | 用途 |
+|---|---|
+| `UIControls` | 工厂：`CreateLabel` / `CreateCategoryTitle` / `CreateValueContentVertical/Horizontal` / `CreateContentText` / `CreateButton` / `CreateInputField` / `CreateDropdown` / `CreateFoldout` / `CreateToggle` / `Initialize` |
+| `RoundedRect` | 圆角底（用户要求所有 UI 形状都是它）：`TextColor / IconColor / Expandable / ExpandRight / Easing / Duration / AutoWidth` 等 |
+| `UIFill` / `UIPalette` | 纯色/渐变填充（struct）、`Active / Idle` 配色 |
+| `AccordionItem` | 手风琴项：`labelContent / valueContent / collapsedHeight / expandedHeight`；`Toggle()` / `RefreshHeight()` |
+| `AutoLayoutHeight` / `AutoLayoutHeightForControl` / `ContentHeightUpdater` / `TextHeightUpdater` | 自适应高度（按按钮数算，别靠 `content.rect.height`） |
+| `CustomDropdown` / `FoldoutControl` | 下拉 / 折叠选择：`SetOptions` / `Value` / `onValueChanged` |
+| `DoubleClickConfirmButton` | 二次确认按钮：`dimmedAlpha / timeoutSeconds / onConfirmed` / `ResetImmediately()` |
+| `PanelLink` / `PanelTransition` / `ShapeMorph` | 面板切换动画：`Open/Close/Toggle` / `PlaySlideDown/Up` / `Prewarm` |
+| `PolygonGraphic` | 多边形绘制：`SetPolygon(points)` |
+| `ButtonClickFeedback` | 按钮点击反馈 |
+
 ---
 
 ## Managers
 
-`MGC.Managers.*`（28 个类型）——各功能页/系统管理器，mod 一般只读或间接使用：
+> `MGC.Managers.*`——各功能页 / 系统管理器，mod 一般只读或间接使用。按用途分组列出。
 
-| 类别 | 类型 |
+### 成绩与统计
+
+- `RKSManager`：`Instance` / `SlotCount` / `MaxSingleScore`；`RecordClear(segmentTimes[,totalTime])` / `GetLongTermRKS` / `GetShortTermRKS` / `GetBestRKS` / `GetPeakRKS` / `GetDisplayRKS` / `GetClearCount` / `GetRankedRecords` / `ClearAllRecords` / `InitializeUI(root)`。成绩记录与 RKS 计算。
+- `RKSWhitelistManager`：`BlockWinOnFail` / `RequireOfficialMap` / `IsClean / FailReason / ViolatingMods / LastRunVerified`；`IsWhitelisted(name)` / `EvaluateMods(out reason, out violating)` / `EvaluateRun(...)` / `GetCurrentRunKey()` / `Refresh()` / `DescribeState()`。计成绩白名单判定；`ToolNeutral`（如"存档"）只在 `GetCurrentRunKey()` 排除，回档局不计成绩。
+- `PlayStatisticsManager`：`Instance`；`GetTotalClearCount` / `GetTodayClearCount` / `GetTotalPlayTime` / `GetTodayPlayTime` / `GetTotalRestartCount` / `GetTodayRestartCount` / `GetDailyPlayCounts` / `RebuildHeatMap` / `RegisterGameStart` / `FormatTimeSpan`。通关/重开/时长统计与热力图。
+
+### 设置与页面
+
+- `MGCSettingManager`（设置页）：`Initialize(panelObj)` / `RefreshListItemColors()` / `ResetToDefaultNickname()` / `ApplyRemoteUI()` / `StartRemoteUIRoutine()`。
+- `GameSettingManager`（游戏设置页）：`MouseSensitivitySlider` / `SubtitlesEnabled`；`Initialize(panel)` / `ToggleSubtitles()` / `InstallScreenModeHook()` / `ReapplySavedUnlock()` / `CaptureNativeSize()`。
+- `SelectPanelManager`（左侧分类列表）：`Initialize(mainPanel)` / `AddButton(name, active, icon)` / `RegisterPanel(button, panel, active, icon)` / `SetButtonActive` / `SetButtonAction` / `SetButtonIcon` / `GetAllButtonNames` / `RemoveButton` / `ApplyTheme`。**设置页「存储」按钮就是这里加的**（跟通用平级，不是通用页里的按钮）。
+- `TopPanelManager`（顶栏）：`Initialize()` / `AddButton(name,label,icon,action)` / `RemoveButton` / `SetIcon` / `SetLabel` / `PollClicks` / `Reset`。
+- `ModUIManager` / `ModpackUIManager`：mod 列表与整合包按钮。`ModUIManager.EnsureBindingsAndRefresh(force)` 是列表刷新统一入口；判空数 `_ListItem` 行不是 childCount（恒有 Example+2 管理按钮=3）。
+- `MapUIManager`：`RefreshCurrentMap()` / `SetMapPanelSetting(root)` / `Initialize(mapManager)`；进地图页触发启用包解压。
+- `HomePanelManager` / `AboutPageManager` / `AnnouncementManager` / `CommunityManager`：主页海报 / 关于页 / 公告页 / 社区页。`AnnouncementManager` 底板不透明 + 0.3s 主题 ticker；`CommunityManager` 已下载只用文字不刷蓝底。
+
+### 系统服务
+
+- `AutoUpdateManager` / `AutoUpdateHost`：`IsOutdated(kind, packName, localVersion)` / `Boot()` / `WhenReady(cb)` / `SetEnabled(on)` / `Enabled`。`Boot()` 必须先于 `UIInitializer.Initialize()`；版本门禁对比本频道 index pin。
+- `SaveGameGuard`：`Tick()` / `Flush()`——saviour 存档双重 URL 编码修复（自动生效）。
+- `DpiManager`：`MinDpi / MaxDpi / CustomDpi / HasOverride / OriginalDpi / DisplayValue`；`DpiToDisplay` / `DisplayToDpi` / `SetCustomDisplay` / `SetCustomDpi` / `RestoreOriginal`。
+- `PauseButtonManager`：`HideOnRewardScreen` / `ForceHide`；`ToggleMenu()` / `OnPointerDown/Up/Exit`。
+- `AvatarManager`：`LoadLocalAvatarSprite(path)` / `LoadLocalAvatarSpriteCached` / `BuildApkAssetUrl` / `StartAvatarInit`。
+- `DebugPanelManager` / `DiagnosticsRecorder`：调试面板 / 问题复现记录器（见下）。
+
+### Diagnostics 子命名空间
+
+`MGC.Managers.Diagnostics.*`——问题复现与导出：
+
+| 类型 | 用途 |
 |---|---|
-| 页面 | `HomePanelManager`、`AboutPageManager`、`AnnouncementManager`、`CommunityManager`、`ModUIManager`、`ModpackUIManager`、`MapUIManager`、`MGCSettingManager`、`GameSettingManager`、`UserInfoManager`、`SelectPanelManager`、`TopPanelManager` |
-| 系统 | `AutoUpdateManager`、`RKSManager`、`RKSWhitelistManager`、`PlayStatisticsManager`、`SaveGameGuard`、`DpiManager`、`PauseButtonManager`、`AvatarManager`、`DebugPanelManager`、`DiagnosticsRecorder`、`ThemeManager` |
-| 诊断 | `Diagnostics.DiagEventRing` / `DiagLogRing` / `ReportZipper` / `SystemProbe` |
-
-常用的几个：
-
-- `RKSManager`：成绩记录；`RKSWhitelistManager.ToolNeutral`：不计成绩 mod 白名单。
-- `SaveGameGuard`：saviour 存档双重编码修复（自动生效）。
-- `DiagnosticsRecorder`：游戏内问题复现记录器（开关→复现→导出 zip）。
+| `DiagnosticsRecorder` | `Install()` / `SetEnabled(on)` / `Tick()` / `Watch(go)` / `CaptureLog` / `NoteAnnouncement` / `NoteModAction` / `NoteConfigChange` / `NoteSaveLoad`；`LastExportPath / Enabled / BufferedCount` |
+| `DiagEventRing` | 环形事件缓冲，类型常量 `TypeInput/Click/UiChange/Scene/Mod/Announce/Config/Error/Perf/Stall/Lifecycle/Menu/HotUpdate/SaveLoad` |
+| `DiagLogRing` | 环形日志：`SlotCount=2000 / CategoryChars=24 / TextChars=200 / WindowSeconds=60`；`Append` / `AppendTail` / `AppendWindow` |
+| `ReportZipper` | `Pack(zipPath, entries, out error)` / `ListEntries(zipPath)` |
+| `SystemProbe` | `AccessibilityServices()` / `AccessibilityEnabled()` |
 
 ---
 
 ## 服务与工具
 
-### `MGC.Services.*`
+> 命名空间 `MGC.Services` + `MGC.Utils` + `MGC.Structure`。
 
-`ConfigService`（站点配置）、`AssetBundleLoader` / `IconLoader` / `ImageCache`（资源）、`IServices`（服务定位器）、`MemoryCacheManager`、`GoldPotFix`。
+### ConfigService
 
-### `MGC.Utils.*`
+站点配置读取（`MGC.Services.ConfigService`）：`Get(category, owner, key, def)` / `Set(...)` / `Has` / `Delete` / `Keys(owner)` / `FlushAll()`，四类型重载（string/int/float/bool）。`ConfigCategory` 是分类枚举。远程 UI / 面板图 / 公告等配置都从这里读。
 
-| 类型 | 用途 |
+### AssetBundleLoader
+
+AB 资源包加载——框架 UI 预制体的入口（详见 [05-AB资源包](05-AB资源包.md)）：
+
+| 方法 | 用途 |
 |---|---|
-| `DeviceChannel` | 频道标识（=`deviceUniqueIdentifier`） |
-| `DeviceIdentifier` | 解密密钥设备指纹（加密分发用） |
-| `JsonHelper` / `MiniJson` | JSON 解析（Unity 2017 的 JsonUtility 丢嵌套数组，故手写） |
-| `HttpFileDownloader` / `ResumableDownload` / `SocketDownloader` | 下载栈 |
-| `IndexFile` / `IndexFileCache` | 版本清单模型 |
-| `ZipHelper` | 解压 / 内容指纹 |
-| `PerfProbe` | 逐 mod 堆分配探针 |
-| `TextureUtil` / `UiHelper` | 工具 |
+| `LoadFromStreamingAssets(name)` | 按包名加载 AB（热更优先、APK 兜底） |
+| `LoadGameObjectFromStreamingAssets(name, asset)` | 取预制体 + 实例化 + 自动 `ShellBinder.Bind` |
+| `LoadAssetFromStreamingAssets<T>(name, asset)` | 取任意 UnityEngine.Object |
+| `LoadFromFile(path)` / `LoadGameObjectFromFile(path, asset)` | 从绝对路径加载（地图包常用） |
+| `UnloadBundle(name[,unloadLoadedObjects])` / `ClearAll()` | 卸载缓存 |
 
-### `MGC.Structure.ModpackSaveState`
+### IconLoader / ImageCache
 
-整合包存档状态。
+- `IconLoader`：图标资源。`DEFAULT_ICON_PATH=Icons`；`LoadSprite(name[,subPath])` / `LoadSpriteTinted(name, tint[,subPath])` / `LoadTexture2D` / `Exists` / `Preload` / `PreloadBatch` / `ClearCache` / `GetLastLoaded` / `GetCacheStats`。
+- `ImageCache`：图片缓存目录 `ImageCacheDir`。
+
+### GoldPotFix
+
+**金罐修复**（`MGC.Services.GoldPotFix`）——游戏里金罐相关状态的自动修正。只有两个 API：
+
+```csharp
+IEnumerator Watch()   // 框架协程：持续监视并在需要时修复
+bool EnsureGold()     // 立即执行一次修复，返回是否做了修正
+```
+
+框架自动挂 `Watch()`，mod 一般不用管；若你在自定义地图/存档里遇到金罐状态异常，可主动调 `EnsureGold()`。**注意**：它是"修正游戏状态"，与成绩/存档可能相关，别在计时关键路径频繁调用。
+
+### IServices
+
+泛型服务定位器 + 事件总线：`Register<TService>()` / `Unregister<TService>()` / `Get<TService>()` / `TryGet<TService>(out)`；`Subscribe<TEvent>(handler)` / `Unsubscribe<TEvent>` / `Publish<TEvent>(data)` / `SubscriberCount<TEvent>()`；`UnsubscribedEventCounts`。框架内部服务解耦用。
+
+### MemoryCacheManager
+
+通用内存缓存（MonoBehaviour）：`Instance`；`Set<T>(key, value[, expiration])` / `Get<T>(key)` / `Contains` / `Remove` / `Clear([disposeResources])` / `GetStats()` / `CleanupExpired()`。带过期时间与资源释放。
+
+### Utils 工具
+
+`MGC.Utils.*`——按用途分组：
+
+| 类别 | 类型 | 用途 |
+|---|---|---|
+| 设备 | `DeviceChannel` | `Id / ShortId / Model / Name / DisplayName`；`MatchKeys()` / `Hook()` / `EscapeRichText` |
+| 设备 | `DeviceIdentifier` | `GetDeviceId()` / `DeriveKey()`——加密分发的设备指纹与密钥派生 |
+| JSON | `JsonHelper` / `MiniJson` | `Parse` / `AsDict` / `AsList` / `GetStr/GetNum/GetBool`（Unity 2017 JsonUtility 丢嵌套数组，故手写） |
+| 网络 | `HttpUtil` | `Exists` / `GetBytes` / `GetText` / `GetTexture` / `GetAssetBundle` / `FetchBytes/Text/Texture`（协程版） |
+| 下载 | `HttpFileDownloader` / `ResumableDownload` / `SocketDownloader` / `StreamDownloadHandler` | 断点续传（`Run(urls, part, final, size, sha256, progress, cancel, done)`）、socket 下载、流式落盘 |
+| 清单 | `IndexFile` / `IndexFileCache` | `Parse(json)` / `GetAsset(name)` / `PickAsset(name)` / `AssetUrl(name)` / `ArtifactUrl(id, version)` |
+| 压缩 | `ZipHelper` | `ExtractToDirectory` / `ExtractToMemory` / `ExtractEntryToMemory` / `ComputeContentFingerprint(zipPath)`（地图包内容指纹） |
+| 纹理 | `TextureUtil` | `Decode` / `FromFile` / `ToSprite` / `DecodeSprite` / `SpriteFromFile` |
+| 文本 | `AnnounceMentTextLoader` | `Load(file[,subPath])` / `Preload` / `FormatText` / `Exists` / `ClearCache` |
+| 诊断 | `PerfProbe` / `ObjectTracer` / `ObjectTracerMono` | 逐 mod 堆分配探针；对象创建/销毁追踪（`Watch` / `WatchChildren` / `FindByPath`） |
+| 布局 | `UiHelper` | UI 辅助（空壳，保留兼容） |
+
+### Structure
+
+`MGC.Structure.ModpackSaveState`——整合包存档状态（地图传送点用）：`hingePos / hingeVel / sliderPos / sliderVel / camPos / playerPos / playerRot / rbLinearVelocities[] / rbAngularVelocities[] / rbPositions[] / rbAngles[]`。`IMap.Teleportsavestates[]` 就是它。
 
 ---
 
 ## 附录 A：完整类型签名索引
+
 
 > 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 167 个公开类型。
 > 记号：`FIELD`/`PROP`/`METHOD` 后为可见性 + 类型 + 名 + 参数；`ENUM` 为枚举值。
