@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 697,
-  "generatedAt": "2026-12-03T18:16:34",
+  "rev": 698,
+  "generatedAt": "2026-12-03T18:18:48",
   "channels": {
     "stable": {
       "label": "正式",
@@ -25,9 +25,9 @@
           "14fd08c4b94dd59264a2d5eac7e6a28c"
         ]
       },
-      "release": "1.28.0-beta.4(123)",
+      "release": "1.28.0-beta.4(124)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4(123)",
+        "loader:MGCModpack": "1.28.0-beta.4(124)",
         "mod:MGCModpack": "1.2.18"
       }
     }
@@ -161,9 +161,9 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.4(123)",
-          "file": "releases/1.28.0-beta.4(123)/dll/MGCModpack.dll",
-          "sha256": "cb144aebb82538815314efdb5bc2a8782049a56166c5b07aa8bae19a3be7fac4",
+          "version": "1.28.0-beta.4(124)",
+          "file": "releases/1.28.0-beta.4(124)/dll/MGCModpack.dll",
+          "sha256": "6d765b017ccdd822c3bd16c65ec3b0d0e6f3cf5be65e6f2acaa6c083ee4f72a0",
           "size": 805888
         },
         {
@@ -260,11 +260,11 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.4(123)",
+      "id": "1.28.0-beta.4(124)",
       "version": "1.28.0-beta.4",
-      "build": 123,
-      "note": "从 1.28.0-beta.4(122) 全量复制，替换 1 个文件",
-      "createdAt": "2026-12-03T18:16:20",
+      "build": 124,
+      "note": "从 1.28.0-beta.4(123) 全量复制，替换 1 个文件",
+      "createdAt": "2026-12-03T18:18:35",
       "totalSize": 4920072,
       "files": [
         {
@@ -314,7 +314,7 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "cb144aebb82538815314efdb5bc2a8782049a56166c5b07aa8bae19a3be7fac4",
+          "sha256": "6d765b017ccdd822c3bd16c65ec3b0d0e6f3cf5be65e6f2acaa6c083ee4f72a0",
           "size": 805888
         },
         {
@@ -339,7 +339,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "462439dcdc7af098aae92099cf8f00b5117f87e599f44d4c8a897770cc106581",
+          "sha256": "e824eff29642e27de5d5d2ad320c96556b8f926463a51476aaab363614fce35e",
           "size": 2638
         }
       ]
