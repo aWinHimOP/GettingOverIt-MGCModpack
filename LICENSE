@@ -1,0 +1,39 @@
+MIT License
+
+版权所有 (c) 2023 aWinHimOP
+
+本许可证适用于本仓库中以下代码：
+- Scripts/AetherLib.dll
+- Scripts/MGCModpack.dll
+- Scripts/MGC.Modpack.dll
+- Scripts/MGC.Mappack.dll
+
+- Scripts/InGameDebugger.dll 来自 Unity-Runtime-Inspector(https://github.com/DearVa/Unity-Runtime-Inspector)，使用 MIT 许可证，版权归 DearVa 所有。
+- Scripts/Newtonsoft.Json.dll 来自 Newtonsoft.Json(https://github.com/JamesNK/Newtonsoft.Json) ，使用 MIT 许可证，版权归 James Newton-King 所有。
+
+特此免费授予任何获得本软件及相关文档文件（以下简称"软件"）副本的人，
+不受限制地处理本软件的权利，包括但不限于使用、复制、修改、合并、发布、
+分发、再许可和/或销售本软件副本的权利，并允许获得本软件的人这样做，
+但须符合以下条件：
+
+上述版权声明和本许可声明应包含在本软件的所有副本或重要部分中。
+
+本软件按"原样"提供，不提供任何明示或暗示的担保，包括但不限于
+适销性、特定用途适用性和非侵权性的担保。在任何情况下，作者或
+版权持有人均不对因本软件或本软件的使用或其他交易而引起的或与之相关的
+任何索赔、损害或其他责任负责，无论是合同行为、侵权行为还是其他行为。
+
+---
+
+免责声明 / Disclaimer
+
+本仓库是《Getting Over It with Bennett Foddy》（和班尼特福迪一起攻克难关）
+的非官方修改版本（Mod）。
+
+以下内容**不**适用 MIT 许可证，其版权归原作者 Bennett Foddy 及中国区代理
+ZPLAY 所有：
+- Managed/ 目录下的原游戏程序集（如 Assembly-CSharp.dll Unity的源码库等）
+- 任何从原游戏中提取或基于原游戏修改的代码及资源
+
+使用本 mod 前，请确保您已通过正规渠道购买并拥有正版游戏。
+本项目仅供学习交流，请勿用于商业用途。

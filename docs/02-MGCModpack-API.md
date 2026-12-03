@@ -439,6 +439,7 @@ MGC.UI.MGCWatermark.HideAll();
 
 > 以下内容由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 167 个公开类型的字段/属性/方法。
 > 记号：`FIELD`/`PROP`/`METHOD` 后为可见性 + 类型 + 名 + 参数；`ENUM` 为枚举值。
+> 注：下方原始导出头的 `TYPES: 169` 是模块内全部类型（含编译器生成的内部类型）；实际列出的公开类型是 167 个。
 
 ASSEMBLY: MGCModpack 0.0.0.0
 SOURCE: F:/OpenCode/Project/GettingOverIt-MGCModpack/01_源码/程序集/MGCModpack.dll
