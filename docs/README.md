@@ -33,9 +33,9 @@
 ## 你能做什么
 
 - **写 mod**：继承 `ModBase`，用 `RegisterAction`/`RegisterShortcut` 挂功能，用 `MGCStorage` 读写文件。
-- **写地图**：实现 `IMap` 或放文件夹地图 / 地图包，见 [02 的 MapSystem 章节](02-MGCModpack-API.md#map系统)。
+- **写地图**：实现 `IMap` 或放文件夹地图 / 地图包，见 [02 的地图系统章节](02-MGCModpack-API.md#地图系统)。
 - **读游戏状态**：用 `GOI.GameAPI.References` 拿全局引用，见 [03](03-Assembly-CSharp-API.md)。
-- **挂游戏事件**：用 `MGC.Hooks.HookBus` 订阅 `win.check` 等站点，见 [02 的 Hooks 章节](02-MGCModpack-API.md#hooks)。
+- **挂游戏事件**：用 `MGC.Hooks.HookBus` 订阅 `win.check` 等站点，见 [02 的 Hook 系统章节](02-MGCModpack-API.md#hook-系统)。
 - **发布 mod**：走社区源 / 网盘源 / modpack，见 [04](04-Mod开发契约.md#modpack-与分发)。
 
 ## 许可与免责

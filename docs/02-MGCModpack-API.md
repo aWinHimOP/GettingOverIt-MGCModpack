@@ -92,7 +92,7 @@ DebugLogger.LogException("我的mod", ex);
 
 ### `MGC.XmlDiag`
 
-存档 XML 诊断探针（双重 URL 编码修复相关），见 [03](03-Assembly-CSharp-API.md#存档)。
+存档 XML 诊断探针（双重 URL 编码修复相关），见 [03](03-Assembly-CSharp-API.md#5-saviour-savestate-存档)。
 
 ---
 
@@ -437,15 +437,14 @@ MGC.UI.MGCWatermark.HideAll();
 
 ## 附录 A：完整类型签名索引
 
-> 以下内容由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 167 个公开类型的字段/属性/方法。
+> 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 167 个公开类型。
 > 记号：`FIELD`/`PROP`/`METHOD` 后为可见性 + 类型 + 名 + 参数；`ENUM` 为枚举值。
-> 注：下方原始导出头的 `TYPES: 169` 是模块内全部类型（含编译器生成的内部类型）；实际列出的公开类型是 167 个。
+> 注：原始导出头 `TYPES: 169` 是模块内全部类型（含 2 个编译器生成的内部类型），实际列出的公开类型是 167 个。
+
 
 ASSEMBLY: MGCModpack 0.0.0.0
 SOURCE: F:/OpenCode/Project/GettingOverIt-MGCModpack/01_源码/程序集/MGCModpack.dll
 TYPES: 169
-
-
 ### MGC.DebugLogger [public abstract class] base=object
 
 ```text
@@ -512,7 +511,7 @@ TYPES: 169
   METHOD public static void FlushTick()
   METHOD public static void FlushNow()
   METHOD public static void EndSession()
-
+```
 
 ### MGC.LogLevel [public enum] base=Enum
 
@@ -521,7 +520,7 @@ TYPES: 169
   ENUM Info = 1
   ENUM Warn = 2
   ENUM Error = 3
-
+```
 
 ### MGC.MGCConfig [public abstract class] base=object
 
@@ -541,25 +540,25 @@ TYPES: 169
   PROP public string ServerConfigPath {get}
   PROP public string ServerMainPanelPath {get}
   PROP public string ServerRksPath {get}
-
+```
 
 ### MGC.MGCInitializer [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.MGCSelfTestRunner [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.MGCState [public abstract class] base=object
 
 ```text
   FIELD public static bool IsRightHanded
-
+```
 
 ### MGC.MGCStorage [public abstract class] base=object
 
@@ -598,13 +597,12 @@ TYPES: 169
   METHOD public static bool CheckOutOfScope(string path)
   METHOD public static void AuditOutOfScope()
   METHOD public static void InstallBridgeCompat()
-
+```
 
 ### MGC.XmlDiag [internal abstract class] base=object
 
 ```text
 ```
-
 
 ### MGC.Hooks.FastReflect [public abstract class] base=object
 
@@ -629,7 +627,7 @@ TYPES: 169
   METHOD public static string Describe(object target)
   METHOD public static void DumpStats()
   METHOD public static void Clear()
-
+```
 
 ### MGC.Hooks.GameHookBridge [public abstract class] base=object
 
@@ -638,7 +636,7 @@ TYPES: 169
   METHOD public static void Install()
   METHOD public static void Uninstall()
   METHOD public static void Emit(string site, object target, object payload, float f1, float f2, float f3, int i1, bool b1)
-
+```
 
 ### MGC.Hooks.HookBus [public abstract class] base=object
 
@@ -667,7 +665,7 @@ TYPES: 169
   METHOD public static bool SinkValue(string site, object target, float& f1, float& f2, float& f3)
   METHOD public static void DumpStats()
   METHOD public static void ReportUnfired()
-
+```
 
 ### MGC.Hooks.HookContext [public struct] base=ValueType
 
@@ -684,7 +682,7 @@ TYPES: 169
   FIELD public string Site
   FIELD public int Frame
   FIELD public int Flags
-
+```
 
 ### MGC.Hooks.HookHandler [public sealed class] base=MulticastDelegate
 
@@ -693,7 +691,7 @@ TYPES: 169
   METHOD public virtual void Invoke(HookContext& ctx)
   METHOD public virtual IAsyncResult BeginInvoke(HookContext& ctx, AsyncCallback callback, object object)
   METHOD public virtual void EndInvoke(HookContext& ctx, IAsyncResult result)
-
+```
 
 ### MGC.Hooks.HookSites [public abstract class] base=object
 
@@ -714,7 +712,7 @@ TYPES: 169
   FIELD public static string MGCReady = mgc.ready
   FIELD public static string MapLoaded = map.loaded
   FIELD public static string ModLoaded = mod.loaded
-
+```
 
 ### MGC.Logging.DebugLogView [public class] base=MonoBehaviour
 
@@ -745,7 +743,7 @@ TYPES: 169
   METHOD public void SetCategoryEnabled(string name, bool enabled)
   METHOD public bool IsCategoryEnabled(string name)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Logging.LogCategoryInfo [public class] base=object
 
@@ -754,7 +752,7 @@ TYPES: 169
   FIELD public Color Color
   FIELD public bool Enabled
   METHOD public void .ctor()
-
+```
 
 ### MGC.Logging.LogEntry [public class] base=object
 
@@ -775,7 +773,7 @@ TYPES: 169
   PROP public DateTime WallClock {get}
   PROP public string WallClockShort {get}
   METHOD public void .ctor()
-
+```
 
 ### MGC.Logging.LogRegistry [public abstract class] base=object
 
@@ -798,7 +796,7 @@ TYPES: 169
   METHOD public static string ToHex(Color c)
   METHOD public static void EnableAllCategories()
   METHOD public static string ThreadLabel(LogEntry e)
-
+```
 
 ### MGC.Logging.UnityLogHook [public abstract class] base=object
 
@@ -812,13 +810,13 @@ TYPES: 169
   PROP public int CapturedCount {get}
   METHOD public static void Install()
   METHOD public static void Uninstall()
-
+```
 
 ### MGC.Managers.AboutPageManager [public abstract class] base=object
 
 ```text
   METHOD public static void DumpAboutTexts()
-
+```
 
 ### MGC.Managers.AnnouncementManager [public abstract class] base=object
 
@@ -828,13 +826,13 @@ TYPES: 169
   METHOD public static void SelectAnnouncementCategory(int catIndex)
   METHOD public static void EnsureAnnouncementReady()
   METHOD public static void ToggleAnnouncementPanel()
-
+```
 
 ### MGC.Managers.AutoUpdateHost [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.AutoUpdateManager [public abstract class] base=object
 
@@ -844,7 +842,7 @@ TYPES: 169
   METHOD public static void Boot()
   METHOD public static void WhenReady(Action callback)
   METHOD public static void SetEnabled(bool on)
-
+```
 
 ### MGC.Managers.AvatarManager [public abstract class] base=object
 
@@ -853,7 +851,7 @@ TYPES: 169
   METHOD public static Sprite LoadLocalAvatarSpriteCached(string path)
   METHOD public static string BuildApkAssetUrl(string subPath, string fileName)
   METHOD public static void StartAvatarInit()
-
+```
 
 ### MGC.Managers.CommunityManager [public class] base=MonoBehaviour
 
@@ -866,7 +864,7 @@ TYPES: 169
   METHOD public static void Select(Channel channel)
   METHOD public static void Refresh()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.DebugPanelManager [public class] base=MonoBehaviour
 
@@ -899,7 +897,7 @@ TYPES: 169
   METHOD public static void ManualRefresh()
   METHOD public static void OnCloudRecheckClicked()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.DiagnosticsRecorder [public abstract class] base=object
 
@@ -923,7 +921,7 @@ TYPES: 169
   METHOD public static void NoteLifecycle(string text)
   METHOD public static string Export()
   METHOD public static string AutoExportCrashReport()
-
+```
 
 ### MGC.Managers.DpiManager [public abstract class] base=object
 
@@ -945,7 +943,7 @@ TYPES: 169
   METHOD public static void Apply()
   METHOD public static void Install()
   METHOD public static void Uninstall()
-
+```
 
 ### MGC.Managers.GameSettingManager [public class] base=MonoBehaviour
 
@@ -959,13 +957,13 @@ TYPES: 169
   METHOD public static void Initialize(GameObject panelObject)
   METHOD public static void ToggleSubtitles()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.HomePanelManager [public abstract class] base=object
 
 ```text
   METHOD public static void ApplyHomePanelEarly()
-
+```
 
 ### MGC.Managers.MapUIManager [public class] base=MonoBehaviour
 
@@ -975,7 +973,7 @@ TYPES: 169
   METHOD public static void SetMapPanelSetting(GameObject mapPanelRootObj)
   METHOD public static void Initialize(MapManager manager)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.MGCSettingManager [public abstract class] base=object
 
@@ -985,7 +983,7 @@ TYPES: 169
   METHOD public static void ResetToDefaultNickname()
   METHOD public static void ApplyRemoteUI()
   METHOD public static void StartRemoteUIRoutine()
-
+```
 
 ### MGC.Managers.ModpackUIManager [public class] base=MonoBehaviour
 
@@ -993,7 +991,7 @@ TYPES: 169
   PROP public ModpackUIManager Instance {get/set}
   METHOD public void CreateModPanelButtons(Transform modListContent)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.ModUIManager [public class] base=MonoBehaviour
 
@@ -1015,7 +1013,7 @@ TYPES: 169
   METHOD public static void EnsureBindingsAndRefresh(bool force)
   METHOD public static void EnsureTicker()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.PauseButtonManager [public class] base=MonoBehaviour
 
@@ -1028,7 +1026,7 @@ TYPES: 169
   METHOD public void OnPointerExit(PointerEventData eventData)
   METHOD public void ToggleMenu()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.PlayStatisticsManager [public class] base=MonoBehaviour
 
@@ -1048,7 +1046,7 @@ TYPES: 169
   METHOD public int GetTodayRestartCount()
   METHOD public void RegisterGameStart()
   METHOD public void BuildLeaderboard(MonoBehaviour host)
-
+```
 
 ### MGC.Managers.RKSManager [public class] base=MonoBehaviour
 
@@ -1076,7 +1074,7 @@ TYPES: 169
   METHOD public float GetDisplayRKS()
   METHOD public static void SelfTest()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.RKSWhitelistManager [public class] base=MonoBehaviour
 
@@ -1098,14 +1096,14 @@ TYPES: 169
   METHOD public static string DescribeState()
   METHOD public static string GetCurrentRunKey()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.SaveGameGuard [public abstract class] base=object
 
 ```text
   METHOD public static void Tick()
   METHOD public static void Flush()
-
+```
 
 ### MGC.Managers.SelectPanelManager [public class] base=MonoBehaviour
 
@@ -1127,7 +1125,7 @@ TYPES: 169
   METHOD public static void SwitchPanel(string buttonName)
   METHOD public static GameObject GetCurrentPanel()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.ThemeManager [public abstract class] base=object
 
@@ -1151,7 +1149,7 @@ TYPES: 169
   METHOD public static void ReapplyLightBackgroundTint()
   METHOD public static Color ThemedTextOnBackdrop(Transform textTransform, Color themedFallback)
   METHOD public static void TakeOriginalSnapshot()
-
+```
 
 ### MGC.Managers.TopPanelManager [public abstract class] base=object
 
@@ -1165,7 +1163,7 @@ TYPES: 169
   METHOD public static bool SetLabel(string name, string label)
   METHOD public static bool PollClicks()
   METHOD public static void Reset()
-
+```
 
 ### MGC.Managers.UserInfoManager [public class] base=MonoBehaviour
 
@@ -1195,7 +1193,7 @@ TYPES: 169
   METHOD public void SetUserInfo(string nickname, string avatarURL=, string userId=)
   METHOD public void StartRemoteUISetup()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.Diagnostics.DiagEventRing [public sealed class] base=object
 
@@ -1226,7 +1224,7 @@ TYPES: 169
   METHOD public void ForEachInWindow(float from, float to, Action<byte,int,int> visitor)
   METHOD public void AppendEventsInWindow(StringBuilder sb, float from, float to, int maxLines, int& written)
   METHOD public void AppendTimeline(StringBuilder sb, int maxLines)
-
+```
 
 ### MGC.Managers.Diagnostics.DiagLogRing [public sealed class] base=object
 
@@ -1247,7 +1245,7 @@ TYPES: 169
   METHOD public void AppendTail(StringBuilder sb, int lines)
   METHOD public static string LevelName(byte level)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Managers.Diagnostics.ReportZipper [public abstract class] base=object
 
@@ -1255,7 +1253,7 @@ TYPES: 169
   FIELD public static Action<string> Log
   METHOD public static int Pack(string zipPath, List<Entry> entries, string& error)
   METHOD public static string[] ListEntries(string zipPath)
-
+```
 
 ### MGC.Managers.Diagnostics.SystemProbe [public abstract class] base=object
 
@@ -1263,7 +1261,7 @@ TYPES: 169
   FIELD public static string Unknown = (unknown)
   METHOD public static string AccessibilityServices()
   METHOD public static string AccessibilityEnabled()
-
+```
 
 ### MGC.Mappack.DefaultMap [public class] base=MapBase
 
@@ -1282,7 +1280,7 @@ TYPES: 169
   METHOD public override void Load()
   METHOD public override void Unload()
   METHOD public void .ctor()
-
+```
 
 ### MGC.MapSystem.ExternalMap [public class] base=MapBase
 
@@ -1303,7 +1301,7 @@ TYPES: 169
   METHOD public string GetExtractedDir()
   METHOD public override void Load()
   METHOD public override void Unload()
-
+```
 
 ### MGC.MapSystem.FolderMap [public class] base=MapBase
 
@@ -1322,13 +1320,13 @@ TYPES: 169
   METHOD public void .ctor(string mapName, string mapDir, string scenePath)
   METHOD public override void Load()
   METHOD public override void Unload()
-
+```
 
 ### MGC.MapSystem.FolderMapProvider [public abstract class] base=object
 
 ```text
   METHOD public static List<IMap> ScanAndRegister(string rootDir)
-
+```
 
 ### MGC.MapSystem.IMap [public interface] base=-
 
@@ -1351,7 +1349,7 @@ TYPES: 169
   METHOD public virtual abstract void Unload()
   METHOD public virtual abstract void SaveConfig()
   METHOD public virtual abstract void LoadConfig()
-
+```
 
 ### MGC.MapSystem.MapBase [public abstract class] base=object
 
@@ -1389,7 +1387,7 @@ TYPES: 169
   METHOD public virtual void ChangeTreeCamera(bool isOn)
   METHOD public virtual void ClearOriginalMap()
   METHOD protected void .ctor()
-
+```
 
 ### MGC.MapSystem.MapConfig [public class] base=object
 
@@ -1403,7 +1401,7 @@ TYPES: 169
   FIELD public string customConfig
   FIELD public List<SplitConfig> splits
   METHOD public void .ctor()
-
+```
 
 ### MGC.MapSystem.MapLoadScreen [public abstract class] base=object
 
@@ -1412,7 +1410,7 @@ TYPES: 169
   METHOD public static void Begin()
   METHOD public static void Finish()
   METHOD public static void Tick()
-
+```
 
 ### MGC.MapSystem.MapManager [public class] base=MonoBehaviour
 
@@ -1433,7 +1431,7 @@ TYPES: 169
   METHOD public void MarkAsExternal(string mapName)
   METHOD public bool IsExternalMap(string mapName)
   METHOD public static MapManager EnsureExists()
-
+```
 
 ### MGC.MapSystem.MapPackConfig [public class] base=object
 
@@ -1446,7 +1444,7 @@ TYPES: 169
   FIELD public string entryDll
   FIELD public string minModpackVersion
   METHOD public void .ctor()
-
+```
 
 ### MGC.MapSystem.MappackDownloader [public abstract class] base=object
 
@@ -1467,13 +1465,13 @@ TYPES: 169
   METHOD public static string FormatSize(long bytes)
   METHOD public static void Download(PackEntry e, Action<bool,string> done)
   METHOD public static bool Delete(PackEntry e)
-
+```
 
 ### MGC.MapSystem.MappackDownloaderHost [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.MapSystem.MapPackManager [public abstract class] base=object
 
@@ -1493,7 +1491,7 @@ TYPES: 169
   METHOD public static Texture2D GetMapPackThumbnail(string packName)
   METHOD public static string ReadDescriptionFromZip(string zipPath)
   METHOD public static void ClearLoadedPacksCache()
-
+```
 
 ### MGC.MapSystem.LevelImporter.LevelMetadata [public class] base=object
 
@@ -1515,7 +1513,7 @@ TYPES: 169
   PROP public bool CenterCamera {get/set}
   METHOD public void .ctor(string levelName, Dictionary<string,string> settings, byte[] thumbnail, byte thumbnailFormat)
   METHOD public Texture2D GetThumbnail()
-
+```
 
 ### MGC.MapSystem.LevelImporter.LevelRuntime [public abstract class] base=object
 
@@ -1525,7 +1523,7 @@ TYPES: 169
   FIELD public static bool IsDefault
   METHOD public static void Reset()
   METHOD public static void Set(LevelMetadata metadata, string levelPath)
-
+```
 
 ### MGC.MapSystem.LevelImporter.LevelSegmentProvider [public class] base=object
 
@@ -1535,14 +1533,14 @@ TYPES: 169
   METHOD public void .ctor(LevelMetadata meta)
   METHOD public virtual bool IsPlayerInStartArea(Vector2 playerPosition)
   METHOD public virtual bool IsPlayerInSegment(Vector2 playerPosition, int segmentIndex)
-
+```
 
 ### MGC.MapSystem.LevelImporter.MapApplyOptions [public abstract class] base=object
 
 ```text
   METHOD public static LevelMetadata ApplyFromScene(string sceneAbsPath, GameObject player)
   METHOD public static void Apply(LevelMetadata metadata, GameObject player)
-
+```
 
 ### MGC.MapSystem.LevelImporter.MapBundleLoader [public abstract class] base=object
 
@@ -1555,7 +1553,7 @@ TYPES: 169
   METHOD public static string GetThumbnailPath(string sceneAbsPath)
   METHOD public static Dictionary<string,string> ReadMetadata(string metadataAbsPath)
   METHOD public static Texture2D LoadThumbnail(string sceneAbsPath)
-
+```
 
 ### MGC.MapSystem.LevelImporter.MapSceneLoader [public abstract class] base=object
 
@@ -1569,7 +1567,7 @@ TYPES: 169
   METHOD public static IEnumerator Load(string sceneAbsPath, Action<AssetBundle,Scene> onDone, bool waitSceneRoutine)
   METHOD public static IEnumerator Load(string sceneAbsPath, Action onSceneLoaded, Action<AssetBundle,Scene> onDone, bool waitSceneRoutine)
   METHOD public static void ForceReset()
-
+```
 
 ### MGC.MapSystem.LevelImporter.MapSceneRoutineWaiter [public abstract class] base=object
 
@@ -1578,7 +1576,7 @@ TYPES: 169
   METHOD public static IEnumerator WaitForNext()
   METHOD public static void Reset()
   METHOD public static void Unsubscribe()
-
+```
 
 ### MGC.ModSystem.CommunitySource [public abstract class] base=object
 
@@ -1593,13 +1591,13 @@ TYPES: 169
   METHOD public static void ForceRefresh()
   METHOD public static void Kick()
   METHOD public static List<Row> Merged()
-
+```
 
 ### MGC.ModSystem.CommunitySourceHost [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.ModSystem.IMod [public interface] base=-
 
@@ -1624,7 +1622,7 @@ TYPES: 169
   METHOD public virtual abstract void SaveConfig()
   METHOD public virtual abstract void LoadConfig()
   METHOD public virtual abstract void LateUpdate(float deltaTime, GameObject player)
-
+```
 
 ### MGC.ModSystem.ModAction [public class] base=object
 
@@ -1636,7 +1634,7 @@ TYPES: 169
   FIELD public ModBase Owner
   FIELD public Action Handler
   METHOD public void .ctor()
-
+```
 
 ### MGC.ModSystem.ModActionGate [public abstract class] base=object
 
@@ -1648,7 +1646,7 @@ TYPES: 169
   METHOD public static void RegisterMenuGuard(string modName, Action<bool> onBlockChanged)
   METHOD public static void SetBlocked(string modName, bool blocked)
   METHOD public static bool IsBlocked(string modName)
-
+```
 
 ### MGC.ModSystem.ModActionRegistry [public abstract class] base=object
 
@@ -1660,7 +1658,7 @@ TYPES: 169
   METHOD public static ModAction Find(string id)
   METHOD public static List<ModAction> GetAll()
   METHOD public static bool Invoke(string id)
-
+```
 
 ### MGC.ModSystem.ModBase [public abstract class] base=object
 
@@ -1717,7 +1715,7 @@ TYPES: 169
   METHOD public void ResubscribeAll()
   METHOD public virtual void LateUpdate(float deltaTime, GameObject player)
   METHOD protected void .ctor()
-
+```
 
 ### MGC.ModSystem.ModHelper [public abstract class] base=object
 
@@ -1730,7 +1728,7 @@ TYPES: 169
   METHOD public static bool ToggleMod(string modName)
   METHOD public static IMod GetMod(string modName)
   METHOD public static List<IMod> GetAllMods()
-
+```
 
 ### MGC.ModSystem.ModManager [public class] base=MonoBehaviour
 
@@ -1753,7 +1751,7 @@ TYPES: 169
   METHOD public void UnloadAllMods()
   METHOD public static ModManager EnsureExists()
   METHOD public void .ctor()
-
+```
 
 ### MGC.ModSystem.ModpackConfig [public class] base=object
 
@@ -1771,7 +1769,7 @@ TYPES: 169
   FIELD public string PlayerDeviceId
   FIELD public string AuthorMark
   METHOD public void .ctor()
-
+```
 
 ### MGC.ModSystem.ModpackDownloader [public abstract class] base=object
 
@@ -1796,7 +1794,7 @@ TYPES: 169
   METHOD public static bool Delete(PackEntry e)
   METHOD public static bool HasLocalFile(PackEntry e)
   METHOD public static bool IsUpdateAvailable(PackEntry e)
-
+```
 
 ### MGC.ModSystem.ModpackEncryption [public abstract class] base=object
 
@@ -1806,7 +1804,7 @@ TYPES: 169
   METHOD public static void ClearPrivateKeyCache()
   METHOD public static byte[] DecryptModpack(byte[] data, string& playerDeviceId, string& authorMark)
   METHOD public static void EnsureKeyPair()
-
+```
 
 ### MGC.ModSystem.ModpackManager [public class] base=object
 
@@ -1822,7 +1820,7 @@ TYPES: 169
   METHOD public void LoadEnabledModpacks()
   METHOD public void RefreshScan()
   METHOD public void .ctor()
-
+```
 
 ### MGC.ModSystem.NetdiskSource [public abstract class] base=object
 
@@ -1835,13 +1833,13 @@ TYPES: 169
   FIELD public static string Note
   METHOD public static void Kick()
   METHOD public static void ForceRefresh()
-
+```
 
 ### MGC.ModSystem.NetdiskSourceHost [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.ModSystem.PackSource [public abstract class] base=object
 
@@ -1856,13 +1854,13 @@ TYPES: 169
   METHOD public static string[] Candidates(string file, string fallbackUrl)
   METHOD public static string NewStructurePath(string file)
   METHOD public static string Describe()
-
+```
 
 ### MGC.ModSystem.PackSourceHost [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.Services.AssetBundleLoader [public abstract class] base=object
 
@@ -1874,7 +1872,7 @@ TYPES: 169
   METHOD public static void ClearAll()
   METHOD public static AssetBundle LoadFromFile(string bundlePath)
   METHOD public static GameObject LoadGameObjectFromFile(string bundlePath, string assetName)
-
+```
 
 ### MGC.Services.ConfigCategory [public enum] base=Enum
 
@@ -1883,7 +1881,7 @@ TYPES: 169
   ENUM Mod = 1
   ENUM Map = 2
   ENUM Shared = 3
-
+```
 
 ### MGC.Services.ConfigService [public abstract class] base=object
 
@@ -1900,14 +1898,14 @@ TYPES: 169
   METHOD public static bool Has(ConfigCategory category, string owner, string key)
   METHOD public static void Delete(ConfigCategory category, string owner, string key)
   METHOD public static List<string> Keys(ConfigCategory category, string owner)
-
+```
 
 ### MGC.Services.GoldPotFix [public abstract class] base=object
 
 ```text
   METHOD public static IEnumerator Watch()
   METHOD public static bool EnsureGold()
-
+```
 
 ### MGC.Services.IconLoader [public abstract class] base=object
 
@@ -1922,13 +1920,13 @@ TYPES: 169
   METHOD public static void PreloadBatch(string[] iconNames, string subPath=Icons)
   METHOD public static string GetLastLoaded()
   METHOD public static string GetCacheStats()
-
+```
 
 ### MGC.Services.ImageCache [public abstract class] base=object
 
 ```text
   PROP public string ImageCacheDir {get}
-
+```
 
 ### MGC.Services.IServices [public abstract class] base=object
 
@@ -1942,7 +1940,7 @@ TYPES: 169
   METHOD public static void Unsubscribe(Action<TEvent> handler)
   METHOD public static void Publish(TEvent eventData)
   METHOD public static int SubscriberCount()
-
+```
 
 ### MGC.Services.MemoryCacheManager [public class] base=MonoBehaviour
 
@@ -1956,7 +1954,7 @@ TYPES: 169
   METHOD public CacheStats GetStats()
   METHOD public void CleanupExpired()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ModShortcutHandle [public class] base=object
 
@@ -1970,7 +1968,7 @@ TYPES: 169
   METHOD public bool ClearVisibleCondition()
   METHOD public bool SetPosition(float x, float y)
   METHOD public bool SetAction(string actionId)
-
+```
 
 ### MGC.Shortcuts.ShortcutActionInfo [public class] base=object
 
@@ -1984,7 +1982,7 @@ TYPES: 169
   FIELD public Action Handler
   FIELD public Sprite Icon
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutButtonView [public class] base=MonoBehaviour
 
@@ -2006,7 +2004,7 @@ TYPES: 169
   METHOD public virtual void OnDrag(PointerEventData eventData)
   METHOD public virtual void OnEndDrag(PointerEventData eventData)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutCatalog [public abstract class] base=object
 
@@ -2020,7 +2018,7 @@ TYPES: 169
   METHOD public static bool Invoke(string id)
   METHOD public static Sprite GetIcon(ShortcutActionInfo info)
   METHOD public static void Invalidate()
-
+```
 
 ### MGC.Shortcuts.ShortcutDragWindow [public class] base=MonoBehaviour
 
@@ -2032,14 +2030,14 @@ TYPES: 169
   METHOD public virtual void OnBeginDrag(PointerEventData eventData)
   METHOD public virtual void OnDrag(PointerEventData eventData)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutEditor [public class] base=MonoBehaviour
 
 ```text
   METHOD public void MarkDirty()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutItem [public class] base=object
 
@@ -2057,7 +2055,7 @@ TYPES: 169
   FIELD public string OwnerMod
   FIELD public string OwnerKey
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutLayout [public class] base=object
 
@@ -2069,7 +2067,7 @@ TYPES: 169
   FIELD public string[] ClaimedKeys
   FIELD public ShortcutItem[] Items
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutListRow [public class] base=MonoBehaviour
 
@@ -2080,7 +2078,7 @@ TYPES: 169
   FIELD public Action<int> DoubleClicked
   METHOD public virtual void OnPointerClick(PointerEventData eventData)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutManager [public abstract class] base=object
 
@@ -2125,7 +2123,7 @@ TYPES: 169
   METHOD public static void CloseEditor()
   METHOD public static void OnRuntimeTap(int number)
   METHOD public static void ShowToast(string message)
-
+```
 
 ### MGC.Shortcuts.ShortcutOverlay [public class] base=MonoBehaviour
 
@@ -2133,7 +2131,7 @@ TYPES: 169
   METHOD public void MarkDirty()
   METHOD public void SetConfirmDimmed(int number, bool dimmed)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutStorage [public abstract class] base=object
 
@@ -2149,14 +2147,14 @@ TYPES: 169
   METHOD public static bool Save(ShortcutLayout layout)
   METHOD public static ShortcutLayout CreateDefault()
   METHOD public static void Normalize(ShortcutLayout layout)
-
+```
 
 ### MGC.Shortcuts.ShortcutToast [public class] base=MonoBehaviour
 
 ```text
   METHOD public static void Show(string message)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Shortcuts.ShortcutUIKit [internal abstract class] base=object
 
@@ -2186,7 +2184,7 @@ TYPES: 169
   METHOD public static GameObject LayoutRow(Transform parent, float height)
   METHOD public static Color Hex(string hex, float alpha)
   METHOD public static void BringToFront(GameObject go)
-
+```
 
 ### MGC.Structure.ModpackSaveState [public class] base=object
 
@@ -2203,7 +2201,7 @@ TYPES: 169
   PROP public Vector2[] rbPositions {get/set}
   PROP public float[] rbAngles {get/set}
   METHOD public void .ctor()
-
+```
 
 ### MGC.Timer.BestRecords [public class] base=object
 
@@ -2220,7 +2218,7 @@ TYPES: 169
   FIELD public bool HasRunBaseline
   FIELD public bool UseBestSegmentBaseline
   METHOD public void .ctor()
-
+```
 
 ### MGC.Timer.ISegmentProvider [public interface] base=-
 
@@ -2228,7 +2226,7 @@ TYPES: 169
   PROP public int SegmentCount {get}
   METHOD public virtual abstract bool IsPlayerInStartArea(Vector2 playerPosition)
   METHOD public virtual abstract bool IsPlayerInSegment(Vector2 playerPosition, int segmentIndex)
-
+```
 
 ### MGC.Timer.RunRecord [public class] base=object
 
@@ -2243,7 +2241,7 @@ TYPES: 169
   FIELD public float BestTime
   FIELD public long LastClearTicks
   METHOD public void .ctor()
-
+```
 
 ### MGC.Timer.RunSplitsArchive [public abstract class] base=object
 
@@ -2262,7 +2260,7 @@ TYPES: 169
   METHOD public static bool IsUsable(RunSplitsSnapshot s)
   METHOD public static SegmentProgress DisplayProgress(RunSplitsSnapshot s)
   METHOD public static void ResetMemory()
-
+```
 
 ### MGC.Timer.RunSplitsSnapshot [public class] base=object
 
@@ -2290,7 +2288,7 @@ TYPES: 169
   METHOD public SegmentProgress ToProgress()
   METHOD public BestRecords ToBest()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Timer.SegmentProgress [public struct] base=ValueType
 
@@ -2300,7 +2298,7 @@ TYPES: 169
   FIELD public bool IsFinished
   FIELD public float[] Splits
   FIELD public float[] Segments
-
+```
 
 ### MGC.Timer.SegmentTimerData [public class] base=object
 
@@ -2311,7 +2309,7 @@ TYPES: 169
   FIELD public float[] BestRunSplits
   FIELD public float[] BestRunSegments
   METHOD public void .ctor()
-
+```
 
 ### MGC.Timer.SegmentTimerManager [public class] base=MonoBehaviour
 
@@ -2340,7 +2338,7 @@ TYPES: 169
   METHOD public string GetCurrentRecordPath()
   METHOD public string GetCurrentRunKey()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Timer.SegmentTimerStorage [public abstract class] base=object
 
@@ -2351,7 +2349,7 @@ TYPES: 169
   METHOD public static RunRecord Load(string runKey)
   METHOD public static void Save(string runKey, RunRecord record)
   METHOD public static void Delete(string runKey)
-
+```
 
 ### MGC.Timer.SplitsTimerView [public class] base=object
 
@@ -2390,14 +2388,14 @@ TYPES: 169
   METHOD public static string FormatTime(float seconds)
   METHOD public static string FormatDelta(float delta)
   METHOD public void Destroy()
-
+```
 
 ### MGC.UI.FadeFollower [public class] base=MonoBehaviour
 
 ```text
   METHOD public static void Attach(GameObject go)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.MainMenuRecordGuard [public abstract class] base=object
 
@@ -2408,7 +2406,7 @@ TYPES: 169
   METHOD public static void EnsureTicker()
   METHOD public static void Apply()
   METHOD public static void Release()
-
+```
 
 ### MGC.UI.NewGameGuard [internal class] base=MonoBehaviour
 
@@ -2419,13 +2417,13 @@ TYPES: 169
   METHOD public virtual void OnPointerUp(PointerEventData eventData)
   METHOD public virtual void OnPointerExit(PointerEventData eventData)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.RecordGuardTicker [internal class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.RewardBadge [public class] base=MonoBehaviour
 
@@ -2441,7 +2439,7 @@ TYPES: 169
   METHOD public static void ClearExtraLines()
   METHOD public static void ClearSnapshot()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.RewardWinLock [public class] base=MonoBehaviour
 
@@ -2452,14 +2450,14 @@ TYPES: 169
   METHOD public static void Begin(object target)
   METHOD public static void NotifyGameBest(bool broke)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.ShellBinder [public abstract class] base=object
 
 ```text
   FIELD public static string ShellTypeName = MGC.UI.MGCScriptShell
   METHOD public static int Bind(GameObject root)
-
+```
 
 ### MGC.UI.SplitsTableView [public class] base=object
 
@@ -2501,7 +2499,7 @@ TYPES: 169
   METHOD public static string FormatSplit(double seconds)
   METHOD public static string FormatDelta(double seconds)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.ToastStack [public class] base=MonoBehaviour
 
@@ -2514,7 +2512,7 @@ TYPES: 169
   METHOD public static void ShowLoadedMods()
   METHOD public static ToastStack EnsureExists()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.UIGraphic [public abstract class] base=object
 
@@ -2525,7 +2523,7 @@ TYPES: 169
   METHOD public static bool SetOpaque(Transform tr, Color color)
   METHOD public static List<Transform> CollectFills(Transform root, bool includeInactive)
   METHOD public static Rect GetRect(Transform tr)
-
+```
 
 ### MGC.UI.UIInitializer [public abstract class] base=object
 
@@ -2536,7 +2534,7 @@ TYPES: 169
   METHOD public static void ExitGame()
   METHOD public static void ToggleSubtitles()
   METHOD public static void RefreshGameInfo()
-
+```
 
 ### MGC.UI.UIRegistry [public abstract class] base=object
 
@@ -2558,13 +2556,13 @@ TYPES: 169
   PROP public GameObject CommunityPanel {get}
   METHOD public static void RegisterPanel(string id, GameObject obj)
   METHOD public static void Clear()
-
+```
 
 ### MGC.UI.UserInfoPanelFollower [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.UserInfoPanelView [public class] base=object
 
@@ -2581,7 +2579,7 @@ TYPES: 169
   METHOD public void SetActive(bool on)
   METHOD public void Destroy()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.VersionBadge [public class] base=MonoBehaviour
 
@@ -2608,7 +2606,7 @@ TYPES: 169
   METHOD public static List<string> GetSessionMapList()
   METHOD public static List<string> GetSessionModpackList()
   METHOD public static List<string> GetSessionMapPackList()
-
+```
 
 ### MGC.UI.Controls.AccordionItem [public class] base=MonoBehaviour
 
@@ -2622,13 +2620,13 @@ TYPES: 169
   METHOD public void SetContentDirty()
   METHOD public void RefreshHeight()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.AutoLayoutHeight [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.AutoLayoutHeightForControl [public class] base=MonoBehaviour
 
@@ -2639,13 +2637,13 @@ TYPES: 169
   METHOD public void Refresh()
   METHOD public void SetText(string text)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.ButtonClickFeedback [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.ContentHeightUpdater [public class] base=MonoBehaviour
 
@@ -2655,7 +2653,7 @@ TYPES: 169
   METHOD public void SetContentDirty()
   METHOD public void ForceUpdate()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.CustomDropdown [public class] base=MonoBehaviour
 
@@ -2673,7 +2671,7 @@ TYPES: 169
   METHOD public void SetOptions(List<string> newOptions, int defaultIndex=0)
   METHOD public void Initialize()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.DoubleClickConfirmButton [public class] base=MonoBehaviour
 
@@ -2684,7 +2682,7 @@ TYPES: 169
   PROP public bool IsWaitingForConfirmation {get}
   METHOD public void ResetImmediately()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.FoldoutControl [public class] base=MonoBehaviour
 
@@ -2700,7 +2698,7 @@ TYPES: 169
   METHOD public void Initialize()
   METHOD public void SetOptions(List<string> newOptions, int defaultIndex=0)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.PanelLink [public class] base=MonoBehaviour
 
@@ -2718,7 +2716,7 @@ TYPES: 169
   METHOD public void ForceIdle()
   METHOD public void SyncState(bool open)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.PanelTransition [public class] base=object
 
@@ -2730,7 +2728,7 @@ TYPES: 169
   METHOD public static void CaptureBasePosition(GameObject panelObj)
   METHOD public static bool TryGetBasePosition(GameObject panelObj, Vector2& pos)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.PolygonGraphic [public class] base=MaskableGraphic
 
@@ -2738,7 +2736,7 @@ TYPES: 169
   METHOD public void SetPolygon(Vector2[] points)
   METHOD protected override void OnPopulateMesh(VertexHelper vh)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.RoundedRect [public class] base=MaskableGraphic
 
@@ -2783,7 +2781,7 @@ TYPES: 169
   METHOD public void Toggle()
   METHOD public static void BindPress(RectTransform rt, float pressedScale=0.96)
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.ShapeMorph [public abstract class] base=object
 
@@ -2794,7 +2792,7 @@ TYPES: 169
   METHOD public static void Close(RectTransform panel, RectTransform button, float duration, Action onDone)
   METHOD public static void FinishNow()
   METHOD public static void Abort()
-
+```
 
 ### MGC.UI.Controls.TextHeightUpdater [public class] base=MonoBehaviour
 
@@ -2804,7 +2802,7 @@ TYPES: 169
   METHOD public void SetContentDirty()
   METHOD public void ForceUpdate()
   METHOD public void .ctor()
-
+```
 
 ### MGC.UI.Controls.UIControls [public abstract class] base=object
 
@@ -2822,7 +2820,7 @@ TYPES: 169
   METHOD public static GameObject CreateDropdown(Transform parent, string label, List<string> options, int defaultIndex=0, UnityAction<int> onChanged=, bool showBackground=False)
   METHOD public static GameObject CreateFoldout(Transform parent, string label, List<string> options, int defaultIndex=0, UnityAction<int> onChanged=, bool showBackground=False)
   METHOD public static GameObject CreateToggle(Transform parent, string label, bool isOn, UnityAction<bool> onChanged, bool showBackground=False, bool hideValueText=False)
-
+```
 
 ### MGC.UI.Controls.UIFill [public struct] base=ValueType
 
@@ -2833,7 +2831,7 @@ TYPES: 169
   PROP public Color Solid {get}
   METHOD public void .ctor(Color c)
   METHOD public void .ctor(Color top, Color bottom)
-
+```
 
 ### MGC.UI.Controls.UIPalette [public abstract class] base=object
 
@@ -2841,7 +2839,7 @@ TYPES: 169
   FIELD public static readonly Color Active
   FIELD public static readonly Color Idle
   METHOD public static bool Same(Color a, Color b)
-
+```
 
 ### MGC.Utils.AnnounceMentTextLoader [public abstract class] base=object
 
@@ -2854,7 +2852,7 @@ TYPES: 169
   METHOD public static string Load(string fileName=announcement.txt, string subPath=Announcements)
   METHOD public static void Preload(string fileName=announcement.txt, string subPath=Announcements)
   METHOD public static bool Exists(string fileName=announcement.txt, string subPath=Announcements)
-
+```
 
 ### MGC.Utils.DeviceChannel [public abstract class] base=object
 
@@ -2869,21 +2867,21 @@ TYPES: 169
   METHOD public static string EscapeRichText(string s)
   METHOD public static List<string> MatchKeys()
   METHOD public static void Hook()
-
+```
 
 ### MGC.Utils.DeviceIdentifier [public abstract class] base=object
 
 ```text
   METHOD public static string GetDeviceId()
   METHOD public static byte[] DeriveKey()
-
+```
 
 ### MGC.Utils.HttpFileDownloader [public abstract class] base=object
 
 ```text
   METHOD public static Job Start(string url, string partPath, long totalHint)
   METHOD public static void Cancel(Job job)
-
+```
 
 ### MGC.Utils.HttpUtil [public abstract class] base=object
 
@@ -2896,7 +2894,7 @@ TYPES: 169
   METHOD public static IEnumerator FetchBytes(string url, int timeout, Action<byte[]> onOk, Action<string> onFail=)
   METHOD public static IEnumerator FetchText(string url, int timeout, Action<string> onOk, Action<string> onFail=)
   METHOD public static IEnumerator FetchTexture(string url, int timeout, Action<Texture2D> onOk, Action<string> onFail=)
-
+```
 
 ### MGC.Utils.IndexFile [public sealed class] base=object
 
@@ -2918,7 +2916,7 @@ TYPES: 169
   METHOD public Channel PickChannel()
   METHOD public static bool Matches(Target t)
   METHOD public void .ctor()
-
+```
 
 ### MGC.Utils.IndexFileCache [public abstract class] base=object
 
@@ -2928,13 +2926,12 @@ TYPES: 169
   METHOD public static void Invalidate()
   METHOD public static string AssetUrl(string name)
   METHOD public static string ArtifactUrl(string id, string version)
-
+```
 
 ### MGC.Utils.JsonHelper [public abstract class] base=object
 
 ```text
 ```
-
 
 ### MGC.Utils.MiniJson [public abstract class] base=object
 
@@ -2949,7 +2946,7 @@ TYPES: 169
   METHOD public static string GetStr(object dict, string key)
   METHOD public static long GetNum(object dict, string key)
   METHOD public static bool GetBool(object dict, string key)
-
+```
 
 ### MGC.Utils.ObjectTracer [public abstract class] base=object
 
@@ -2961,7 +2958,7 @@ TYPES: 169
   METHOD public static void Forget(string path)
   METHOD public static void Forget(GameObject go)
   METHOD public static GameObject FindByPath(string path)
-
+```
 
 ### MGC.Utils.ObjectTracerMono [public class] base=MonoBehaviour
 
@@ -2984,13 +2981,13 @@ TYPES: 169
   FIELD public float angularVelocityThreshold
   METHOD public string GetPath()
   METHOD public void .ctor()
-
+```
 
 ### MGC.Utils.PerfProbe [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MGC.Utils.ResumableDownload [public abstract class] base=object
 
@@ -2998,13 +2995,13 @@ TYPES: 169
   FIELD public static float CooldownSeconds = 20
   METHOD public static string PartialInfo(string partPath, long expectSize)
   METHOD public static IEnumerator Run(string[] urls, string partPath, string finalPath, long expectSize, string expectSha256, Action<float> onProgress, Func<bool> isCancelled, Action<bool,string> done)
-
+```
 
 ### MGC.Utils.SocketDownloader [public abstract class] base=object
 
 ```text
   METHOD public static IEnumerator Download(string url, string filePath, long expectSize, Action<float> onProgress, Func<bool> isCancelled, Action<bool,string> done)
-
+```
 
 ### MGC.Utils.StreamDownloadHandler [public class] base=DownloadHandlerScript
 
@@ -3016,7 +3013,7 @@ TYPES: 169
   METHOD protected override bool ReceiveData(byte[] data, int dataLength)
   METHOD protected override void CompleteContent()
   METHOD public void CloseFile()
-
+```
 
 ### MGC.Utils.TextureUtil [public abstract class] base=object
 
@@ -3026,13 +3023,12 @@ TYPES: 169
   METHOD public static Sprite ToSprite(Texture2D tex, string name=)
   METHOD public static Sprite DecodeSprite(byte[] data, string name=)
   METHOD public static Sprite SpriteFromFile(string path, string name=)
-
+```
 
 ### MGC.Utils.UiHelper [public abstract class] base=object
 
 ```text
 ```
-
 
 ### MGC.Utils.ZipHelper [public abstract class] base=object
 
@@ -3042,4 +3038,5 @@ TYPES: 169
   METHOD public static Dictionary<string,byte[]> ExtractToMemory(byte[] zipData)
   METHOD public static string ComputeContentFingerprint(string zipPath)
   METHOD public static byte[] ExtractEntryToMemory(byte[] zipData, string entryName)
+```
 

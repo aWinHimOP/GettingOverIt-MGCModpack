@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MGCModpack 开发者文档</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-side: #f7f7f7;
+    --bg-code: #f5f5f5;
+    --border: #e3e3e3;
+    --text: #242424;
+    --text-muted: #666;
+    --link: #0969da;
+    --active: #e8f0fe;
+    --accent: #0969da;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", Roboto, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    font-size: 15px;
+    line-height: 1.65;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+  }
+  /* 左侧目录 */
+  #sidebar {
+    width: 280px;
+    min-width: 280px;
+    height: 100%;
+    background: var(--bg-side);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #sidebar header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  #sidebar header h1 {
+    font-size: 16px;
+    margin: 0 0 4px;
+    font-weight: 600;
+  }
+  #sidebar header p {
+    margin: 0;
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+  #nav {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px 0;
+  }
+  #nav .group {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: 12px 20px 4px;
+    font-weight: 600;
+  }
+  #nav a {
+    display: block;
+    padding: 7px 20px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    border-left: 3px solid transparent;
+  }
+  #nav a:hover { background: #eaeaea; }
+  #nav a.active {
+    background: var(--active);
+    border-left-color: var(--accent);
+    color: var(--link);
+    font-weight: 600;
+  }
+  #sidebar footer {
+    padding: 10px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  /* 右侧内容 */
+  #main {
+    flex: 1;
+    height: 100%;
+    overflow-y: auto;
+    padding: 0;
+  }
+  #content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 32px 44px 80px;
+  }
+  #content h1, #content h2, #content h3, #content h4, #content h5, #content h6 {
+    line-height: 1.35;
+    margin: 1.6em 0 .6em;
+    font-weight: 600;
+  }
+  #content h1 { font-size: 28px; border-bottom: 1px solid var(--border); padding-bottom: .3em; margin-top: 0; }
+  #content h2 { font-size: 22px; border-bottom: 1px solid var(--border); padding-bottom: .25em; }
+  #content h3 { font-size: 18px; }
+  #content h4 { font-size: 16px; }
+  #content p { margin: .8em 0; }
+  #content ul, #content ol { padding-left: 26px; margin: .8em 0; }
+  #content li { margin: .3em 0; }
+  #content a { color: var(--link); text-decoration: none; }
+  #content a:hover { text-decoration: underline; }
+  #content code {
+    background: var(--bg-code);
+    padding: .15em .4em;
+    border-radius: 4px;
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: .9em;
+  }
+  #content pre {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    line-height: 1.45;
+  }
+  #content pre code { background: none; padding: 0; font-size: 13px; }
+  #content table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 1em 0;
+    display: block;
+    overflow-x: auto;
+  }
+  #content th, #content td {
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    text-align: left;
+    font-size: 14px;
+  }
+  #content th { background: var(--bg-side); font-weight: 600; }
+  #content blockquote {
+    margin: 1em 0;
+    padding: .2em 16px;
+    border-left: 4px solid var(--border);
+    color: var(--text-muted);
+  }
+  #content hr { border: none; border-top: 1px solid var(--border); margin: 2em 0; }
+  #content .anchor { color: inherit; text-decoration: none; }
+  #content .loading { color: var(--text-muted); font-style: italic; }
+  /* 移动端 */
+  #menuBtn {
+    display: none;
+    position: fixed;
+    top: 12px; left: 12px;
+    z-index: 10;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  @media (max-width: 760px) {
+    #sidebar { position: fixed; z-index: 20; transform: translateX(-100%); transition: transform .2s; box-shadow: 2px 0 8px rgba(0,0,0,.1); }
+    #sidebar.open { transform: translateX(0); }
+    #menuBtn { display: block; }
+    #content { padding: 56px 18px 60px; }
+  }
+</style>
+</head>
+<body>
+
+<button id="menuBtn" aria-label="目录">&#9776;</button>
+
+<aside id="sidebar">
+  <header>
+    <h1>MGCModpack 开发者文档</h1>
+    <p>api 由 Cecil 从实际 DLL 反射导出</p>
+  </header>
+  <nav id="nav">
+    <div class="group">开始</div>
+    <a href="README.md" data-doc="README.md">文档索引</a>
+    <a href="01-快速开始.md" data-doc="01-快速开始.md">01 · 快速开始</a>
+    <div class="group">API 参考</div>
+    <a href="02-MGCModpack-API.md" data-doc="02-MGCModpack-API.md">02 · MGCModpack API</a>
+    <a href="03-Assembly-CSharp-API.md" data-doc="03-Assembly-CSharp-API.md">03 · Assembly-CSharp API</a>
+    <div class="group">规范与工具</div>
+    <a href="04-Mod开发契约.md" data-doc="04-Mod开发契约.md">04 · Mod 开发契约</a>
+    <a href="05-发布与热更.md" data-doc="05-发布与热更.md">05 · 发布与热更</a>
+    <a href="06-工具链.md" data-doc="06-工具链.md">06 · 工具链</a>
+  </nav>
+  <footer>随站点发布自动同步 · <a href="../README.md">返回项目主页</a></footer>
+</aside>
+
+<main id="main"><article id="content" class="loading">加载中…</article></main>
+
+<script>
+(function () {
+  'use strict';
+
+  var content = document.getElementById('content');
+  var nav = document.getElementById('nav');
+  var sidebar = document.getElementById('sidebar');
+  var menuBtn = document.getElementById('menuBtn');
+
+  // ---------- 轻量 Markdown 渲染器（无外部依赖） ----------
+  function escapeHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // GitHub 风格锚点：小写、去标点（含中文标点）、空格转 -
+  function slug(s) {
+    return s.trim().toLowerCase()
+      .replace(/[`*_\[\](){}<>.,!?:;#|"'\\\/：，。！？；、（）【】《》“”‘’·—…]/g, '')
+      .replace(/\s+/g, '-');
+  }
+
+  // 行内元素：转义后处理 code / 粗体 / 链接
+  function inline(s) {
+    s = escapeHtml(s);
+    // 行内代码先占位，避免内部符号被后续规则处理
+    var codes = [];
+    s = s.replace(/`([^`]+)`/g, function (m, c) {
+      codes.push('<code>' + c + '</code>');
+      return '\u0000' + (codes.length - 1) + '\u0000';
+    });
+    s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (m, text, url) {
+      var target = url;
+      // 正文里的锚点链接：转成同页 #
+      if (target.charAt(0) === '#') return '<a href="' + target + '">' + text + '</a>';
+      // 相对 .md 链接：保留，由点击处理器接管
+      return '<a href="' + target + '" data-md="' + target + '">' + text + '</a>';
+    });
+    s = s.replace(/\u0000(\d+)\u0000/g, function (m, i) { return codes[parseInt(i, 10)]; });
+    return s;
+  }
+
+  function isTableSeparator(line) {
+    return /^\s*\|?[\s:\-\|]+\|[\s:\-\|]*$/.test(line) && line.indexOf('-') >= 0;
+  }
+
+  function splitTableRow(line) {
+    var s = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+    return s.split('|').map(function (c) { return c.trim(); });
+  }
+
+  function render(md) {
+    var lines = md.replace(/\r\n?/g, '\n').split('\n');
+    var out = [];
+    var i = 0;
+    var inCode = false;
+    var codeLang = '';
+    var codeBuf = [];
+    var listType = null; // 'ul' | 'ol'
+
+    function closeList() {
+      if (listType) { out.push(listType === 'ol' ? '</ol>' : '</ul>'); listType = null; }
+    }
+
+    while (i < lines.length) {
+      var line = lines[i];
+
+      // 代码块
+      if (/^```/.test(line)) {
+        if (!inCode) {
+          closeList();
+          inCode = true;
+          codeLang = line.slice(3).trim();
+          codeBuf = [];
+        } else {
+          out.push('<pre><code' + (codeLang ? ' class="language-' + escapeHtml(codeLang) + '"' : '') + '>' +
+                   escapeHtml(codeBuf.join('\n')) + '</code></pre>');
+          inCode = false;
+        }
+        i++; continue;
+      }
+      if (inCode) { codeBuf.push(line); i++; continue; }
+
+      // 空行
+      if (/^\s*$/.test(line)) { closeList(); i++; continue; }
+
+      // 水平线
+      if (/^\s*---+\s*$/.test(line)) { closeList(); out.push('<hr>'); i++; continue; }
+
+      // 标题
+      var h = /^(#{1,6})\s+(.*)$/.exec(line);
+      if (h) {
+        closeList();
+        var lvl = h[1].length;
+        var text = h[2];
+        out.push('<h' + lvl + ' id="' + slug(text) + '">' + inline(text) + '</h' + lvl + '>');
+        i++; continue;
+      }
+
+      // 表格
+      if (/^\s*\|/.test(line) && i + 1 < lines.length && isTableSeparator(lines[i + 1])) {
+        closeList();
+        var head = splitTableRow(line);
+        i += 2;
+        var rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) {
+          rows.push(splitTableRow(lines[i]));
+          i++;
+        }
+        var t = '<table><thead><tr>';
+        head.forEach(function (c) { t += '<th>' + inline(c) + '</th>'; });
+        t += '</tr></thead><tbody>';
+        rows.forEach(function (r) {
+          t += '<tr>';
+          r.forEach(function (c) { t += '<td>' + inline(c) + '</td>'; });
+          t += '</tr>';
+        });
+        t += '</tbody></table>';
+        out.push(t);
+        continue;
+      }
+
+      // 引用
+      if (/^\s*>\s?/.test(line)) {
+        closeList();
+        var q = [];
+        while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+          q.push(lines[i].replace(/^\s*>\s?/, ''));
+          i++;
+        }
+        out.push('<blockquote>' + inline(q.join(' ')) + '</blockquote>');
+        continue;
+      }
+
+      // 无序列表
+      if (/^\s*[-*]\s+/.test(line)) {
+        if (listType !== 'ul') { closeList(); out.push('<ul>'); listType = 'ul'; }
+        out.push('<li>' + inline(line.replace(/^\s*[-*]\s+/, '')) + '</li>');
+        i++; continue;
+      }
+
+      // 有序列表
+      if (/^\s*\d+\.\s+/.test(line)) {
+        if (listType !== 'ol') { closeList(); out.push('<ol>'); listType = 'ol'; }
+        out.push('<li>' + inline(line.replace(/^\s*\d+\.\s+/, '')) + '</li>');
+        i++; continue;
+      }
+
+      // 普通段落（合并连续非空行，直到遇到块级结构）
+      closeList();
+      var para = [line];
+      i++;
+      while (i < lines.length && !/^\s*$/.test(lines[i]) &&
+             !/^#{1,6}\s/.test(lines[i]) && !/^```/.test(lines[i]) &&
+             !/^\s*\|/.test(lines[i]) && !/^\s*>\s?/.test(lines[i]) &&
+             !/^\s*[-*]\s+/.test(lines[i]) && !/^\s*\d+\.\s+/.test(lines[i]) &&
+             !/^\s*---+\s*$/.test(lines[i])) {
+        para.push(lines[i]); i++;
+      }
+      out.push('<p>' + inline(para.join(' ')) + '</p>');
+    }
+    closeList();
+    if (inCode) out.push('<pre><code>' + escapeHtml(codeBuf.join('\n')) + '</code></pre>');
+    return out.join('\n');
+  }
+
+  // ---------- 加载与导航 ----------
+  function setActive(name) {
+    var links = nav.querySelectorAll('a[data-doc]');
+    for (var j = 0; j < links.length; j++) {
+      if (links[j].getAttribute('data-doc') === name) links[j].classList.add('active');
+      else links[j].classList.remove('active');
+    }
+  }
+
+  function load(name, pushState) {
+    if (!name) name = 'README.md';
+    content.className = 'loading';
+    content.textContent = '加载中…';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', encodeURI(name) + '?t=' + Date.now(), true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status === 200 || xhr.status === 0) {
+        content.className = '';
+        content.innerHTML = render(xhr.responseText);
+        setActive(name);
+        document.title = name + ' · MGCModpack 开发者文档';
+        if (pushState) history.pushState({ doc: name }, '', '#' + encodeURIComponent(name));
+        document.getElementById('main').scrollTop = 0;
+      } else {
+        content.className = '';
+        content.innerHTML = '<h1>加载失败</h1><p>无法加载 <code>' + escapeHtml(name) +
+          '</code>（HTTP ' + xhr.status + '）。<a href="' + encodeURI(name) + '">点此直接打开原文</a></p>';
+      }
+    };
+    xhr.send();
+    sidebar.classList.remove('open');
+  }
+
+  function docFromHash() {
+    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
+    return h && /\.md$/.test(h) ? h : 'README.md';
+  }
+
+  // 左侧目录点击
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-doc]');
+    if (!a) return;
+    e.preventDefault();
+    load(a.getAttribute('data-doc'), true);
+  });
+
+  // 正文里的 .md 链接点击（同页加载，不整页刷新）
+  content.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-md]');
+    if (!a) return;
+    e.preventDefault();
+    load(a.getAttribute('data-md'), true);
+  });
+
+  window.addEventListener('popstate', function () { load(docFromHash(), false); });
+  menuBtn.addEventListener('click', function () { sidebar.classList.toggle('open'); });
+
+  load(docFromHash(), false);
+})();
+</script>
+</body>
+</html>

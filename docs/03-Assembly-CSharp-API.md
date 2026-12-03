@@ -182,12 +182,12 @@ s.ResetPlayerButNotDialogue();        // 重置玩家（保留对话）
 
 ## 9. 附录：完整类型签名索引
 
-> 由 Mono.Cecil 从 `Assembly-CSharp.dll` 反射导出，共 261 个类型。游戏自己的类在上面已讲；下面索引含第三方类型，便于你查"某个类型到底有什么字段"。
+> 由 Mono.Cecil 从 `Assembly-CSharp.dll` 反射导出，共 261 个类型。游戏自己的类在前文已讲；下面索引含第三方类型，便于查某个类型到底有什么字段。
+
+
 ASSEMBLY: Assembly-CSharp 0.0.0.0
 SOURCE: F:/OpenCode/Project/GettingOverIt-MGCModpack/01_源码/程序集/Assembly-CSharp.dll
 TYPES: 265
-
-
 ### AnimCallbacks [public class] base=MonoBehaviour
 
 ```text
@@ -195,14 +195,14 @@ TYPES: 265
   FIELD public ParticleSystem rocks
   METHOD public void .ctor()
   METHOD public void EndIntroAnim()
-
+```
 
 ### BatControl [public class] base=MonoBehaviour
 
 ```text
   FIELD public Camera mainCam
   METHOD public void .ctor()
-
+```
 
 ### BatGen [public class] base=MonoBehaviour
 
@@ -210,7 +210,7 @@ TYPES: 265
   FIELD public GameObject batPrefab
   FIELD public Camera batCam
   METHOD public void .ctor()
-
+```
 
 ### CameraControl [public class] base=MonoBehaviour
 
@@ -227,7 +227,7 @@ TYPES: 265
   METHOD public void Teleport(Vector3 newPosition)
   METHOD public void Reteleport()
   METHOD public void Tp(Vector3 newPosition)
-
+```
 
 ### CheatDragControl [public class] base=MonoBehaviour
 
@@ -236,7 +236,7 @@ TYPES: 265
   FIELD public CheatDragRuntime cheatDragRuntime
   METHOD public void .ctor()
   METHOD public virtual void OnPointerClick(PointerEventData eventData)
-
+```
 
 ### CheatDragRuntime [public class] base=MonoBehaviour
 
@@ -245,14 +245,14 @@ TYPES: 265
   FIELD public float Power
   FIELD public bool isDragging
   METHOD public void .ctor()
-
+```
 
 ### ColorAnimation [public class] base=MonoBehaviour
 
 ```text
   FIELD public float _ColorSpeed
   METHOD public void .ctor()
-
+```
 
 ### ColorSet [public class] base=MonoBehaviour
 
@@ -264,7 +264,7 @@ TYPES: 265
   FIELD public float saturation
   FIELD public float contrast
   METHOD public void .ctor()
-
+```
 
 ### ComponentHelper [public class] base=MonoBehaviour
 
@@ -277,26 +277,26 @@ TYPES: 265
   METHOD public static void EnsureInstance()
   METHOD public void Teleport(Vector3 location)
   METHOD public void Teleport(Vector3 location, bool moveCamera)
-
+```
 
 ### ConformBackground [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### ConformTerrain [public class] base=MonoBehaviour
 
 ```text
   FIELD public PhysicsMaterial2D pmaterial
   METHOD public void .ctor()
-
+```
 
 ### CraneMove [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### CustomGroundCol [public class] base=MonoBehaviour
 
@@ -305,7 +305,7 @@ TYPES: 265
   FIELD public string material
   FIELD public bool isSolid
   METHOD public void .ctor()
-
+```
 
 ### CustomHitSound [public class] base=object
 
@@ -318,7 +318,7 @@ TYPES: 265
   METHOD public AudioClip GetHardHit()
   METHOD public AudioClip GetScrape()
   METHOD public void .ctor()
-
+```
 
 ### CustomHitSoundProvider [public class] base=MonoBehaviour
 
@@ -329,14 +329,14 @@ TYPES: 265
   METHOD public AudioClip GetHardHit(string mat)
   METHOD public AudioClip GetScrape(string mat)
   METHOD public void .ctor()
-
+```
 
 ### CustomScriptSupport [public class] base=MonoBehaviour
 
 ```text
   FIELD public int ScriptCount
   METHOD public void .ctor()
-
+```
 
 ### CustomScriptSupportManager [public class] base=MonoBehaviour
 
@@ -348,7 +348,7 @@ TYPES: 265
   METHOD public void FixedUpdate()
   METHOD public void ApplyCodes(int num)
   METHOD public void .ctor()
-
+```
 
 ### CustomTrigger [public class] base=MonoBehaviour
 
@@ -367,7 +367,7 @@ TYPES: 265
   FIELD public bool creditsUp
   FIELD public GameObject starNest
   METHOD public void .ctor()
-
+```
 
 ### DebugPanel [public class] base=MonoBehaviour
 
@@ -384,7 +384,7 @@ TYPES: 265
   FIELD public Toggle multOutputTimeDelta
   FIELD public Text sensitivityValue
   METHOD public void .ctor()
-
+```
 
 ### DebugSpawn [public class] base=MonoBehaviour
 
@@ -393,7 +393,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public void GoLeft()
   METHOD public void GoRight()
-
+```
 
 ### DialogLine [public class] base=MonoBehaviour
 
@@ -403,7 +403,7 @@ TYPES: 265
   FIELD public AudioClip clip
   FIELD public CurvySpline spline
   METHOD public void .ctor()
-
+```
 
 ### DidDismissCreative [public sealed class] base=MulticastDelegate
 
@@ -412,7 +412,7 @@ TYPES: 265
   METHOD public virtual void Invoke(bool positiveActionTaken)
   METHOD public virtual IAsyncResult BeginInvoke(bool positiveActionTaken, AsyncCallback callback, object object)
   METHOD public virtual void EndInvoke(IAsyncResult result)
-
+```
 
 ### DidDismissMoreGames [public sealed class] base=MulticastDelegate
 
@@ -421,7 +421,7 @@ TYPES: 265
   METHOD public virtual void Invoke()
   METHOD public virtual IAsyncResult BeginInvoke(AsyncCallback callback, object object)
   METHOD public virtual void EndInvoke(IAsyncResult result)
-
+```
 
 ### EFogVolumeLightType [public enum] base=Enum
 
@@ -431,7 +431,7 @@ TYPES: 265
   ENUM FogVolumeSpotLight = 2
   ENUM PointLight = 3
   ENUM SpotLight = 4
-
+```
 
 ### EFogVolumePrimitiveType [public enum] base=Enum
 
@@ -439,13 +439,13 @@ TYPES: 265
   ENUM Box = 0
   ENUM Sphere = 1
   ENUM None = 2
-
+```
 
 ### EnableDepthInForwardCamera [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### ExplorationCamera [public class] base=MonoBehaviour
 
@@ -467,7 +467,7 @@ TYPES: 265
   FIELD public bool ApplyGravity
   FIELD public float gravityAccelerationScale
   METHOD public void .ctor()
-
+```
 
 ### FakeCursor [public class] base=MonoBehaviour
 
@@ -475,20 +475,20 @@ TYPES: 265
   FIELD public Rigidbody2D tip
   FIELD public Rigidbody2D rb
   METHOD public void .ctor()
-
+```
 
 ### FillTextWithFPS [public class] base=MonoBehaviour
 
 ```text
   FIELD public MobileManager mobileManager
   METHOD public void .ctor()
-
+```
 
 ### FindLarge [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### FogControl [public class] base=MonoBehaviour
 
@@ -498,7 +498,7 @@ TYPES: 265
   FIELD public AnimationCurve blendCurve
   FIELD public ColorSet[] colorSets
   METHOD public void .ctor()
-
+```
 
 ### FogVolume [public class] base=MonoBehaviour
 
@@ -667,7 +667,7 @@ TYPES: 265
   METHOD public int GetTotalLightCount()
   METHOD public int GetVisiblePrimitiveCount()
   METHOD public int GetTotalPrimitiveCount()
-
+```
 
 ### FogVolumeCamera [public class] base=MonoBehaviour
 
@@ -698,7 +698,7 @@ TYPES: 265
   METHOD protected void Get_RT_Depth(RenderTexture& rt, int2 size, string name)
   METHOD public void RenderDepth()
   METHOD public void Render()
-
+```
 
 ### FogVolumeData [public class] base=MonoBehaviour
 
@@ -710,7 +710,7 @@ TYPES: 265
   METHOD public void setDownsample(int val)
   METHOD public void FindFogVolumes()
   METHOD public void FindCamera()
-
+```
 
 ### FogVolumeDirectionalLight [public class] base=MonoBehaviour
 
@@ -743,7 +743,7 @@ TYPES: 265
   METHOD public void Render()
   METHOD public void AddAllFogVolumesToThisLight()
   METHOD public void RemoveAllFogVolumesFromThisLight()
-
+```
 
 ### FogVolumeLight [public class] base=MonoBehaviour
 
@@ -756,7 +756,7 @@ TYPES: 265
   FIELD public float Range
   FIELD public float Angle
   METHOD public void .ctor()
-
+```
 
 ### FogVolumeLightManager [public class] base=MonoBehaviour
 
@@ -785,7 +785,7 @@ TYPES: 265
   METHOD public void Initialize()
   METHOD public void Deinitialize()
   METHOD public void SetFrustumPlanes(Plane[]& _frustumPlanes)
-
+```
 
 ### FogVolumePrimitive [public class] base=MonoBehaviour
 
@@ -801,7 +801,7 @@ TYPES: 265
   PROP public Bounds Bounds {get}
   METHOD public void .ctor()
   METHOD public void AddColliderIfNeccessary(EFogVolumePrimitiveType _type)
-
+```
 
 ### FogVolumePrimitiveManager [public class] base=MonoBehaviour
 
@@ -825,7 +825,7 @@ TYPES: 265
   METHOD public Vector4[] GetPrimitiveScaleArray()
   METHOD public Matrix4x4[] GetPrimitiveTransformArray()
   METHOD public Vector4[] GetPrimitiveDataArray()
-
+```
 
 ### FogVolumePriority [public class] base=MonoBehaviour
 
@@ -838,7 +838,7 @@ TYPES: 265
   FIELD public float CurrentHeight
   FIELD public GameObject Horizon
   METHOD public void .ctor()
-
+```
 
 ### FogVolumeRenderer [public class] base=MonoBehaviour
 
@@ -860,7 +860,7 @@ TYPES: 265
   FIELD public bool SceneBlur
   METHOD public void .ctor()
   METHOD public void setDownsample(int val)
-
+```
 
 ### FogVolumeRenderManager [public class] base=MonoBehaviour
 
@@ -869,7 +869,7 @@ TYPES: 265
   FIELD public Camera SecondaryCamera
   METHOD public void .ctor()
   METHOD public void RenderEye(RenderTexture targetTexture, Vector3 camPosition, Quaternion camRotation, Matrix4x4 camProjectionMatrix, Shader CameraShader)
-
+```
 
 ### FogVolumeScreen [public class] base=MonoBehaviour
 
@@ -898,7 +898,7 @@ TYPES: 265
   METHOD public RenderTextureReadWrite GetRTReadWrite()
   METHOD protected void GetRT(RenderTexture& rt, int2 size, string name)
   METHOD public void ConvolveFogVolume()
-
+```
 
 ### FogVolumeTAA [public class] base=EffectBase
 
@@ -919,14 +919,14 @@ TYPES: 265
   FIELD public bool motionBlurIgnoreFF
   METHOD public void .ctor()
   METHOD public void TAA(RenderTexture& source)
-
+```
 
 ### follow [public class] base=MonoBehaviour
 
 ```text
   FIELD public Transform target
   METHOD public void .ctor()
-
+```
 
 ### FxPro [public class] base=MonoBehaviour
 
@@ -967,7 +967,7 @@ TYPES: 265
   METHOD public void OnValidate()
   METHOD public static RenderTexture DownsampleTex(RenderTexture input, float downsampleBy)
   METHOD public void OnRenderImage(RenderTexture source, RenderTexture destination)
-
+```
 
 ### GamecenterManager [public class] base=MonoBehaviour
 
@@ -983,7 +983,7 @@ TYPES: 265
   METHOD public void InitializeGameCenter()
   METHOD public void reportScore()
   METHOD public void showLeaderboards()
-
+```
 
 ### GiftSpawner [public class] base=MonoBehaviour
 
@@ -993,7 +993,7 @@ TYPES: 265
   FIELD public Transform spawn1
   FIELD public Transform spawn2
   METHOD public void .ctor()
-
+```
 
 ### GravityControl [public class] base=MonoBehaviour
 
@@ -1010,14 +1010,14 @@ TYPES: 265
   FIELD public bool winVerified
   METHOD public void .ctor()
   METHOD public void Win(float WinTime)
-
+```
 
 ### GravityControlLite [public class] base=MonoBehaviour
 
 ```text
   FIELD public Attractors[] gravityWells
   METHOD public void .ctor()
-
+```
 
 ### GroundCol [public class] base=MonoBehaviour
 
@@ -1025,7 +1025,7 @@ TYPES: 265
   FIELD public Color groundCol
   FIELD public SoundMaterial material
   METHOD public void .ctor()
-
+```
 
 ### HammerCollisions [public class] base=MonoBehaviour
 
@@ -1042,7 +1042,7 @@ TYPES: 265
   FIELD public GameObject player
   FIELD public HitSoundProvider hs
   METHOD public void .ctor()
-
+```
 
 ### HideBelowIOSVersion [public class] base=MonoBehaviour
 
@@ -1050,7 +1050,7 @@ TYPES: 265
   FIELD public int majorV
   FIELD public int minorV
   METHOD public void .ctor()
-
+```
 
 ### HitSoundProvider [public class] base=MonoBehaviour
 
@@ -1086,7 +1086,7 @@ TYPES: 265
   METHOD public AudioClip GetHit(SoundMaterial mat)
   METHOD public AudioClip GetHardHit(SoundMaterial mat)
   METHOD public AudioClip GetScrape(SoundMaterial mat)
-
+```
 
 ### ImpactBlur [public class] base=MonoBehaviour
 
@@ -1095,7 +1095,7 @@ TYPES: 265
   FIELD public float shrinkTime
   METHOD public void .ctor()
   METHOD public void Impact(Vector2 pos, float size)
-
+```
 
 ### IndexedCollision [public class] base=object
 
@@ -1103,7 +1103,7 @@ TYPES: 265
   FIELD public ContactPoint2D[] Colliders
   FIELD public int Count
   METHOD public void .ctor()
-
+```
 
 ### LightmapDefaults [public class] base=MonoBehaviour
 
@@ -1112,7 +1112,7 @@ TYPES: 265
   FIELD public Color middle
   FIELD public Color bottom
   METHOD public void .ctor()
-
+```
 
 ### Loader [public class] base=MonoBehaviour
 
@@ -1150,20 +1150,20 @@ TYPES: 265
   METHOD public void DoQuit()
   METHOD public void EndIntroAnim()
   METHOD public void SetLanguage(int newLang)
-
+```
 
 ### LoadingIndicatorFadeout [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### Match2DTransform [public class] base=MonoBehaviour
 
 ```text
   FIELD public Transform target
   METHOD public void .ctor()
-
+```
 
 ### MB_AtlasesAndRects [public class] base=object
 
@@ -1172,7 +1172,7 @@ TYPES: 265
   FIELD public List<MB_MaterialAndUVRect> mat2rect_map
   FIELD public string[] texPropertyNames
   METHOD public void .ctor()
-
+```
 
 ### MB_MaterialAndUVRect [public class] base=object
 
@@ -1186,7 +1186,7 @@ TYPES: 265
   METHOD public void .ctor(Material m, Rect destRect, Rect samplingRectMatAndUVTiling, Rect sourceMaterialTiling, Rect samplingEncapsulatinRect, string objName)
   METHOD public override int GetHashCode()
   METHOD public override bool Equals(object obj)
-
+```
 
 ### MB_MultiMaterial [public class] base=object
 
@@ -1195,7 +1195,7 @@ TYPES: 265
   FIELD public bool considerMeshUVs
   FIELD public List<Material> sourceMaterials
   METHOD public void .ctor()
-
+```
 
 ### MB_TextureCombinerRenderTexture [public class] base=object
 
@@ -1204,7 +1204,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public Texture2D DoRenderAtlas(GameObject gameObject, int width, int height, int padding, Rect[] rss, List<MB_TexSet> textureSetss, int indexOfTexSetToRenders, ShaderTextureProperty texPropertyname, TextureBlender resultMaterialTextureBlender, bool isNormalMap, bool fixOutOfBoundsUVs, bool considerNonTextureProperties, MB3_TextureCombiner texCombiner, MB2_LogLevel LOG_LEV)
   METHOD public void OnRenderObject()
-
+```
 
 ### MB2_TestShowHide [public class] base=MonoBehaviour
 
@@ -1212,7 +1212,7 @@ TYPES: 265
   FIELD public MB3_MeshBaker mb
   FIELD public GameObject[] objs
   METHOD public void .ctor()
-
+```
 
 ### MB2_TestUpdate [public class] base=MonoBehaviour
 
@@ -1222,7 +1222,7 @@ TYPES: 265
   FIELD public GameObject[] objsToMove
   FIELD public GameObject objWithChangingUVs
   METHOD public void .ctor()
-
+```
 
 ### MB2_TextureBakeResults [public class] base=ScriptableObject
 
@@ -1240,20 +1240,20 @@ TYPES: 265
   METHOD public bool ContainsMaterial(Material m)
   METHOD public string GetDescription()
   METHOD public static bool IsMeshAndMaterialRectEnclosedByAtlasRect(Rect uvR, Rect sourceMaterialTiling, Rect samplingEncapsulatinRect, MB2_LogLevel logLevel)
-
+```
 
 ### MB2_UpdateSkinnedMeshBoundsFromBones [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### MB2_UpdateSkinnedMeshBoundsFromBounds [public class] base=MonoBehaviour
 
 ```text
   FIELD public List<GameObject> objects
   METHOD public void .ctor()
-
+```
 
 ### MB3_AtlasPackerRenderTexture [public class] base=MonoBehaviour
 
@@ -1275,7 +1275,7 @@ TYPES: 265
   FIELD public Material testMat
   METHOD public void .ctor()
   METHOD public Texture2D OnRenderAtlas(MB3_TextureCombiner combiner)
-
+```
 
 ### MB3_BatchPrefabBaker [public class] base=MonoBehaviour
 
@@ -1283,7 +1283,7 @@ TYPES: 265
   FIELD public MB3_PrefabBakerRow[] prefabRows
   FIELD public string outputPrefabFolder
   METHOD public void .ctor()
-
+```
 
 ### MB3_BoneWeightCopier [public class] base=MonoBehaviour
 
@@ -1294,14 +1294,14 @@ TYPES: 265
   FIELD public SkinnedMeshRenderer seamMesh
   FIELD public string outputFolder
   METHOD public void .ctor()
-
+```
 
 ### MB3_DisableHiddenAnimations [public class] base=MonoBehaviour
 
 ```text
   FIELD public List<Animation> animationsToCull
   METHOD public void .ctor()
-
+```
 
 ### MB3_KMeansClustering [public class] base=object
 
@@ -1309,7 +1309,7 @@ TYPES: 265
   METHOD public void .ctor(List<GameObject> gos, int numClusters)
   METHOD public List<Renderer> GetCluster(int idx, Vector3& mean, float& size)
   METHOD public void Cluster()
-
+```
 
 ### MB3_MeshBaker [public class] base=MB3_MeshBakerCommon
 
@@ -1322,7 +1322,7 @@ TYPES: 265
   METHOD public virtual void ApplyShowHide()
   METHOD public override bool AddDeleteGameObjects(GameObject[] gos, GameObject[] deleteGOs, bool disableRendererInSource)
   METHOD public override bool AddDeleteGameObjectsByID(GameObject[] gos, int[] deleteGOinstanceIDs, bool disableRendererInSource)
-
+```
 
 ### MB3_MeshBakerCommon [public abstract class] base=MB3_MeshBakerRoot
 
@@ -1353,7 +1353,7 @@ TYPES: 265
   METHOD public virtual void UpdateSkinnedMeshApproximateBoundsFromBones()
   METHOD public virtual void UpdateSkinnedMeshApproximateBoundsFromBounds()
   METHOD protected virtual bool _ValidateForUpdateSkinnedMeshBounds()
-
+```
 
 ### MB3_MeshBakerGrouper [public class] base=MonoBehaviour
 
@@ -1364,7 +1364,7 @@ TYPES: 265
   FIELD public Bounds sourceObjectBounds
   METHOD public void .ctor()
   METHOD public MB3_MeshBakerGrouperCore CreateGrouper(ClusterType t, GrouperData data)
-
+```
 
 ### MB3_MeshBakerRoot [public abstract class] base=MonoBehaviour
 
@@ -1375,7 +1375,7 @@ TYPES: 265
   METHOD protected void .ctor()
   METHOD public virtual List<GameObject> GetObjectsToCombine()
   METHOD public static bool DoCombinedValidate(MB3_MeshBakerRoot mom, MB_ObjsToCombineTypes objToCombineType, MB2_EditorMethodsInterface editorMethods, MB2_ValidationLevel validationLevel)
-
+```
 
 ### MB3_MultiMeshBaker [public class] base=MB3_MeshBakerCommon
 
@@ -1385,7 +1385,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public override bool AddDeleteGameObjects(GameObject[] gos, GameObject[] deleteGOs, bool disableRendererInSource)
   METHOD public override bool AddDeleteGameObjectsByID(GameObject[] gos, int[] deleteGOs, bool disableRendererInSource)
-
+```
 
 ### MB3_TestAddingRemovingSkinnedMeshes [public class] base=MonoBehaviour
 
@@ -1393,7 +1393,7 @@ TYPES: 265
   FIELD public MB3_MeshBaker meshBaker
   FIELD public GameObject[] g
   METHOD public void .ctor()
-
+```
 
 ### MB3_TestBakeAllWithSameMaterial [public class] base=MonoBehaviour
 
@@ -1401,7 +1401,7 @@ TYPES: 265
   FIELD public GameObject[] listOfObjsToCombineGood
   FIELD public GameObject[] listOfObjsToCombineBad
   METHOD public void .ctor()
-
+```
 
 ### MB3_TestRenderTextureTestHarness [public class] base=MonoBehaviour
 
@@ -1413,7 +1413,7 @@ TYPES: 265
   METHOD public Texture2D Create3x3Tex()
   METHOD public Texture2D Create3x3Clone()
   METHOD public static void TestRender(Texture2D input, Texture2D output)
-
+```
 
 ### MB3_TestTexturePacker [public class] base=MonoBehaviour
 
@@ -1435,7 +1435,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public void GenerateListOfImagesToAdd()
   METHOD public void RunTestHarness()
-
+```
 
 ### MB3_TextureBaker [public class] base=MB3_MeshBakerRoot
 
@@ -1486,14 +1486,14 @@ TYPES: 265
   METHOD public MB_AtlasesAndRects[] CreateAtlases(ProgressUpdateDelegate progressInfo, bool saveAtlasesAsAssets=False, MB2_EditorMethodsInterface editorMethods=)
   METHOD public MB3_TextureCombiner CreateAndConfigureTextureCombiner()
   METHOD public static void ConfigureNewMaterialToMatchOld(Material newMat, Material original)
-
+```
 
 ### MipmapBias [public class] base=MonoBehaviour
 
 ```text
   FIELD public Texture[] textures
   METHOD public void .ctor()
-
+```
 
 ### MobileManager [public class] base=MonoBehaviour
 
@@ -1538,7 +1538,7 @@ TYPES: 265
   METHOD public void StreamingOn()
   METHOD public void StreamingOff()
   METHOD public void SetNewQualitySettings(int SettingsInt)
-
+```
 
 ### Narrator [public class] base=MonoBehaviour
 
@@ -1571,7 +1571,7 @@ TYPES: 265
   METHOD public void FastRetreat()
   METHOD public void StuckOnAntenna()
   METHOD public void UpdateDistance(float d)
-
+```
 
 ### NoodleControlsTest [public class] base=MonoBehaviour
 
@@ -1579,7 +1579,7 @@ TYPES: 265
   FIELD public Text label
   FIELD public Text dpiLabel
   METHOD public void .ctor()
-
+```
 
 ### NoodleNewsClient [public class] base=MonoBehaviour
 
@@ -1607,7 +1607,7 @@ TYPES: 265
   METHOD public static void HitNativeCreative(int creativeId)
   METHOD public static void DismissedNativeCreative(int creativeId)
   METHOD public static void ResetCreativeViews()
-
+```
 
 ### NoodlePermissionGranter [public class] base=MonoBehaviour
 
@@ -1616,7 +1616,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public static void GrantPermission(NoodleAndroidPermission permission)
   METHOD public void Awake()
-
+```
 
 ### OpenGift [public class] base=MonoBehaviour
 
@@ -1625,7 +1625,7 @@ TYPES: 265
   FIELD public AudioSource source
   FIELD public Camera batCam
   METHOD public void .ctor()
-
+```
 
 ### Parallax [public class] base=MonoBehaviour
 
@@ -1636,14 +1636,14 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public void StartParallaxing()
   METHOD public void StopParallaxing()
-
+```
 
 ### PauseButton [public class] base=MonoBehaviour
 
 ```text
   FIELD public SettingsManager settingsMan
   METHOD public void .ctor()
-
+```
 
 ### PlayerControl [public class] base=MonoBehaviour
 
@@ -1684,7 +1684,7 @@ TYPES: 265
   METHOD public void setStandardCurve()
   METHOD public void setLowCurve()
   METHOD public void setNoCurve()
-
+```
 
 ### PlayerSounds [public class] base=MonoBehaviour
 
@@ -1711,13 +1711,13 @@ TYPES: 265
   FIELD public Transform neck
   FIELD public PoseControl pose
   METHOD public void .ctor()
-
+```
 
 ### PlayerStart [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### PoseControl [public class] base=MonoBehaviour
 
@@ -1753,7 +1753,7 @@ TYPES: 265
   METHOD public void StartAnimator()
   METHOD public void PlayOpeningAnimation()
   METHOD public void EnableHammer(bool enable)
-
+```
 
 ### PotSounds [public class] base=MonoBehaviour
 
@@ -1771,7 +1771,7 @@ TYPES: 265
   FIELD public PolygonCollider2D bottomCol
   FIELD public Rigidbody2D potRB
   METHOD public void .ctor()
-
+```
 
 ### ProgressMeter [public class] base=MonoBehaviour
 
@@ -1783,14 +1783,14 @@ TYPES: 265
   FIELD public DateTimeOffset LastSeriousLossTimestamp
   METHOD public void .ctor()
   METHOD public void Pause(bool shouldPause)
-
+```
 
 ### PropSound [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
   METHOD public void OnCollisionEnter2D(Collision2D coll)
-
+```
 
 ### RatePopup [public class] base=MonoBehaviour
 
@@ -1800,7 +1800,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public bool ShouldPrompt()
   METHOD public void ReviewGame()
-
+```
 
 ### RattlePot [public class] base=MonoBehaviour
 
@@ -1812,7 +1812,7 @@ TYPES: 265
   METHOD public void Rattle1()
   METHOD public void Rattle2()
   METHOD public void Groan()
-
+```
 
 ### ReplayKitManager [public class] base=MonoBehaviour
 
@@ -1826,7 +1826,7 @@ TYPES: 265
   FIELD public bool CamEnabled
   FIELD public bool MicEnabled
   METHOD public void .ctor()
-
+```
 
 ### ReportContact [public class] base=MonoBehaviour
 
@@ -1834,14 +1834,14 @@ TYPES: 265
   FIELD public StuckDetector detector
   FIELD public int detectorNum
   METHOD public void .ctor()
-
+```
 
 ### RestartOnContact [public class] base=MonoBehaviour
 
 ```text
   FIELD public ScreenFader ScreenFader
   METHOD public void .ctor()
-
+```
 
 ### RewardLogic [public class] base=MonoBehaviour
 
@@ -1861,7 +1861,7 @@ TYPES: 265
   METHOD public void ReviewThisGame()
   METHOD public void EnableYes(bool shouldEnable)
   METHOD public void GiftShop()
-
+```
 
 ### Rotator [public class] base=MonoBehaviour
 
@@ -1870,14 +1870,14 @@ TYPES: 265
   FIELD public Vector3 Axis
   FIELD public bool rotateSky
   METHOD public void .ctor()
-
+```
 
 ### RSA [internal class] base=object
 
 ```text
   METHOD public void .ctor()
   METHOD public static void SimpleParseASN1(string publicKey, byte[]& modulus, byte[]& exponent)
-
+```
 
 ### SaveState [public class] base=object
 
@@ -1903,7 +1903,7 @@ TYPES: 265
   PROP public string version {get/set}
   PROP public bool speedrun {get/set}
   METHOD public void .ctor()
-
+```
 
 ### Saviour [public class] base=MonoBehaviour
 
@@ -1927,13 +1927,13 @@ TYPES: 265
   METHOD public SaveState Save()
   METHOD public bool LoadNewestSave()
   METHOD public void Load(SaveState loadedSave)
-
+```
 
 ### Screener [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### ScreenFader [public class] base=MonoBehaviour
 
@@ -1946,7 +1946,7 @@ TYPES: 265
   METHOD public void StartScene()
   METHOD public IEnumerator EndSceneRoutine(ScreenFaderExitType exit)
   METHOD public void EndScene(ScreenFaderExitType exit)
-
+```
 
 ### Scroller [public class] base=MonoBehaviour
 
@@ -1957,7 +1957,7 @@ TYPES: 265
   FIELD public AudioClip endgameClip
   FIELD public AudioClip menuClip
   METHOD public void .ctor()
-
+```
 
 ### SetFogQuality [public class] base=MonoBehaviour
 
@@ -1965,14 +1965,14 @@ TYPES: 265
   FIELD public int[] sampleAmounts
   METHOD public void .ctor()
   METHOD public void SetQuality(int quality)
-
+```
 
 ### SetLanguageFont [public class] base=MonoBehaviour
 
 ```text
   FIELD public TextFont[] Fonts
   METHOD public void .ctor()
-
+```
 
 ### SettingsManager [public class] base=MonoBehaviour
 
@@ -2065,14 +2065,14 @@ TYPES: 265
   METHOD public void stopStreaming()
   METHOD public void shareURL()
   METHOD public void showLeaderboards()
-
+```
 
 ### ShaderTour [public class] base=MonoBehaviour
 
 ```text
   FIELD public bool doTour
   METHOD public void .ctor()
-
+```
 
 ### ShadowCamera [public class] base=MonoBehaviour
 
@@ -2094,26 +2094,26 @@ TYPES: 265
   METHOD public void ReleaseRT(RenderTexture rt)
   METHOD public void FourTapCone(RenderTexture source, RenderTexture dest, int iteration)
   METHOD public void CameraTransform()
-
+```
 
 ### ShadowRaycaster [public class] base=MonoBehaviour
 
 ```text
   FIELD public CurvySpline spline
   METHOD public void .ctor()
-
+```
 
 ### SortingLayerExposed [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### SortWithSprite [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### SplashControl [public class] base=MonoBehaviour
 
@@ -2124,14 +2124,14 @@ TYPES: 265
   FIELD public AudioClip largeSplashSound
   FIELD public AudioSource aud
   METHOD public void .ctor()
-
+```
 
 ### SplineSnapper [public class] base=MonoBehaviour
 
 ```text
   FIELD public CurvySpline levelSpline
   METHOD public void .ctor()
-
+```
 
 ### StuckDetector [public class] base=MonoBehaviour
 
@@ -2139,13 +2139,13 @@ TYPES: 265
   FIELD public bool[] triggers
   FIELD public Narrator narrator
   METHOD public void .ctor()
-
+```
 
 ### SwitchOffOnPlay [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### Teleporter [public class] base=MonoBehaviour
 
@@ -2157,33 +2157,33 @@ TYPES: 265
   FIELD public bool enableTeleport
   FIELD public Transform cursor
   METHOD public void .ctor()
-
+```
 
 ### TitleFade [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
   METHOD public void Restart()
-
+```
 
 ### ToggleChildren [public class] base=MonoBehaviour
 
 ```text
   FIELD public KeyCode Key
   METHOD public void .ctor()
-
+```
 
 ### VersionReadout [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### WellDone [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### WillShowCreative [public sealed class] base=MulticastDelegate
 
@@ -2192,7 +2192,7 @@ TYPES: 265
   METHOD public virtual void Invoke(bool shouldMuteAudio)
   METHOD public virtual IAsyncResult BeginInvoke(bool shouldMuteAudio, AsyncCallback callback, object object)
   METHOD public virtual void EndInvoke(IAsyncResult result)
-
+```
 
 ### WillShowMoreGames [public sealed class] base=MulticastDelegate
 
@@ -2201,13 +2201,13 @@ TYPES: 265
   METHOD public virtual void Invoke()
   METHOD public virtual IAsyncResult BeginInvoke(AsyncCallback callback, object object)
   METHOD public virtual void EndInvoke(IAsyncResult result)
-
+```
 
 ### YPbPr [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### BlackfireStudio.Frost [public class] base=MonoBehaviour
 
@@ -2223,7 +2223,7 @@ TYPES: 265
   FIELD public float smooth
   PROP protected Material material {get}
   METHOD public void .ctor()
-
+```
 
 ### DigitalOpus.MB.Core.AtlasPackingResult [public class] base=object
 
@@ -2236,7 +2236,7 @@ TYPES: 265
   FIELD public int[] srcImgIdxs
   FIELD public object data
   METHOD public void .ctor()
-
+```
 
 ### DigitalOpus.MB.Core.DRect [public struct] base=ValueType
 
@@ -2259,7 +2259,7 @@ TYPES: 265
   METHOD public override string ToString()
   METHOD public bool Encloses(DRect smallToTestIfFits)
   METHOD public override int GetHashCode()
-
+```
 
 ### DigitalOpus.MB.Core.GrouperData [public class] base=object
 
@@ -2274,7 +2274,7 @@ TYPES: 265
   FIELD public float maxDistBetweenClusters
   FIELD public bool includeCellsWithOnlyOneRenderer
   METHOD public void .ctor()
-
+```
 
 ### DigitalOpus.MB.Core.MB_ObjsToCombineTypes [public enum] base=Enum
 
@@ -2282,7 +2282,7 @@ TYPES: 265
   ENUM prefabOnly = 0
   ENUM sceneObjOnly = 1
   ENUM dontCare = 2
-
+```
 
 ### DigitalOpus.MB.Core.MB_OutputOptions [public enum] base=Enum
 
@@ -2291,21 +2291,21 @@ TYPES: 265
   ENUM bakeMeshsInPlace = 1
   ENUM bakeTextureAtlasesOnly = 2
   ENUM bakeIntoSceneObject = 3
-
+```
 
 ### DigitalOpus.MB.Core.MB_RenderType [public enum] base=Enum
 
 ```text
   ENUM meshRenderer = 0
   ENUM skinnedMeshRenderer = 1
-
+```
 
 ### DigitalOpus.MB.Core.MB_TGAWriter [public abstract class] base=object
 
 ```text
   METHOD public static void Write(Color[] pixels, int width, int height, string path)
   METHOD public static void Write(Color[] pixels, int width, int height, Stream output)
-
+```
 
 ### DigitalOpus.MB.Core.MB_Utility [public class] base=object
 
@@ -2327,7 +2327,7 @@ TYPES: 265
   METHOD public static int doSubmeshesShareVertsOrTris(Mesh m, MeshAnalysisResult& mar)
   METHOD public static bool GetBounds(GameObject go, Bounds& b)
   METHOD public static void Destroy(object o)
-
+```
 
 ### DigitalOpus.MB.Core.MB2_EditorMethodsInterface [public interface] base=-
 
@@ -2350,7 +2350,7 @@ TYPES: 265
   METHOD public virtual abstract void OnPreTextureBake()
   METHOD public virtual abstract void OnPostTextureBake()
   METHOD public virtual abstract void Destroy(object o)
-
+```
 
 ### DigitalOpus.MB.Core.MB2_LightmapOptions [public enum] base=Enum
 
@@ -2360,7 +2360,7 @@ TYPES: 265
   ENUM copy_UV2_unchanged = 2
   ENUM generate_new_UV2_layout = 3
   ENUM copy_UV2_unchanged_to_separate_rects = 4
-
+```
 
 ### DigitalOpus.MB.Core.MB2_Log [public class] base=object
 
@@ -2372,7 +2372,7 @@ TYPES: 265
   METHOD public static string Info(string msg, object[] args)
   METHOD public static string LogDebug(string msg, object[] args)
   METHOD public static string Trace(string msg, object[] args)
-
+```
 
 ### DigitalOpus.MB.Core.MB2_LogLevel [public enum] base=Enum
 
@@ -2383,7 +2383,7 @@ TYPES: 265
   ENUM info = 3
   ENUM debug = 4
   ENUM trace = 5
-
+```
 
 ### DigitalOpus.MB.Core.MB2_OutputOptions [public enum] base=Enum
 
@@ -2391,7 +2391,7 @@ TYPES: 265
   ENUM bakeIntoSceneObject = 0
   ENUM bakeMeshAssetsInPlace = 1
   ENUM bakeIntoPrefab = 2
-
+```
 
 ### DigitalOpus.MB.Core.MB2_PackingAlgorithmEnum [public enum] base=Enum
 
@@ -2399,7 +2399,7 @@ TYPES: 265
   ENUM UnitysPackTextures = 0
   ENUM MeshBakerTexturePacker = 1
   ENUM MeshBakerTexturePacker_Fast = 2
-
+```
 
 ### DigitalOpus.MB.Core.MB2_TexturePacker [public class] base=object
 
@@ -2413,7 +2413,7 @@ TYPES: 265
   METHOD public static int CeilToNearestPowerOfTwo(int x)
   METHOD public AtlasPackingResult[] GetRects(List<Vector2> imgWidthHeights, int maxDimension, int padding)
   METHOD public AtlasPackingResult[] GetRects(List<Vector2> imgWidthHeights, int maxDimension, int padding, bool doMultiAtlas)
-
+```
 
 ### DigitalOpus.MB.Core.MB2_ValidationLevel [public enum] base=Enum
 
@@ -2421,7 +2421,7 @@ TYPES: 265
   ENUM none = 0
   ENUM quick = 1
   ENUM robust = 2
-
+```
 
 ### DigitalOpus.MB.Core.MB3_AgglomerativeClustering [public class] base=object
 
@@ -2434,14 +2434,14 @@ TYPES: 265
   METHOD public int TestRun(List<GameObject> gos)
   METHOD public static void Main()
   METHOD public static T NthSmallestElement(List<T> array, int n)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_CopyBoneWeights [public class] base=object
 
 ```text
   METHOD public void .ctor()
   METHOD public static void CopyBoneWeightsFromSeamMeshToOtherMeshes(float radius, Mesh seamMesh, Mesh[] targetMeshes)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshBakerGrouperCluster [public class] base=MB3_MeshBakerGrouperCore
 
@@ -2453,7 +2453,7 @@ TYPES: 265
   METHOD public override Dictionary<string,List<Renderer>> FilterIntoGroups(List<GameObject> selection)
   METHOD public void BuildClusters(List<GameObject> gos, ProgressUpdateCancelableDelegate progFunc)
   METHOD public override void DrawGizmos(Bounds sceneObjectBounds)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshBakerGrouperCore [public abstract class] base=object
 
@@ -2463,7 +2463,7 @@ TYPES: 265
   METHOD public virtual abstract Dictionary<string,List<Renderer>> FilterIntoGroups(List<GameObject> selection)
   METHOD public virtual abstract void DrawGizmos(Bounds sourceObjectBounds)
   METHOD public void DoClustering(MB3_TextureBaker tb, MB3_MeshBakerGrouper grouper)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshBakerGrouperGrid [public class] base=MB3_MeshBakerGrouperCore
 
@@ -2471,7 +2471,7 @@ TYPES: 265
   METHOD public void .ctor(GrouperData d)
   METHOD public override Dictionary<string,List<Renderer>> FilterIntoGroups(List<GameObject> selection)
   METHOD public override void DrawGizmos(Bounds sourceObjectBounds)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshBakerGrouperKMeans [public class] base=MB3_MeshBakerGrouperCore
 
@@ -2482,7 +2482,7 @@ TYPES: 265
   METHOD public void .ctor(GrouperData data)
   METHOD public override Dictionary<string,List<Renderer>> FilterIntoGroups(List<GameObject> selection)
   METHOD public override void DrawGizmos(Bounds sceneObjectBounds)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshBakerGrouperNone [public class] base=MB3_MeshBakerGrouperCore
 
@@ -2490,7 +2490,7 @@ TYPES: 265
   METHOD public void .ctor(GrouperData d)
   METHOD public override Dictionary<string,List<Renderer>> FilterIntoGroups(List<GameObject> selection)
   METHOD public override void DrawGizmos(Bounds sourceObjectBounds)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshBakerGrouperPie [public class] base=MB3_MeshBakerGrouperCore
 
@@ -2499,7 +2499,7 @@ TYPES: 265
   METHOD public override Dictionary<string,List<Renderer>> FilterIntoGroups(List<GameObject> selection)
   METHOD public override void DrawGizmos(Bounds sourceObjectBounds)
   METHOD public static void DrawCircle(Vector3 axis, Vector3 center, float radius, int subdiv)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshCombiner [public abstract class] base=object
 
@@ -2572,7 +2572,7 @@ TYPES: 265
   METHOD public static void UpdateSkinnedMeshApproximateBoundsFromBoundsStatic(List<GameObject> objectsInCombined, SkinnedMeshRenderer smr)
   METHOD protected virtual bool _CreateTemporaryTextrueBakeResult(GameObject[] gos, List<Material> matsOnTargetRenderer)
   METHOD public virtual abstract List<Material> GetMaterialsOnTargetRenderer()
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MeshCombinerSingle [public class] base=MB3_MeshCombiner
 
@@ -2611,7 +2611,7 @@ TYPES: 265
   METHOD public void BuildSceneMeshObject(GameObject[] gos=, bool createNewChild=False)
   METHOD public override void CheckIntegrity()
   METHOD public override List<Material> GetMaterialsOnTargetRenderer()
-
+```
 
 ### DigitalOpus.MB.Core.MB3_MultiMeshCombiner [public class] base=MB3_MeshCombiner
 
@@ -2643,7 +2643,7 @@ TYPES: 265
   METHOD public override void DestroyMeshEditor(MB2_EditorMethodsInterface editorMethods)
   METHOD public override List<Material> GetMaterialsOnTargetRenderer()
   METHOD public override void CheckIntegrity()
-
+```
 
 ### DigitalOpus.MB.Core.MB3_TextureCombiner [public class] base=object
 
@@ -2686,7 +2686,7 @@ TYPES: 265
   METHOD public Texture2D _createTemporaryTexture(int w, int h, TextureFormat texFormat, bool mipMaps)
   METHOD public void SuggestTreatment(List<GameObject> objsToMesh, Material[] resultMaterials, List<ShaderTextureProperty> _customShaderPropNames)
   METHOD public static Color GetColorIfNoTexture(ShaderTextureProperty texProperty)
-
+```
 
 ### DigitalOpus.MB.Core.MB3_UVTransformUtility [public class] base=object
 
@@ -2702,7 +2702,7 @@ TYPES: 265
   METHOD public static DRect GetEncapsulatingRect(DRect& uvRect1, DRect& uvRect2)
   METHOD public static bool RectContains(DRect& bigRect, DRect& smallToTestIfFits)
   METHOD public static bool RectContains(Rect& bigRect, Rect& smallToTestIfFits)
-
+```
 
 ### DigitalOpus.MB.Core.MBVersion [public class] base=object
 
@@ -2728,7 +2728,7 @@ TYPES: 265
   METHOD public static void GetBlendShapeFrameVertices(Mesh m, int shapeIndex, int frameIndex, Vector3[] vs, Vector3[] ns, Vector3[] ts)
   METHOD public static void ClearBlendShapes(Mesh m)
   METHOD public static void AddBlendShapeFrame(Mesh m, string nm, float wt, Vector3[] vs, Vector3[] ns, Vector3[] ts)
-
+```
 
 ### DigitalOpus.MB.Core.MBVersionConcrete [public class] base=object
 
@@ -2756,7 +2756,7 @@ TYPES: 265
   METHOD public virtual void GetBlendShapeFrameVertices(Mesh m, int shapeIndex, int frameIndex, Vector3[] vs, Vector3[] ns, Vector3[] ts)
   METHOD public virtual void ClearBlendShapes(Mesh m)
   METHOD public virtual void AddBlendShapeFrame(Mesh m, string nm, float wt, Vector3[] vs, Vector3[] ns, Vector3[] ts)
-
+```
 
 ### DigitalOpus.MB.Core.MBVersionInterface [public interface] base=-
 
@@ -2781,7 +2781,7 @@ TYPES: 265
   METHOD public virtual abstract void GetBlendShapeFrameVertices(Mesh m, int shapeIndex, int frameIndex, Vector3[] vs, Vector3[] ns, Vector3[] ts)
   METHOD public virtual abstract void ClearBlendShapes(Mesh m)
   METHOD public virtual abstract void AddBlendShapeFrame(Mesh m, string nm, float wt, Vector3[] vs, Vector3[] ns, Vector3[] ts)
-
+```
 
 ### DigitalOpus.MB.Core.ObjectLog [public class] base=object
 
@@ -2794,7 +2794,7 @@ TYPES: 265
   METHOD public void LogDebug(string msg, object[] args)
   METHOD public void Trace(string msg, object[] args)
   METHOD public string Dump()
-
+```
 
 ### DigitalOpus.MB.Core.PriorityQueue`2 [public class] base=object
 
@@ -2824,7 +2824,7 @@ TYPES: 265
   METHOD public virtual void CopyTo(KeyValuePair<TPriority,TValue>[] array, int arrayIndex)
   METHOD public virtual bool Remove(KeyValuePair<TPriority,TValue> item)
   METHOD public virtual IEnumerator<KeyValuePair<TPriority,TValue>> GetEnumerator()
-
+```
 
 ### DigitalOpus.MB.Core.ProgressUpdateCancelableDelegate [public sealed class] base=MulticastDelegate
 
@@ -2833,7 +2833,7 @@ TYPES: 265
   METHOD public virtual bool Invoke(string msg, float progress)
   METHOD public virtual IAsyncResult BeginInvoke(string msg, float progress, AsyncCallback callback, object object)
   METHOD public virtual bool EndInvoke(IAsyncResult result)
-
+```
 
 ### DigitalOpus.MB.Core.ProgressUpdateDelegate [public sealed class] base=MulticastDelegate
 
@@ -2842,7 +2842,7 @@ TYPES: 265
   METHOD public virtual void Invoke(string msg, float progress)
   METHOD public virtual IAsyncResult BeginInvoke(string msg, float progress, AsyncCallback callback, object object)
   METHOD public virtual void EndInvoke(IAsyncResult result)
-
+```
 
 ### DigitalOpus.MB.Core.ShaderTextureProperty [public class] base=object
 
@@ -2851,7 +2851,7 @@ TYPES: 265
   FIELD public bool isNormalMap
   METHOD public void .ctor(string n, bool norm)
   METHOD public static string[] GetNames(List<ShaderTextureProperty> props)
-
+```
 
 ### DigitalOpus.MB.Core.TextureBlender [public interface] base=-
 
@@ -2862,7 +2862,7 @@ TYPES: 265
   METHOD public virtual abstract bool NonTexturePropertiesAreEqual(Material a, Material b)
   METHOD public virtual abstract void SetNonTexturePropertyValuesOnResultMaterial(Material resultMaterial)
   METHOD public virtual abstract Color GetColorIfNoTexture(Material m, ShaderTextureProperty texPropertyName)
-
+```
 
 ### DigitalOpus.MB.Core.TextureBlenderFallback [public class] base=object
 
@@ -2877,7 +2877,7 @@ TYPES: 265
   METHOD public virtual Color GetColorIfNoTexture(Material mat, ShaderTextureProperty texProperty)
   METHOD public static bool _compareColor(Material a, Material b, Color defaultVal, string propertyName)
   METHOD public static bool _compareFloat(Material a, Material b, float defaultVal, string propertyName)
-
+```
 
 ### DigitalOpus.MB.Core.TextureBlenderLegacyBumpDiffuse [public class] base=object
 
@@ -2890,7 +2890,7 @@ TYPES: 265
   METHOD public virtual bool NonTexturePropertiesAreEqual(Material a, Material b)
   METHOD public virtual void SetNonTexturePropertyValuesOnResultMaterial(Material resultMaterial)
   METHOD public virtual Color GetColorIfNoTexture(Material m, ShaderTextureProperty texPropertyName)
-
+```
 
 ### DigitalOpus.MB.Core.TextureBlenderLegacyDiffuse [public class] base=object
 
@@ -2903,7 +2903,7 @@ TYPES: 265
   METHOD public virtual bool NonTexturePropertiesAreEqual(Material a, Material b)
   METHOD public virtual void SetNonTexturePropertyValuesOnResultMaterial(Material resultMaterial)
   METHOD public virtual Color GetColorIfNoTexture(Material m, ShaderTextureProperty texPropertyName)
-
+```
 
 ### DigitalOpus.MB.Core.TextureBlenderStandardMetallic [public class] base=object
 
@@ -2916,7 +2916,7 @@ TYPES: 265
   METHOD public virtual bool NonTexturePropertiesAreEqual(Material a, Material b)
   METHOD public virtual void SetNonTexturePropertyValuesOnResultMaterial(Material resultMaterial)
   METHOD public virtual Color GetColorIfNoTexture(Material mat, ShaderTextureProperty texPropertyName)
-
+```
 
 ### DigitalOpus.MB.Core.TextureBlenderStandardSpecular [public class] base=object
 
@@ -2929,7 +2929,7 @@ TYPES: 265
   METHOD public virtual bool NonTexturePropertiesAreEqual(Material a, Material b)
   METHOD public virtual void SetNonTexturePropertyValuesOnResultMaterial(Material resultMaterial)
   METHOD public virtual Color GetColorIfNoTexture(Material mat, ShaderTextureProperty texPropertyName)
-
+```
 
 ### FogVolumePlaydeadTAA.CameraExtension [public abstract class] base=object
 
@@ -2940,7 +2940,7 @@ TYPES: 265
   METHOD public static Vector4 GetProjectionExtents(Camera camera, StereoscopicEye eye, float texelOffsetX, float texelOffsetY)
   METHOD public static Matrix4x4 GetProjectionMatrix(Camera camera)
   METHOD public static Matrix4x4 GetProjectionMatrix(Camera camera, float texelOffsetX, float texelOffsetY)
-
+```
 
 ### FogVolumePlaydeadTAA.EffectBase [public abstract class] base=MonoBehaviour
 
@@ -2954,7 +2954,7 @@ TYPES: 265
   METHOD public bool EnsureRenderTarget(RenderTexture& rt, int width, int height, RenderTextureFormat format, FilterMode filterMode, int depthBits=0, int antiAliasing=1)
   METHOD public void ReleaseRenderTarget(RenderTexture& rt)
   METHOD public void DrawFullscreenQuad()
-
+```
 
 ### FogVolumePlaydeadTAA.FrustumJitter [public class] base=MonoBehaviour
 
@@ -2966,21 +2966,21 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public static int AccessLength(Pattern pattern)
   METHOD public Vector2 Sample(Pattern pattern, int index)
-
+```
 
 ### FogVolumePlaydeadTAA.Matrix4x4Extension [public abstract class] base=object
 
 ```text
   METHOD public static Matrix4x4 GetPerspectiveProjection(float left, float right, float bottom, float top, float near, float far)
   METHOD public static Matrix4x4 GetOrthographicProjection(float left, float right, float bottom, float top, float near, float far)
-
+```
 
 ### FogVolumePlaydeadTAA.Vector2Extension [public abstract class] base=object
 
 ```text
   METHOD public static float SignedAngle(Vector2 v1, Vector2 v2)
   METHOD public static Vector2 Rotate(Vector2 v, float theta)
-
+```
 
 ### FogVolumePlaydeadTAA.Vector3Extension [public abstract class] base=object
 
@@ -2988,7 +2988,7 @@ TYPES: 265
   METHOD public static Vector3 WithX(Vector3 v, float x)
   METHOD public static Vector3 WithY(Vector3 v, float y)
   METHOD public static Vector3 WithZ(Vector3 v, float z)
-
+```
 
 ### FogVolumePlaydeadTAA.VelocityBuffer [public class] base=EffectBase
 
@@ -3000,7 +3000,7 @@ TYPES: 265
   PROP public RenderTexture activeVelocityNeighborMax {get}
   METHOD public void .ctor()
   METHOD public void GenerateVelocityBuffer()
-
+```
 
 ### FogVolumeRenderPriority.RenderPriority [public class] base=MonoBehaviour
 
@@ -3008,7 +3008,7 @@ TYPES: 265
   FIELD public int DrawOrder
   FIELD public bool UpdateRealTime
   METHOD public void .ctor()
-
+```
 
 ### FogVolumeUtilities.ExtensionMethods [public abstract class] base=object
 
@@ -3016,7 +3016,7 @@ TYPES: 265
   METHOD public static float Remap(float value, float from1, float to1, float from2, float to2)
   METHOD public static bool TimeSnap(int Frames)
   METHOD public static void Swap(T& lhs, T& rhs)
-
+```
 
 ### FogVolumeUtilities.int2 [public struct] base=ValueType
 
@@ -3024,20 +3024,20 @@ TYPES: 265
   FIELD public int x
   FIELD public int y
   METHOD public void .ctor(int x, int y)
-
+```
 
 ### FogVolumeUtilities.Rendering [public class] base=object
 
 ```text
   METHOD public void .ctor()
   METHOD public static void EnsureKeyword(Material material, string name, bool enabled)
-
+```
 
 ### FogVolumeUtils.FPSCounter.FPSCounter [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### FxProNS.BloomHelper [public class] base=Singleton<BloomHelper>
 
@@ -3050,7 +3050,7 @@ TYPES: 265
   METHOD public void RenderBloomTexture(RenderTexture source, RenderTexture dest)
   METHOD public RenderTexture BlurTex(RenderTexture _input, float _spread)
   METHOD public virtual void Dispose()
-
+```
 
 ### FxProNS.BloomHelperParams [public class] base=object
 
@@ -3061,7 +3061,7 @@ TYPES: 265
   FIELD public float BloomIntensity
   FIELD public float BloomSoftness
   METHOD public void .ctor()
-
+```
 
 ### FxProNS.DOFHelper [public class] base=Singleton<DOFHelper>
 
@@ -3079,7 +3079,7 @@ TYPES: 265
   METHOD public static GameObject[] GetNonDepthmapAlphaObjects()
   METHOD public static string GetFullPath(GameObject obj)
   METHOD public virtual void Dispose()
-
+```
 
 ### FxProNS.DOFHelperParams [public class] base=object
 
@@ -3100,7 +3100,7 @@ TYPES: 265
   FIELD public float BokehBias
   FIELD public bool DoubleIntensityBlur
   METHOD public void .ctor()
-
+```
 
 ### FxProNS.EffectsQuality [public enum] base=Enum
 
@@ -3109,7 +3109,7 @@ TYPES: 265
   ENUM Normal = 1
   ENUM Fast = 2
   ENUM Fastest = 3
-
+```
 
 ### FxProNS.RenderTextureManager [public class] base=object
 
@@ -3125,14 +3125,14 @@ TYPES: 265
   METHOD public void ReleaseAllRenderTextures()
   METHOD public void PrintBalance()
   METHOD public virtual void Dispose()
-
+```
 
 ### FxProNS.Singleton`1 [public abstract class] base=object
 
 ```text
   PROP public T Instance {get}
   METHOD protected void .ctor()
-
+```
 
 ### GOI.GameAPI.MGCBridge [public abstract class] base=object
 
@@ -3156,7 +3156,7 @@ TYPES: 265
   METHOD public static bool HookValue(string site, object target, float& f1)
   METHOD public static bool HookValue(string site, object target, float& f1, float& f2)
   METHOD public static bool HookValue(string site, object target, float& f1, float& f2, float& f3)
-
+```
 
 ### GOI.GameAPI.References [public abstract class] base=object
 
@@ -3172,7 +3172,7 @@ TYPES: 265
   FIELD public static PoseControl PoseControl
   METHOD public static void Initialize()
   METHOD public static void Invalidate()
-
+```
 
 ### I2.CoroutineManager [public class] base=MonoBehaviour
 
@@ -3180,14 +3180,14 @@ TYPES: 265
   PROP public CoroutineManager pInstance {get}
   METHOD public void .ctor()
   METHOD public static Coroutine Start(IEnumerator coroutine)
-
+```
 
 ### I2.Loc.AutoChangeCultureInfo [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
   METHOD public void Start()
-
+```
 
 ### I2.Loc.eLanguageDataFlags [public enum] base=Enum
 
@@ -3195,7 +3195,7 @@ TYPES: 265
   ENUM DISABLED = 1
   ENUM KEEP_LOADED = 2
   ENUM NOT_LOADED = 4
-
+```
 
 ### I2.Loc.eSpreadsheetUpdateMode [public enum] base=Enum
 
@@ -3204,7 +3204,7 @@ TYPES: 265
   ENUM Replace = 1
   ENUM Merge = 2
   ENUM AddNewTerms = 3
-
+```
 
 ### I2.Loc.eTermType [public enum] base=Enum
 
@@ -3218,7 +3218,7 @@ TYPES: 265
   ENUM Material = 6
   ENUM TextMeshPFont = 7
   ENUM Object = 8
-
+```
 
 ### I2.Loc.eTransTag_Input [public enum] base=Enum
 
@@ -3226,7 +3226,7 @@ TYPES: 265
   ENUM Any = 0
   ENUM PC = 1
   ENUM Touch = 2
-
+```
 
 ### I2.Loc.eTransTag_Plural [public enum] base=Enum
 
@@ -3235,7 +3235,7 @@ TYPES: 265
   ENUM Zero = 1
   ENUM One = 2
   ENUM Many = 3
-
+```
 
 ### I2.Loc.EventCallback [public class] base=object
 
@@ -3245,7 +3245,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public void Execute(object Sender=)
   METHOD public bool HasCallback()
-
+```
 
 ### I2.Loc.GoogleLanguages [public abstract class] base=object
 
@@ -3259,7 +3259,7 @@ TYPES: 265
   METHOD public static void UnPackCodeFromLanguageName(string CodedLanguage, string& Language, string& code)
   METHOD public static string GetGoogleLanguageCode(string InternationalCode)
   METHOD public static List<string> GetAllInternationalCodes()
-
+```
 
 ### I2.Loc.GoogleTranslation [public abstract class] base=object
 
@@ -3273,13 +3273,13 @@ TYPES: 265
   METHOD public static string ParseTranslationResult(string html, List<TranslationRequest> requests)
   METHOD public static string UppercaseFirst(string s)
   METHOD public static string TitleCase(string s)
-
+```
 
 ### I2.Loc.ILocalizationParamsManager [public interface] base=-
 
 ```text
   METHOD public virtual abstract string GetParameterValue(string Param)
-
+```
 
 ### I2.Loc.ILocalizeTarget [public abstract class] base=object
 
@@ -3295,13 +3295,13 @@ TYPES: 265
   METHOD public virtual abstract bool AllowMainTermToBeRTL()
   METHOD public virtual abstract bool AllowSecondTermToBeRTL()
   METHOD public virtual abstract bool HasTarget(Localize cmp)
-
+```
 
 ### I2.Loc.IResourceManager_Bundles [public interface] base=-
 
 ```text
   METHOD public virtual abstract T LoadFromBundle(string path)
-
+```
 
 ### I2.Loc.LanguageData [public class] base=object
 
@@ -3315,7 +3315,7 @@ TYPES: 265
   METHOD public bool IsLoaded()
   METHOD public bool CanBeUnloaded()
   METHOD public void SetLoaded(bool loaded)
-
+```
 
 ### I2.Loc.LanguageSource [public class] base=MonoBehaviour
 
@@ -3384,7 +3384,7 @@ TYPES: 265
   METHOD public object FindAsset(string Name)
   METHOD public bool HasAsset(object Obj)
   METHOD public void AddAsset(object Obj)
-
+```
 
 ### I2.Loc.LocalizationManager [public abstract class] base=object
 
@@ -3429,7 +3429,7 @@ TYPES: 265
   METHOD public static void RegisterTarget(ILocalizeTarget obj)
   METHOD public static bool IsRTL(string Code)
   METHOD public static bool IsPlaying()
-
+```
 
 ### I2.Loc.LocalizationParamsManager [public class] base=MonoBehaviour
 
@@ -3440,7 +3440,7 @@ TYPES: 265
   METHOD public virtual string GetParameterValue(string ParamName)
   METHOD public void SetParameterValue(string ParamName, string ParamValue, bool localize=True)
   METHOD public void OnLocalize()
-
+```
 
 ### I2.Loc.LocalizationReader [public class] base=object
 
@@ -3454,7 +3454,7 @@ TYPES: 265
   METHOD public static void ValidateFullTerm(string& Term)
   METHOD public static string EncodeString(string str)
   METHOD public static string DecodeString(string str)
-
+```
 
 ### I2.Loc.Localize [public class] base=MonoBehaviour
 
@@ -3499,7 +3499,7 @@ TYPES: 265
   METHOD public bool HasTranslatedObject(object Obj)
   METHOD public void AddTranslatedObject(object Obj)
   METHOD public void SetGlobalLanguage(string Language)
-
+```
 
 ### I2.Loc.LocalizeDropdown [public class] base=MonoBehaviour
 
@@ -3510,7 +3510,7 @@ TYPES: 265
   METHOD public void OnDestroy()
   METHOD public void OnLocalize()
   METHOD public void UpdateLocalization()
-
+```
 
 ### I2.Loc.LocalizedString [public struct] base=ValueType
 
@@ -3522,7 +3522,7 @@ TYPES: 265
   METHOD public static string op_Implicit(LocalizedString s)
   METHOD public static LocalizedString op_Implicit(string term)
   METHOD public override string ToString()
-
+```
 
 ### I2.Loc.LocalizeTarget_TextMeshPro_TMPLabel [public class] base=LocalizeTarget<TextMeshPro>
 
@@ -3538,7 +3538,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_TextMeshPro_UGUI [public class] base=LocalizeTarget<TextMeshProUGUI>
 
@@ -3554,7 +3554,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityStd_AudioSource [public class] base=LocalizeTarget<AudioSource>
 
@@ -3566,7 +3566,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityStd_GUIText [public class] base=LocalizeTarget<GUIText>
 
@@ -3582,7 +3582,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityStd_Prefab [public class] base=LocalizeTarget<GameObject>
 
@@ -3595,7 +3595,7 @@ TYPES: 265
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
   METHOD public override bool CanLocalize(Localize cmp)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityStd_SpriteRenderer [public class] base=LocalizeTarget<SpriteRenderer>
 
@@ -3607,7 +3607,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityStd_TextMesh [public class] base=LocalizeTarget<TextMesh>
 
@@ -3623,7 +3623,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityStd_Texture [public class] base=LocalizeTarget<GUITexture>
 
@@ -3635,7 +3635,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityUI_Image [public class] base=LocalizeTarget<Image>
 
@@ -3647,7 +3647,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityUI_RawImage [public class] base=LocalizeTarget<RawImage>
 
@@ -3659,7 +3659,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget_UnityUI_Text [public class] base=LocalizeTarget<Text>
 
@@ -3671,7 +3671,7 @@ TYPES: 265
   METHOD public override bool AllowSecondTermToBeRTL()
   METHOD public override void GetFinalTerms(Localize cmp, string Main, string Secondary, string& primaryTerm, string& secondaryTerm)
   METHOD public override void DoLocalize(Localize cmp, string mainTranslation, string secondaryTranslation)
-
+```
 
 ### I2.Loc.LocalizeTarget`1 [public abstract class] base=ILocalizeTarget
 
@@ -3683,7 +3683,7 @@ TYPES: 265
   METHOD public override bool HasTarget(Localize cmp)
   METHOD public override ILocalizeTarget Clone(Localize cmp)
   METHOD public static H FindInParents(Transform tr)
-
+```
 
 ### I2.Loc.RegisterGlobalParameters [public class] base=MonoBehaviour
 
@@ -3693,7 +3693,7 @@ TYPES: 265
   METHOD public virtual void OnEnable()
   METHOD public virtual void OnDisable()
   METHOD public virtual string GetParameterValue(string ParamName)
-
+```
 
 ### I2.Loc.ResourceManager [public class] base=MonoBehaviour
 
@@ -3708,7 +3708,7 @@ TYPES: 265
   METHOD public T LoadFromResources(string Path)
   METHOD public T LoadFromBundle(string path)
   METHOD public void CleanResourceCache()
-
+```
 
 ### I2.Loc.ScriptLocalization [public abstract class] base=object
 
@@ -3841,7 +3841,7 @@ TYPES: 265
   PROP public string YES {get}
   PROP public string DIALOG_10 {get}
   METHOD public static string Get(string Term, bool FixForRTL=True, int maxLineLengthForRTL=0, bool ignoreRTLnumbers=True, bool applyParameters=False, GameObject localParametersRoot=, string overrideLanguage=)
-
+```
 
 ### I2.Loc.SetLanguage [public class] base=MonoBehaviour
 
@@ -3849,13 +3849,13 @@ TYPES: 265
   FIELD public string _Language
   METHOD public void .ctor()
   METHOD public void ApplyLanguage()
-
+```
 
 ### I2.Loc.SetLanguageDropdown [public class] base=MonoBehaviour
 
 ```text
   METHOD public void .ctor()
-
+```
 
 ### I2.Loc.StringObfucator [public class] base=object
 
@@ -3864,7 +3864,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD public static string Encode(string NormalString)
   METHOD public static string Decode(string ObfucatedString)
-
+```
 
 ### I2.Loc.TermData [public class] base=object
 
@@ -3882,14 +3882,14 @@ TYPES: 265
   METHOD public void Validate()
   METHOD public static bool IsTouchType()
   METHOD public bool IsTerm(string name, bool allowCategoryMistmatch)
-
+```
 
 ### I2.Loc.TermsPopup [public class] base=PropertyAttribute
 
 ```text
   PROP public string Filter {get/set}
   METHOD public void .ctor(string filter=)
-
+```
 
 ### I2.Loc.TranslationFlag [public enum] base=Enum
 
@@ -3897,7 +3897,7 @@ TYPES: 265
   ENUM AutoTranslated_Normal = 1
   ENUM AutoTranslated_Touch = 2
   ENUM AutoTranslated_All = 255
-
+```
 
 ### I2.Loc.TranslationRequest [public struct] base=ValueType
 
@@ -3907,13 +3907,13 @@ TYPES: 265
   FIELD public string LanguageCode
   FIELD public string[] TargetLanguagesCode
   FIELD public string[] Results
-
+```
 
 ### I2.Loc.SimpleJSON.JSON [public abstract class] base=object
 
 ```text
   METHOD public static JSONNode Parse(string aJSON)
-
+```
 
 ### I2.Loc.SimpleJSON.JSONArray [public class] base=JSONNode
 
@@ -3931,7 +3931,7 @@ TYPES: 265
   METHOD public override string ToString()
   METHOD public override string ToString(string aPrefix)
   METHOD public override void Serialize(BinaryWriter aWriter)
-
+```
 
 ### I2.Loc.SimpleJSON.JSONBinaryTag [public enum] base=Enum
 
@@ -3943,7 +3943,7 @@ TYPES: 265
   ENUM DoubleValue = 5
   ENUM BoolValue = 6
   ENUM FloatValue = 7
-
+```
 
 ### I2.Loc.SimpleJSON.JSONClass [public class] base=JSONNode
 
@@ -3962,7 +3962,7 @@ TYPES: 265
   METHOD public override string ToString()
   METHOD public override string ToString(string aPrefix)
   METHOD public override void Serialize(BinaryWriter aWriter)
-
+```
 
 ### I2.Loc.SimpleJSON.JSONData [public class] base=JSONNode
 
@@ -3976,7 +3976,7 @@ TYPES: 265
   METHOD public override string ToString()
   METHOD public override string ToString(string aPrefix)
   METHOD public override void Serialize(BinaryWriter aWriter)
-
+```
 
 ### I2.Loc.SimpleJSON.JSONLazyCreator [internal class] base=JSONNode
 
@@ -3999,7 +3999,7 @@ TYPES: 265
   METHOD public override int GetHashCode()
   METHOD public override string ToString()
   METHOD public override string ToString(string aPrefix)
-
+```
 
 ### I2.Loc.SimpleJSON.JSONNode [public class] base=object
 
@@ -4045,7 +4045,7 @@ TYPES: 265
   METHOD public static JSONNode LoadFromStream(Stream aData)
   METHOD public static JSONNode LoadFromFile(string aFileName)
   METHOD public static JSONNode LoadFromBase64(string aBase64)
-
+```
 
 ### MGC.UI.MGCScriptShell [public class] base=MonoBehaviour
 
@@ -4054,14 +4054,14 @@ TYPES: 265
   FIELD public string _scriptData
   FIELD public bool _bound
   METHOD public void .ctor()
-
+```
 
 ### Noodle.AndroidNativePopup [public abstract class] base=object
 
 ```text
   METHOD public static void Show(string title, string message, string buttonText, Action onClose)
   METHOD public static void Show(string title, string message, string positiveButtonText, string negativeButtonText, Action<Nullable<bool>> onClose)
-
+```
 
 ### Noodle.DialogInterfaceOnClickListener [internal class] base=AndroidJavaProxy
 
@@ -4069,7 +4069,7 @@ TYPES: 265
   FIELD public Action Callback
   METHOD public void .ctor(Action callback)
   METHOD public void onClick(AndroidJavaObject dialog, int which)
-
+```
 
 ### Noodle.DialogInterfaceOnDismissListener [internal class] base=AndroidJavaProxy
 
@@ -4077,7 +4077,7 @@ TYPES: 265
   FIELD public Action Callback
   METHOD public void .ctor(Action callback)
   METHOD public void onDismiss(AndroidJavaObject dialog)
-
+```
 
 ### Noodle.GooglePlayLicenseVerifier [public abstract class] base=object
 
@@ -4089,7 +4089,7 @@ TYPES: 265
   PROP public bool didLogInitFail {get/set}
   METHOD public static IEnumerator CheckLicense(string publicKeyModulus, string publicKeyExponent)
   METHOD public static void FollowLastLicensingUrl()
-
+```
 
 ### Noodle.NoodleAntiPiracy [public class] base=MonoBehaviour
 
@@ -4102,7 +4102,7 @@ TYPES: 265
   FIELD public string GoogleLicenseKeyModulus
   FIELD public string GoogleLicenseKeyExponent
   METHOD public void .ctor()
-
+```
 
 ### Noodle.NoodleBackButtonHandler [public class] base=MonoBehaviour
 
@@ -4113,7 +4113,7 @@ TYPES: 265
   METHOD public static SettingsManager FindSettingsManager()
   METHOD public static void Pause()
   METHOD public static void Unpause()
-
+```
 
 ### Noodle.NoodleManager [public class] base=MonoBehaviour
 
@@ -4125,7 +4125,7 @@ TYPES: 265
   METHOD public static int GetAndroidApiVersion()
   METHOD public void SubmitNoodleEvent(string eventIdentifier)
   METHOD public void SubmitNoodleEvent(string eventIdentifier, Dictionary<string,string> parameters)
-
+```
 
 ### Noodle.NoodleNewsManager [public class] base=NoodleSingleton<NoodleNewsManager>
 
@@ -4135,7 +4135,7 @@ TYPES: 265
   METHOD public void .ctor()
   METHOD protected override void Awake()
   METHOD public void ShowMoreGames()
-
+```
 
 ### Noodle.NoodleSingleton`1 [public class] base=MonoBehaviour
 
@@ -4144,7 +4144,7 @@ TYPES: 265
   PROP protected bool IsValidSingleton {get}
   METHOD public void .ctor()
   METHOD protected virtual void Awake()
-
+```
 
 ### TapticPlugin.ImpactFeedback [public enum] base=Enum
 
@@ -4152,7 +4152,7 @@ TYPES: 265
   ENUM Light = 0
   ENUM Midium = 1
   ENUM Heavy = 2
-
+```
 
 ### TapticPlugin.NotificationFeedback [public enum] base=Enum
 
@@ -4160,7 +4160,7 @@ TYPES: 265
   ENUM Success = 0
   ENUM Warning = 1
   ENUM Error = 2
-
+```
 
 ### TapticPlugin.TapticManager [public abstract class] base=object
 
@@ -4169,4 +4169,5 @@ TYPES: 265
   METHOD public static void Impact(ImpactFeedback feedback)
   METHOD public static void Selection()
   METHOD public static bool IsSupport()
+```
 
