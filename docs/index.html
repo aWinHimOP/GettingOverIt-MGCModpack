@@ -81,6 +81,27 @@
     color: var(--link);
     font-weight: 600;
   }
+  /* 二级目录：文档项带折叠箭头，展开后列出该文档的章节 */
+  #nav .doc-row { display: flex; align-items: center; }
+  #nav .doc-row a.doc-link { flex: 1; min-width: 0; }
+  #nav .twisty {
+    width: 22px; flex: 0 0 22px; text-align: center; cursor: pointer;
+    color: var(--text-muted); font-size: 10px; user-select: none;
+    line-height: 1; padding: 6px 0;
+  }
+  #nav .twisty:hover { color: var(--accent); }
+  #nav .subnav { display: none; padding: 2px 0 6px; }
+  #nav .subnav.open { display: block; }
+  #nav .subnav a {
+    padding: 4px 20px 4px 42px; font-size: 12.5px; color: var(--text-muted);
+    border-left: 3px solid transparent; line-height: 1.45;
+  }
+  #nav .subnav a.lvl3 { padding-left: 54px; font-size: 12px; }
+  #nav .subnav a:hover { background: #eaeaea; color: var(--text); }
+  #nav .subnav a.sub-active {
+    color: var(--link); border-left-color: var(--accent);
+    background: var(--active); font-weight: 600;
+  }
   #sidebar footer {
     padding: 10px 20px;
     border-top: 1px solid var(--border);
@@ -369,14 +390,104 @@
     return out.join('\n');
   }
 
-  // ---------- 加载与导航 ----------
+  // ---------- 二级目录：提取文档标题、按需加载、折叠 ----------
+  var headingCache = {};   // file -> [{level, text, slug}]，避免重复请求
+  var expanded = {};       // file -> true/false，记住展开状态
   var currentFile = 'README.md'; // 当前已加载的文档文件（不含锚点）
+
+  // 从 markdown 提取 ## / ### 标题（跳过代码块内），与 render 的 slug 一致
+  function extractHeadings(md) {
+    var lines = md.replace(/\r\n?/g, '\n').split('\n');
+    var list = [], inCode = false;
+    for (var i = 0; i < lines.length; i++) {
+      var line = lines[i];
+      if (/^```/.test(line)) { inCode = !inCode; continue; }
+      if (inCode) continue;
+      var m = /^(#{2,3})\s+(.*)$/.exec(line);
+      if (m) {
+        var text = m[2].replace(/`/g, '').trim();
+        list.push({ level: m[1].length, text: text, slug: slug(text) });
+      }
+    }
+    return list;
+  }
+
+  // 用标题生成二级目录 DOM
+  function renderSubnav(file, sub) {
+    sub.innerHTML = '';
+    var list = headingCache[file] || [];
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i];
+      var a = document.createElement('a');
+      a.href = '#';
+      a.setAttribute('data-subdoc', file);
+      a.setAttribute('data-subanchor', h.slug);
+      if (h.level === 3) a.className = 'lvl3';
+      a.textContent = h.text;
+      sub.appendChild(a);
+    }
+  }
+
+  // 确保某文档的标题已缓存：命中直接用，否则 AJAX 拉取（只拉一次）
+  function ensureHeadings(file, cb) {
+    if (headingCache[file]) { cb(); return; }
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', encodeURI(file), true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      var md = (xhr.status === 200 || xhr.status === 0) ? xhr.responseText : '';
+      headingCache[file] = extractHeadings(md);
+      cb();
+    };
+    xhr.send();
+  }
+
+  // 把每个文档链接包成 doc-row（箭头 + 链接），后面加 subnav 容器
+  (function buildSubnav() {
+    var links = nav.querySelectorAll('a[data-doc]');
+    for (var i = 0; i < links.length; i++) {
+      var a = links[i];
+      var file = a.getAttribute('data-doc');
+      var row = document.createElement('div');
+      row.className = 'doc-row';
+      var tw = document.createElement('span');
+      tw.className = 'twisty'; tw.textContent = '▸';
+      tw.setAttribute('data-twist', file);
+      a.parentNode.insertBefore(row, a);
+      row.appendChild(tw); row.appendChild(a);
+      var sub = document.createElement('div');
+      sub.className = 'subnav'; sub.setAttribute('data-sub', file);
+      row.parentNode.insertBefore(sub, row.nextSibling);
+    }
+  })();
 
   function setActive(file) {
     var links = nav.querySelectorAll('a[data-doc]');
     for (var j = 0; j < links.length; j++) {
       if (links[j].getAttribute('data-doc') === file) links[j].classList.add('active');
       else links[j].classList.remove('active');
+    }
+    // 当前文档的二级目录自动展开
+    var sub = nav.querySelector('[data-sub="' + file + '"]');
+    if (sub) {
+      expanded[file] = true;
+      sub.classList.add('open');
+      var tw = nav.querySelector('[data-twist="' + file + '"]');
+      if (tw) tw.textContent = '▾';
+      if (!headingCache[file]) {
+        ensureHeadings(file, function () { renderSubnav(file, sub); });
+      } else {
+        renderSubnav(file, sub);
+      }
+    }
+  }
+
+  // 标亮二级目录里当前锚点
+  function setSubActive(anchor) {
+    var subs = nav.querySelectorAll('.subnav a');
+    for (var i = 0; i < subs.length; i++) {
+      if (anchor && subs[i].getAttribute('data-subanchor') === anchor) subs[i].classList.add('sub-active');
+      else subs[i].classList.remove('sub-active');
     }
   }
 
@@ -413,10 +524,13 @@
       if (xhr.status === 200 || xhr.status === 0) {
         content.className = '';
         content.innerHTML = render(xhr.responseText);
+        // 复用本次响应提取标题，避免为二级目录再发一次请求
+        if (!headingCache[file]) headingCache[file] = extractHeadings(xhr.responseText);
         currentFile = file;
         setActive(file);
         document.title = file + ' · MGCModpack 开发者文档';
         if (pushState) history.pushState({ doc: file, anchor: anchor }, '', buildHash(file, anchor));
+        setSubActive(anchor);
         goAnchor(anchor);
       } else {
         content.className = '';
@@ -433,8 +547,31 @@
     return h ? decodeURIComponent(h) : 'README.md';
   }
 
-  // 左侧目录点击
+  // 左侧目录点击：① 折叠箭头 ② 二级目录项 ③ 文档本身
   nav.addEventListener('click', function (e) {
+    var tw = e.target.closest('[data-twist]');
+    if (tw) {
+      var f = tw.getAttribute('data-twist');
+      var sub = nav.querySelector('[data-sub="' + f + '"]');
+      if (!sub) return;
+      var willOpen = !sub.classList.contains('open');
+      if (willOpen) {
+        ensureHeadings(f, function () { renderSubnav(f, sub); });
+        sub.classList.add('open'); tw.textContent = '▾'; expanded[f] = true;
+      } else {
+        sub.classList.remove('open'); tw.textContent = '▸'; expanded[f] = false;
+      }
+      return;
+    }
+    var sub = e.target.closest('a[data-subdoc]');
+    if (sub) {
+      e.preventDefault();
+      var sf = sub.getAttribute('data-subdoc');
+      var sa = sub.getAttribute('data-subanchor');
+      setSubActive(sa);
+      load(sf + '#' + sa, true);
+      return;
+    }
     var a = e.target.closest('a[data-doc]');
     if (!a) return;
     e.preventDefault();
@@ -447,6 +584,7 @@
     if (a) {
       e.preventDefault();
       var anchor = a.getAttribute('data-anchor');
+      setSubActive(anchor);
       goAnchor(anchor);
       history.pushState({ doc: currentFile, anchor: anchor }, '', buildHash(currentFile, anchor));
       return;
