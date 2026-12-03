@@ -235,9 +235,9 @@
     s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
     s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, function (m, text, url) {
       var target = url;
-      // 正文里的锚点链接：转成同页 #
-      if (target.charAt(0) === '#') return '<a href="' + target + '">' + text + '</a>';
-      // 相对 .md 链接：保留，由点击处理器接管
+      // 同页锚点链接：交给点击处理器滚动（标题 id 由 render 的 slug() 生成）
+      if (target.charAt(0) === '#') return '<a href="' + target + '" data-anchor="' + target.slice(1) + '">' + text + '</a>';
+      // 相对 .md 链接（可带 #锚点）：保留，由点击处理器接管
       return '<a href="' + target + '" data-md="' + target + '">' + text + '</a>';
     });
     s = s.replace(/\u0000(\d+)\u0000/g, function (m, i) { return codes[parseInt(i, 10)]; });
@@ -369,33 +369,58 @@
   }
 
   // ---------- 加载与导航 ----------
-  function setActive(name) {
+  var currentFile = 'README.md'; // 当前已加载的文档文件（不含锚点）
+
+  function setActive(file) {
     var links = nav.querySelectorAll('a[data-doc]');
     for (var j = 0; j < links.length; j++) {
-      if (links[j].getAttribute('data-doc') === name) links[j].classList.add('active');
+      if (links[j].getAttribute('data-doc') === file) links[j].classList.add('active');
       else links[j].classList.remove('active');
     }
   }
 
+  // "file.md" 或 "file.md#锚点" → { file, anchor }
+  function parseTarget(name) {
+    name = name || 'README.md';
+    var i = name.indexOf('#');
+    if (i < 0) return { file: name, anchor: '' };
+    return { file: name.slice(0, i) || 'README.md', anchor: name.slice(i + 1) };
+  }
+
+  // 滚到锚点：标题 id 由 render 的 slug() 生成，链接里的锚点再 slug 一次兜底
+  function goAnchor(anchor) {
+    var main = document.getElementById('main');
+    if (!anchor) { main.scrollTop = 0; return; }
+    var el = document.getElementById(anchor) || document.getElementById(slug(anchor));
+    if (el) el.scrollIntoView({ block: 'start' });
+    else main.scrollTop = 0;
+  }
+
+  function buildHash(file, anchor) {
+    return '#' + encodeURIComponent(file + (anchor ? '#' + anchor : ''));
+  }
+
   function load(name, pushState) {
-    if (!name) name = 'README.md';
+    var t = parseTarget(name);
+    var file = t.file, anchor = t.anchor;
     content.className = 'loading';
     content.textContent = '加载中…';
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', encodeURI(name) + '?t=' + Date.now(), true);
+    xhr.open('GET', encodeURI(file) + '?t=' + Date.now(), true);
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
       if (xhr.status === 200 || xhr.status === 0) {
         content.className = '';
         content.innerHTML = render(xhr.responseText);
-        setActive(name);
-        document.title = name + ' · MGCModpack 开发者文档';
-        if (pushState) history.pushState({ doc: name }, '', '#' + encodeURIComponent(name));
-        document.getElementById('main').scrollTop = 0;
+        currentFile = file;
+        setActive(file);
+        document.title = file + ' · MGCModpack 开发者文档';
+        if (pushState) history.pushState({ doc: file, anchor: anchor }, '', buildHash(file, anchor));
+        goAnchor(anchor);
       } else {
         content.className = '';
-        content.innerHTML = '<h1>加载失败</h1><p>无法加载 <code>' + escapeHtml(name) +
-          '</code>（HTTP ' + xhr.status + '）。<a href="' + encodeURI(name) + '">点此直接打开原文</a></p>';
+        content.innerHTML = '<h1>加载失败</h1><p>无法加载 <code>' + escapeHtml(file) +
+          '</code>（HTTP ' + xhr.status + '）。<a href="' + encodeURI(file) + '">点此直接打开原文</a></p>';
       }
     };
     xhr.send();
@@ -403,8 +428,8 @@
   }
 
   function docFromHash() {
-    var h = decodeURIComponent(location.hash.replace(/^#/, ''));
-    return h && /\.md$/.test(h) ? h : 'README.md';
+    var h = location.hash.replace(/^#/, '');
+    return h ? decodeURIComponent(h) : 'README.md';
   }
 
   // 左侧目录点击
@@ -415,12 +440,20 @@
     load(a.getAttribute('data-doc'), true);
   });
 
-  // 正文里的 .md 链接点击（同页加载，不整页刷新）
+  // 正文链接点击：① 同页锚点 ② 跨文档（可带 #锚点）
   content.addEventListener('click', function (e) {
-    var a = e.target.closest('a[data-md]');
-    if (!a) return;
+    var a = e.target.closest('a[data-anchor]');
+    if (a) {
+      e.preventDefault();
+      var anchor = a.getAttribute('data-anchor');
+      goAnchor(anchor);
+      history.pushState({ doc: currentFile, anchor: anchor }, '', buildHash(currentFile, anchor));
+      return;
+    }
+    var b = e.target.closest('a[data-md]');
+    if (!b) return;
     e.preventDefault();
-    load(a.getAttribute('data-md'), true);
+    load(b.getAttribute('data-md'), true);
   });
 
   window.addEventListener('popstate', function () { load(docFromHash(), false); });
