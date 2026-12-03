@@ -159,7 +159,7 @@ ModActionGate.SetBlocked("我的mod", true);                      // 手动屏�
 
 ### `MGC.ModSystem.ModpackManager` / `ModpackDownloader` / `ModpackConfig`
 
-modpack 加载/下载/配置。版本不同拒绝加载旧包。详见 [05](05-发布与热更.md)。
+modpack 加载/下载/配置。版本不同拒绝加载旧包。详见 [06](06-发布机制简介.md)。
 
 ### `MGC.ModSystem.ModpackEncryption`
 
