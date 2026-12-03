@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 698,
-  "generatedAt": "2026-12-03T18:18:48",
+  "rev": 699,
+  "generatedAt": "2026-12-03T18:37:10",
   "channels": {
     "stable": {
       "label": "正式",
@@ -25,9 +25,9 @@
           "14fd08c4b94dd59264a2d5eac7e6a28c"
         ]
       },
-      "release": "1.28.0-beta.4(124)",
+      "release": "1.28.0-beta.4(125)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4(124)",
+        "loader:MGCModpack": "1.28.0-beta.4(125)",
         "mod:MGCModpack": "1.2.18"
       }
     }
@@ -161,10 +161,10 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.4(124)",
-          "file": "releases/1.28.0-beta.4(124)/dll/MGCModpack.dll",
-          "sha256": "6d765b017ccdd822c3bd16c65ec3b0d0e6f3cf5be65e6f2acaa6c083ee4f72a0",
-          "size": 805888
+          "version": "1.28.0-beta.4(125)",
+          "file": "releases/1.28.0-beta.4(125)/dll/MGCModpack.dll",
+          "sha256": "8edfbadd666652f7172904c1d1eabb2877186644d0b9e0387fdd459646804e60",
+          "size": 808448
         },
         {
           "version": "1.28.0-beta.4(122)",
@@ -260,12 +260,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.4(124)",
+      "id": "1.28.0-beta.4(125)",
       "version": "1.28.0-beta.4",
-      "build": 124,
-      "note": "从 1.28.0-beta.4(123) 全量复制，替换 1 个文件",
-      "createdAt": "2026-12-03T18:18:35",
-      "totalSize": 4920072,
+      "build": 125,
+      "note": "从 1.28.0-beta.4(124) 全量复制，替换 1 个文件",
+      "createdAt": "2026-12-03T18:36:59",
+      "totalSize": 4922632,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -314,8 +314,8 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "6d765b017ccdd822c3bd16c65ec3b0d0e6f3cf5be65e6f2acaa6c083ee4f72a0",
-          "size": 805888
+          "sha256": "8edfbadd666652f7172904c1d1eabb2877186644d0b9e0387fdd459646804e60",
+          "size": 808448
         },
         {
           "path": "mod/MGCModpack.modpack",
@@ -339,7 +339,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "e824eff29642e27de5d5d2ad320c96556b8f926463a51476aaab363614fce35e",
+          "sha256": "3c6e1787e8c0fa61140a9c5f9dd679ca669d18e2f6352914f8d483d0a7987481",
           "size": 2638
         }
       ]
