@@ -395,19 +395,25 @@
   var expanded = {};       // file -> true/false，记住展开状态
   var currentFile = 'README.md'; // 当前已加载的文档文件（不含锚点）
 
-  // 从 markdown 提取标题（跳过代码块内），与 render 的 slug 一致
-  // 只收 ## 章节；### 具体类型/签名一律不进目录，保持二级目录简短
+  // 从 markdown 提取 ## / ### 标题（跳过代码块内），与 render 的 slug 一致
+  // 只隐藏"附录"章节下面的 ### 类型签名；正文里的 ### 全部保留
   function extractHeadings(md) {
     var lines = md.replace(/\r\n?/g, '\n').split('\n');
-    var list = [], inCode = false;
+    var list = [], inCode = false, inAppendix = false;
     for (var i = 0; i < lines.length; i++) {
       var line = lines[i];
       if (/^```/.test(line)) { inCode = !inCode; continue; }
       if (inCode) continue;
-      var m = /^##\s+(.*)$/.exec(line);
+      var m = /^(#{2,3})\s+(.*)$/.exec(line);
       if (m) {
-        var text = m[1].replace(/`/g, '').trim();
-        list.push({ level: 2, text: text, slug: slug(text) });
+        var level = m[1].length;
+        var text = m[2].replace(/`/g, '').trim();
+        if (level === 2) {
+          inAppendix = text.indexOf('附录') >= 0;   // 进入/离开附录章节
+          list.push({ level: level, text: text, slug: slug(text) });
+        } else if (!inAppendix) {
+          list.push({ level: level, text: text, slug: slug(text) });
+        }
       }
     }
     return list;
