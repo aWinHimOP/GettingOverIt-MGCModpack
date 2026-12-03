@@ -66,6 +66,12 @@
 | `netdisk.json` | 网盘备用渠道（**官网的下载列表也读这个**） |
 | `channels.json` | 正式 / 测试双频道配置 |
 | `server.json` | 更新服务器地址 |
+| [`docs/`](docs/README.md) | **开发者文档**：MGCModpack.dll / Assembly-CSharp.dll API 参考、Mod 开发契约、发布与工具链 |
+
+## 开发者
+
+想给 MGCModpack 写 Mod / 地图 / 外接工具？从 [开发者文档](docs/README.md) 开始：
+[快速上手](docs/01-快速开始.md) · [MGCModpack API](docs/02-MGCModpack-API.md) · [游戏 API](docs/03-Assembly-CSharp-API.md) · [开发契约](docs/04-Mod开发契约.md)
 
 ## 用到的开源项目
 
