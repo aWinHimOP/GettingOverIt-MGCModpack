@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 711,
-  "generatedAt": "2026-12-04T23:23:32",
+  "rev": 712,
+  "generatedAt": "2026-12-05T03:44:08",
   "channels": {
     "stable": {
       "label": "正式",
@@ -22,7 +22,11 @@
         "type": "devices",
         "ids": [
           "feab189157235ef0a455370f9f7b9785",
-          "14fd08c4b94dd59264a2d5eac7e6a28c"
+          "14fd08c4b94dd59264a2d5eac7e6a28c",
+          "model:jason",
+          "model:xiaomi mi note 3",
+          "deviceModel:jason",
+          "deviceModel:xiaomi mi note 3"
         ]
       },
       "release": "1.28.0-beta.4(127)",
