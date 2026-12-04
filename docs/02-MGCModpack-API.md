@@ -1,12 +1,12 @@
 # 02 · MGCModpack.dll API 参考
 
-> 框架层完整 API。本文的类型/签名由 Mono.Cecil 从实际 `MGCModpack.dll` 反射导出，覆盖全部 **167 个公开类型**。
+> 框架层完整 API。本文的类型/签名由 Mono.Cecil 从实际 `MGCModpack.dll` 反射导出，覆盖全部 **168 个公开类型**。
 > 命名空间前缀统一为 `MGC.`。**mod 只需要引用这一个框架 DLL**（+ Unity 官方程序集 + `Assembly-CSharp.dll`）。
 
 ## 阅读方式
 
 - 上半部分是**按功能分组的导览**：每个具体类型一条，写清它是什么、什么时候用、关键 API 和坑。
-- 末尾[附录 A](#附录-a完整类型签名索引)是**完整签名索引**：167 个类型逐类列出字段/属性/方法，查某个方法到底叫什么、几个参数时看这里。
+- 末尾[附录 A](#附录-a完整类型签名索引)是**完整签名索引**：168 个类型逐类列出字段/属性/方法，查某个方法到底叫什么、几个参数时看这里。
 - 所有 `public static` 方法可以直接调；`protected` 方法只在 `ModBase` 子类里能调（见 [04](04-Mod开发契约.md)）。
 - 想按名字反查类型，用附录的 `### 类型名` 标题；想按用途找，用下面的目录。
 
@@ -614,7 +614,8 @@ API：`Show(key, text[, style])` / `SetText` / `SetColor` / `Hide` / `HideAll`�
 - `TopPanelManager`（顶栏）：`Initialize()` / `AddButton(name,label,icon,action)` / `RemoveButton` / `SetIcon` / `SetLabel` / `PollClicks` / `Reset`。
 - `ModUIManager` / `ModpackUIManager`：mod 列表与整合包按钮。`ModUIManager.EnsureBindingsAndRefresh(force)` 是列表刷新统一入口；判空数 `_ListItem` 行不是 childCount（恒有 Example+2 管理按钮=3）。
 - `MapUIManager`：`RefreshCurrentMap()` / `SetMapPanelSetting(root)` / `Initialize(mapManager)`；进地图页触发启用包解压。
-- `HomePanelManager` / `AboutPageManager` / `AnnouncementManager` / `CommunityManager`：主页海报 / 关于页 / 公告页 / 社区页。`AnnouncementManager` 底板不透明 + 0.3s 主题 ticker；`CommunityManager` 已下载只用文字不刷蓝底。
+- `HomePanelManager` / `AboutPageManager` / `AnnouncementManager` / `CommunityManager`：主页海报 / 关于页 / 公告页 / 社区页。`AnnouncementManager` 底板不透明 + 0.3s 主题 ticker；`CommunityManager` 已下载只用文字不刷蓝底。`CommunityManager.Channel.Rank` 走**原生 UGUI 榜单**（`RankPanelManager`），不再开系统浏览器；老 bundle 无面板时回退 `RankUrl`。
+- `RankPanelManager`（社区页「排行榜」原生榜单）：`Initialize(parent, runner)` / `Show()` / `Hide()` / `IsReady`；`DataUrl` / `WebUrl`。纯代码搭 UGUI（无 WebView），从 `DataUrl` 拉 `data.json` 缓存在 `<ActiveRoot>/Cache/ranking_data.json`；复刻网页的展平→平台归一→屏蔽特殊版本→按玩家取最好→按时间排序；平台药丸（全部/PC/安卓/iOS/移动端）、排序轮转（时间↑↓/日期↑↓）、刷新；只渲染前 100 行（低内存设备保护）。关联：`CommunityManager.Select(Channel.Rank)` 调 `Show()`，切回资源页调 `Hide()`；`ApplyTheme()` 由社区页主题重刷转发。详见 [08 方法详解](08-方法功能详解.md#十二社区排行榜rankpanelmanager)。
 
 ### 系统服务
 
@@ -709,15 +710,14 @@ bool EnsureGold()     // 立即执行一次修复，返回是否做了修正
 
 ## 附录 A：完整类型签名索引
 
-
-> 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 167 个公开类型。
+> 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 168 个公开类型。
 > 记号：`FIELD`/`PROP`/`METHOD` 后为可见性 + 类型 + 名 + 参数；`ENUM` 为枚举值。
-> 注：原始导出头 `TYPES: 169` 是模块内全部类型（含 2 个编译器生成的内部类型），实际列出的公开类型是 167 个。
+> 注：原始导出头 `TYPES: 170` 是模块内全部类型（含 2 个编译器生成的内部类型），实际列出的公开类型是 168 个。
 
 
 ASSEMBLY: MGCModpack 0.0.0.0
-SOURCE: F:/OpenCode/Project/GettingOverIt-MGCModpack/01_源码/程序集/MGCModpack.dll
-TYPES: 169
+SOURCE: 01_源码/程序集/MGCModpack.dll
+TYPES: 170
 ### MGC.DebugLogger [public abstract class] base=object
 
 ```text
@@ -1319,6 +1319,17 @@ TYPES: 169
   METHOD public int GetTodayRestartCount()
   METHOD public void RegisterGameStart()
   METHOD public void BuildLeaderboard(MonoBehaviour host)
+```
+
+### MGC.Managers.RankPanelManager [public abstract class] base=object
+
+```text
+  FIELD public static string DataUrl = https://awinhimop.github.io/CGOIRankList/data.json
+  FIELD public static string WebUrl = https://awinhimop.github.io/CGOIRankList/index.html
+  PROP public bool IsReady {get}
+  METHOD public static bool Initialize(GameObject parent, MonoBehaviour runner)
+  METHOD public static void Show()
+  METHOD public static void Hide()
 ```
 
 ### MGC.Managers.RKSManager [public class] base=MonoBehaviour

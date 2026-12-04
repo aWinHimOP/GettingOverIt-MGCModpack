@@ -25,7 +25,7 @@
 **详细说明（外部可见的东西）**
 
 1. [快速开始](01-快速开始.md) — 第一个 mod、工程引用、编译、部署
-2. [MGCModpack API 参考](02-MGCModpack-API.md) — **完整 API**：全部命名空间、类型、方法签名（167 个类型，逐类列出）
+2. [MGCModpack API 参考](02-MGCModpack-API.md) — **完整 API**：全部命名空间、类型、方法签名（168 个类型，逐类列出）
 3. [Assembly-CSharp API 参考](03-Assembly-CSharp-API.md) — 游戏侧关键类型、可访问字段、Hook 点（261 个类型）
 4. [Mod 开发契约](04-Mod开发契约.md) — 生命周期、显隐铁律、快捷键、配置、UI、常见坑
 5. [AB 资源包](05-AB资源包.md) — `bundle/*.unity3d` 清单、加载机制、ShellBinder、mod 怎么用

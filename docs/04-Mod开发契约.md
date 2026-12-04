@@ -177,6 +177,7 @@ protected override void UnregisterEvents()
 5. **UI 形状都是 RoundedRect**；同形状遮罩要 `AddComponent<RoundedRect>()` 抄参数。
 6. 通关页留白 60px：`RewardBadge` anchoredPosition=(60,-60)；`UserInfoPanelView` MarginX/Y=60。
 7. `Canvas.sortingOrder` 是 16 位有符号，顶到最高用 32767（超限溢出成负数被盖住）。
+8. 社区页「排行榜」用 `RankPanelManager` 的**原生 UGUI 榜单**，不开 WebView、不 `OpenURL` 打断游戏（老 bundle 无面板才回退浏览器）。榜单底板浅色卡片+深色字，吃主题；一次最多渲染 100 行。
 
 ---
 

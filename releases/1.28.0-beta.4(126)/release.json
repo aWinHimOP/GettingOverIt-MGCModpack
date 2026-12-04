@@ -1,0 +1,7 @@
+{
+  "version": "1.28.0-beta.4",
+  "build": 126,
+  "note": "社区排行榜改原生UGUI：RankPanelManager 拉CGOIRankList榜单手搓列表，真机验证通过",
+  "createdAt": "2026-12-04T13:17:55",
+  "from": "1.28.0-beta.4(125)"
+}

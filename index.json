@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 709,
-  "generatedAt": "2026-12-03T20:06:44",
+  "rev": 710,
+  "generatedAt": "2026-12-04T13:18:33",
   "channels": {
     "stable": {
       "label": "正式",
@@ -25,9 +25,9 @@
           "14fd08c4b94dd59264a2d5eac7e6a28c"
         ]
       },
-      "release": "1.28.0-beta.4(125)",
+      "release": "1.28.0-beta.4(126)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4(125)",
+        "loader:MGCModpack": "1.28.0-beta.4(126)",
         "mod:MGCModpack": "1.2.18"
       }
     }
@@ -161,10 +161,10 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.4(125)",
-          "file": "releases/1.28.0-beta.4(125)/dll/MGCModpack.dll",
-          "sha256": "8edfbadd666652f7172904c1d1eabb2877186644d0b9e0387fdd459646804e60",
-          "size": 808448
+          "version": "1.28.0-beta.4(126)",
+          "file": "releases/1.28.0-beta.4(126)/dll/MGCModpack.dll",
+          "sha256": "e2b33c8f10d6c38fbc5d22bca31ee594155a895b49cd37003f9f40db02dfa0b4",
+          "size": 821760
         },
         {
           "version": "1.28.0-beta.4(122)",
@@ -260,12 +260,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.4(125)",
+      "id": "1.28.0-beta.4(126)",
       "version": "1.28.0-beta.4",
-      "build": 125,
-      "note": "从 1.28.0-beta.4(124) 全量复制，替换 1 个文件",
-      "createdAt": "2026-12-03T18:36:59",
-      "totalSize": 4922632,
+      "build": 126,
+      "note": "社区排行榜改原生UGUI：RankPanelManager 拉CGOIRankList榜单手搓列表，真机验证通过",
+      "createdAt": "2026-12-04T13:17:55",
+      "totalSize": 4935944,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -314,8 +314,8 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "8edfbadd666652f7172904c1d1eabb2877186644d0b9e0387fdd459646804e60",
-          "size": 808448
+          "sha256": "e2b33c8f10d6c38fbc5d22bca31ee594155a895b49cd37003f9f40db02dfa0b4",
+          "size": 821760
         },
         {
           "path": "mod/MGCModpack.modpack",
@@ -339,7 +339,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "3c6e1787e8c0fa61140a9c5f9dd679ca669d18e2f6352914f8d483d0a7987481",
+          "sha256": "44aa0c3e30adafc87d817fad46ba22bdfd1081dff9a4557ffb3e8b1faf54ce00",
           "size": 2638
         }
       ]
