@@ -134,6 +134,25 @@ color = GetConfig("color", "#FFFFFF");
 7. **别搞"关功能→按键自隐→点不回来"死结**：TimerMod 曾踩过，后来移除了随功能开关自隐，保留 `SetVisible` API 但不滥用。
 8. 显示条件回调里若抛异常，框架按"不显示"处理并告警，不会崩。
 
+### 快捷键图标怎么安排（最常问）
+
+图标通过 `RegisterAction(id, title, handler, iconPath)` 的第四个参数传入，最终由 `ShortcutCatalog.GetIcon()` 加载。**有两条完全不同的路径，取决于图标是谁的**：
+
+| 图标归属 | `iconPath` 写法 | 实际文件放哪 | 加载器 |
+|---|---|---|---|
+| mod 自己的（绝大多数情况） | `"assets/shortcuts/xxx.png"`（**相对 .modpack 包内的路径**） | 塞进你的 `.modpack` zip 里的 `assets/shortcuts/xxx.png` | `ModpackManager.GetCachedAssetPath(packName, rel)` → 从缓存目录读（经 `../` 越界校验） |
+| 框架内置（mod 一般不用） | `"Icons/xxx.png"` | APK 冻结层 `assets/Icons/`，打 APK 时由 `03_构建/icons/` 塞入，**不随热更分发** | `BuildApkAssetUrl(rel)`，失败再回退开发期 `<root>/hotupdate/assets/` |
+
+要点与坑：
+
+1. **mod 图标写包内相对路径，不要写设备绝对路径**。加载时框架按你的 modpack 名解析到缓存目录，路径含 `..` 会被安全校验直接拒绝（返回 null→无图标 + 日志告警）。
+2. **必须把图片真的打进 `.modpack`**，只写路径不放文件 → 日志 `找不到图标文件`，按钮显示文字兜底。
+3. 支持扩展名：`.png / .jpg / .jpeg / .bmp`（图标加载以实际读取为准）。建议 **PNG 透明底、正方形**；浮层按钮会把它缩放到按钮大小，像素图标建议 64×64 以上。
+4. **图标是纯色形状 + alpha**（内置图标是纯黑实心，深色主题靠 `LoadSpriteTinted` 按 alpha 重着色）。若你的图标本身带多种颜色，染色后会统一成目标色——这是设计如此，不是 bug。
+5. 不想给图标就传 `null` 或空串：按钮只显示文字，不会报错。
+6. 内置可用图标（仅框架自身用，mod 可参照命名风格）：`Icons/` 下有 `home / map / mod / settings / newgame / info / tune / debug / community` 等。
+7. 改了图标文件要**重新打包 modpack 并更新版本号**，否则版本门禁会让改动不生效（见 [modpack 与分发](#modpack-与分发)）。
+
 ---
 
 ## Hook 与事件

@@ -241,6 +241,8 @@ SetShortcutsHidden(true);      // ModBase 封装，按 mod 名引用计数
 SetShortcutsHidden(false);     // 关闭 UI 时恢复（Unload 自动撤销）
 ```
 
+> **图标怎么安排**：`RegisterAction(..., iconPath)` 的路径分两种——mod 自己的图标写 **`.modpack` 包内相对路径**（如 `assets/shortcuts/splits.png`，图片要真的打进包里）；框架内置图标写 `Icons/xxx.png`（在 APK 冻结层，不随热更）。路径含 `..` 会被安全校验拒绝。完整规则、尺寸建议与常见坑见 [04 契约 · 快捷键图标](04-Mod开发契约.md#快捷键图标怎么安排最常问)。
+
 ### ShortcutManager
 
 核心管理器。
