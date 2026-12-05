@@ -712,9 +712,9 @@ bool EnsureGold()     // 立即执行一次修复，返回是否做了修正
 
 ## 附录 A：完整类型签名索引
 
-> 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 168 个公开类型。
+> 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 167 个公开类型。
 > 记号：`FIELD`/`PROP`/`METHOD` 后为可见性 + 类型 + 名 + 参数；`ENUM` 为枚举值。
-> 注：原始导出头 `TYPES: 170` 是模块内全部类型（含 2 个编译器生成的内部类型），实际列出的公开类型是 168 个。
+> 注：原始导出头 `TYPES: 169` 是模块内全部类型（含 2 个编译器生成的内部类型），实际列出的公开类型是 167 个。
 
 
 ASSEMBLY: MGCModpack 0.0.0.0
@@ -1244,9 +1244,11 @@ TYPES: 170
 
 ```text
   PROP public MapUIManager Instance {get}
+  METHOD public static void ClearThumbnailCache()
   METHOD public static void RefreshCurrentMap()
   METHOD public static void SetMapPanelSetting(GameObject mapPanelRootObj)
   METHOD public static void Initialize(MapManager manager)
+  METHOD public static void RefreshCurrentViewIfMapPageVisible(string why)
   METHOD public void .ctor()
 ```
 
@@ -1254,6 +1256,7 @@ TYPES: 170
 
 ```text
   METHOD public static void Initialize(GameObject panelObj)
+  METHOD public static void RefreshShortcutPageIfActive()
   METHOD public static void RefreshListItemColors()
   METHOD public static void ResetToDefaultNickname()
   METHOD public static void ApplyRemoteUI()
@@ -1433,6 +1436,8 @@ TYPES: 170
   METHOD public static Color ThemedToggleOn(Color fallback)
   METHOD public static Color ThemedToggleOff(Color fallback)
   METHOD public static void ReapplyLightBackgroundTint()
+  METHOD public static void ReapplyMainMenuTextColors()
+  METHOD public static Color ThemedHomeTextColor(Color themedFallback)
   METHOD public static Color ThemedTextOnBackdrop(Transform textTransform, Color themedFallback)
   METHOD public static void TakeOriginalSnapshot()
 ```
@@ -1764,6 +1769,7 @@ TYPES: 170
 ```text
   METHOD public static void ResetMapPageExtractionFlag()
   METHOD public static void EnsureEnabledPacksExtractedOnMapPage()
+  METHOD public static void TickPendingExtractions()
   METHOD public static void EnsurePackExtracted(string mapName)
   METHOD public static void EnsurePackExtractedByPackName(string packName)
   METHOD public static string GetMapAssetDirectory(string mapName)
@@ -3320,6 +3326,7 @@ TYPES: 170
 
 ```text
   METHOD public static void EnsureCodePage()
+  METHOD public static void ExtractToDirectoryRaw(byte[] zipData, string targetDir)
   METHOD public static void ExtractToDirectory(byte[] zipData, string targetDir)
   METHOD public static Dictionary<string,byte[]> ExtractToMemory(byte[] zipData)
   METHOD public static string ComputeContentFingerprint(string zipPath)

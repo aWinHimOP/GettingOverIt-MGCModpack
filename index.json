@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 712,
-  "generatedAt": "2026-12-05T03:44:08",
+  "rev": 713,
+  "generatedAt": "2026-12-05T14:39:53",
   "channels": {
     "stable": {
       "label": "正式",
@@ -29,9 +29,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.4(127)",
+      "release": "1.28.0-beta.4(128)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4(127)",
+        "loader:MGCModpack": "1.28.0-beta.4(128)",
         "mod:MGCModpack": "1.2.18"
       }
     }
@@ -165,10 +165,10 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.4(127)",
-          "file": "releases/1.28.0-beta.4(127)/dll/MGCModpack.dll",
-          "sha256": "33a32a3ae8f61d6e14abfec7051816416c66bf332c8f2600d48b292d32ca0d1e",
-          "size": 822272
+          "version": "1.28.0-beta.4(128)",
+          "file": "releases/1.28.0-beta.4(128)/dll/MGCModpack.dll",
+          "sha256": "ba1cd207da5771f2e6c89bb692af37d5d472dc2535fe2714fc2b2b1e4a9273ff",
+          "size": 825856
         },
         {
           "version": "1.28.0-beta.4(122)",
@@ -264,12 +264,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.4(127)",
+      "id": "1.28.0-beta.4(128)",
       "version": "1.28.0-beta.4",
-      "build": 127,
-      "note": "四问题修复：快捷键新建即时刷新/夜间主题按钮文字/全新安装原版地图框选/快捷键图标文档",
-      "createdAt": "2026-12-04T23:23:07",
-      "totalSize": 4936456,
+      "build": 128,
+      "note": "从 1.28.0-beta.4(127) 全量复制，替换 1 个文件",
+      "createdAt": "2026-12-05T14:39:12",
+      "totalSize": 4940040,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -318,8 +318,8 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "33a32a3ae8f61d6e14abfec7051816416c66bf332c8f2600d48b292d32ca0d1e",
-          "size": 822272
+          "sha256": "ba1cd207da5771f2e6c89bb692af37d5d472dc2535fe2714fc2b2b1e4a9273ff",
+          "size": 825856
         },
         {
           "path": "mod/MGCModpack.modpack",
@@ -343,7 +343,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "698fb445698c1c442939cdd66f580510ba4cd7f748cccfb769c90cf47501220d",
+          "sha256": "bfa475e674de53e4cac0556660ca095dc4bb341ea732d8d192d3ffa81e45b8cd",
           "size": 2638
         }
       ]
