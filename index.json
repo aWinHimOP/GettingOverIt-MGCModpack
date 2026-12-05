@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 717,
-  "generatedAt": "2026-12-05T15:23:33",
+  "rev": 718,
+  "generatedAt": "2026-12-05T15:39:24",
   "channels": {
     "stable": {
       "label": "正式",
@@ -29,9 +29,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.4(132)",
+      "release": "1.28.0-beta.4(133)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4(132)",
+        "loader:MGCModpack": "1.28.0-beta.4(133)",
         "mod:MGCModpack": "1.2.18"
       }
     }
@@ -165,9 +165,9 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.4(132)",
-          "file": "releases/1.28.0-beta.4(132)/dll/MGCModpack.dll",
-          "sha256": "69690c5e19e891a3805fa0bcd8a673ee1a4f6972a565a950be74f1d4acb94231",
+          "version": "1.28.0-beta.4(133)",
+          "file": "releases/1.28.0-beta.4(133)/dll/MGCModpack.dll",
+          "sha256": "c9f8f552347ccefcf1823d4a4ea8fe03215a9b99826c8b6be1cf5d84e66504bb",
           "size": 828928
         },
         {
@@ -264,11 +264,11 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.4(132)",
+      "id": "1.28.0-beta.4(133)",
       "version": "1.28.0-beta.4",
-      "build": 132,
-      "note": "从 1.28.0-beta.4(131) 全量复制，替换 1 个文件",
-      "createdAt": "2026-12-05T15:23:22",
+      "build": 133,
+      "note": "从 1.28.0-beta.4(132) 全量复制，替换 1 个文件",
+      "createdAt": "2026-12-05T15:39:13",
       "totalSize": 4943112,
       "files": [
         {
@@ -318,7 +318,7 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "69690c5e19e891a3805fa0bcd8a673ee1a4f6972a565a950be74f1d4acb94231",
+          "sha256": "c9f8f552347ccefcf1823d4a4ea8fe03215a9b99826c8b6be1cf5d84e66504bb",
           "size": 828928
         },
         {
@@ -343,7 +343,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "2aee7d53076166c1005353027e30e9cff6b5ea8489f344c301e00c9843c7a53c",
+          "sha256": "53541f7b154e05a2bd39488bd79e24e2755a1d7a3d2e749418fa72bdd1e50296",
           "size": 2638
         }
       ]
