@@ -191,7 +191,7 @@ MyMaps.mappack
 |---|---|---|---|
 | `MapManager.LoadMap(name)` | 激活地图、应用相机、初始化分段 | 启动、重应用 | 切换写的是下启动生效；启动早期禁止同步调用 |
 | `MapManager.RescanExternalMaps()` | 重扫文件夹地图 + 包内地图 | 打脏后进地图页 | 整体 try/catch，失败只记日志 |
-| `MappackDownloader.GetIndex(type)` | 按类型取缓存索引 | 只读；不启动加载 | 首启本地无索引时可能返回 null |
+| `MappackDownloader.GetIndex()` | 取缓存索引（无参） | 只读；不启动加载 | 首启本地无索引时可能返回 null |
 | `MappackDownloader.Kick(done)` | 后台读索引并回调 | 页面需要云端列表 | 用回调，不要假设索引已就绪 |
 | `MappackDownloader.Download(e, done)` | 断点续传下载 + SHA-256 校验 | 玩家点下载/更新 | 2MB 分块，失败留 `.part`；同一 key 不并发 |
 | `MapBundleLoader.LoadFromPath/UnloadPath` | 按路径加载/卸载关卡 AB | `MapSceneLoader` 调用 | 按路径大小写不敏感缓存 |

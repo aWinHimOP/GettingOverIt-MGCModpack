@@ -6,7 +6,7 @@
 ## 阅读方式
 
 - 上半部分是**按功能分组的导览**：每个具体类型一条，写清它是什么、什么时候用、关键 API 和坑。
-- 末尾[附录 A](#附录-a完整类型签名索引)是**完整签名索引**：168 个类型逐类列出字段/属性/方法，查某个方法到底叫什么、几个参数时看这里。
+- 末尾[附录 A](#附录-a完整类型签名索引)是**完整签名索引**：167 个公开类型逐类列出字段/属性/方法，查某个方法到底叫什么、几个参数时看这里。
 - 所有 `public static` 方法可以直接调；`protected` 方法只在 `ModBase` 子类里能调（见 [04](04-Mod开发契约.md)）。
 - 想按名字反查类型，用附录的 `### 类型名` 标题；想按用途找，用下面的目录。
 
@@ -511,7 +511,7 @@ public class MyMap : MapBase
 
 ### 主题铁律（用户反复强调）
 
-- 默认浅色主题 = **白字**；深色/翡翠主题激活项才深墨字。
+- 默认浅色主题常规 UI 走白字；深色/翡翠主题激活项才深墨字。**主页统计文字是例外**：经典冰蓝黑字+白描边、夜间白字+黑描边、赛博绿绿字+黑描边，只作用于 6 个统计节点。
 - 海报/插画**不染色**；顶部按键不跟主题。
 - 公告面板底板完全不透明；右上红退出键里 ✕ 深色；左列薄荷药丸字深墨色。
 - UI 形状都是 `RoundedRect`；同形状遮罩要 `AddComponent<RoundedRect>()` 抄参数。
@@ -572,7 +572,7 @@ UI 初始化（`Initialize()`）：从 AB 包加载 MainMenu/Pause 等面板并�
 > 独立组件 `01_源码/通用组件/MGCWatermark.cs`，**不在 DLL 里**——mod 用 csproj `<Compile Include=... Link=...>` 链接源码复用。
 
 ```csharp
-MGC.UI.MGCWatermark.Show("kdivTAS", "玩家昵称");   // 左下角 20% 透明，DDOL
+MGC.UI.MGCWatermark.Show("kdivTAS", "玩家昵称");   // 默认左下角，DDOL；颜色由 style.Color 决定
 MGC.UI.MGCWatermark.SetText("kdivTAS", "新昵称");
 MGC.UI.MGCWatermark.HideAll();
 ```
