@@ -1,7 +1,7 @@
 {
   "version": "1.28.0-beta.4",
-  "build": 129,
-  "createdAt": "2026-12-05 15:03:19",
+  "build": 130,
+  "createdAt": "2026-12-05 15:09:11",
   "generatedBy": "mgcpush (lock v1)",
   "components": {
     "loader": "1.28.0-beta.4",
@@ -57,8 +57,8 @@
     },
     {
       "path": "dll/MGCModpack.dll",
-      "size": 827904,
-      "sha256": "95115c83ee36fa06fbb29a162661e18db830fcba0dc63f3ceafbeb96686a1c07"
+      "size": 827392,
+      "sha256": "cde310896e556b81a96e675e2ead349787962bda3d81eb81d5344c90649edf20"
     },
     {
       "path": "mod/MGCModpack.modpack",
@@ -81,5 +81,5 @@
       "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c"
     }
   ],
-  "digest": "a82a22b74b2164ba6886ae557cb4bfb35ccaf4609e50c7f6511689979913b579"
+  "digest": "28ed217400cb18cdaf78fede2e759325bf9316d9445222b0490580159a063365"
 }
