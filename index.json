@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 716,
-  "generatedAt": "2026-12-05T15:15:25",
+  "rev": 717,
+  "generatedAt": "2026-12-05T15:23:33",
   "channels": {
     "stable": {
       "label": "正式",
@@ -29,9 +29,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.4(131)",
+      "release": "1.28.0-beta.4(132)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4(131)",
+        "loader:MGCModpack": "1.28.0-beta.4(132)",
         "mod:MGCModpack": "1.2.18"
       }
     }
@@ -165,10 +165,10 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.4(131)",
-          "file": "releases/1.28.0-beta.4(131)/dll/MGCModpack.dll",
-          "sha256": "1434aa65da1611c47f7c7081fa577c6c1d628f30a33fb03cb63e6ff5f348d0b1",
-          "size": 827904
+          "version": "1.28.0-beta.4(132)",
+          "file": "releases/1.28.0-beta.4(132)/dll/MGCModpack.dll",
+          "sha256": "69690c5e19e891a3805fa0bcd8a673ee1a4f6972a565a950be74f1d4acb94231",
+          "size": 828928
         },
         {
           "version": "1.28.0-beta.4(122)",
@@ -264,12 +264,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.4(131)",
+      "id": "1.28.0-beta.4(132)",
       "version": "1.28.0-beta.4",
-      "build": 131,
-      "note": "从 1.28.0-beta.4(130) 全量复制，替换 1 个文件",
-      "createdAt": "2026-12-05T15:15:14",
-      "totalSize": 4942088,
+      "build": 132,
+      "note": "从 1.28.0-beta.4(131) 全量复制，替换 1 个文件",
+      "createdAt": "2026-12-05T15:23:22",
+      "totalSize": 4943112,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -318,8 +318,8 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "1434aa65da1611c47f7c7081fa577c6c1d628f30a33fb03cb63e6ff5f348d0b1",
-          "size": 827904
+          "sha256": "69690c5e19e891a3805fa0bcd8a673ee1a4f6972a565a950be74f1d4acb94231",
+          "size": 828928
         },
         {
           "path": "mod/MGCModpack.modpack",
@@ -343,7 +343,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "480c1d93597452b9dbdad86a2cc00619415d0af859da55d757c7e451811f02f9",
+          "sha256": "2aee7d53076166c1005353027e30e9cff6b5ea8489f344c301e00c9843c7a53c",
           "size": 2638
         }
       ]
