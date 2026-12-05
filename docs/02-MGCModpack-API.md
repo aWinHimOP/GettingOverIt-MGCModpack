@@ -198,9 +198,9 @@ bool menuOpen = ModActionGate.IsMenuOpen;
 
 - `ModpackManager`：整合包管理。`Instance` / `Modpacks` / `CacheDir`；`Initialize(modManager[,loadEnabled])` / `LoadEnabledModpacks()` / `RefreshScan()` / `EnableModpack(info)` / `DisableModpack(info)` / `GetCachedAssetPath(packName, relativePath)`。
 - `ModpackConfig`：`name / version / author / description / encrypted / entryDll / minModpackVersion / isEnabled / installPath / loadedModNames / PlayerDeviceId / AuthorMark`。
-- `ModpackDownloader`：下载栈。`KIND=mod` / `MOD` / `MAP` / `Server`；`GetIndex(type)` / `Kick(done)` / `RefreshIndex` / `IsDownloaded` / `IsDownloading` / `Progress` / `FailReason` / `LocalDir(type)` / `IndexUrl(type)`。
+- `ModpackDownloader`：下载栈。`MOD` / `MAP` / `BASE_URL` / `TIMEOUT_SEC`；`GetIndex(type)` / `Kick(done)` / `RefreshIndex` / `IsDownloaded` / `IsDownloading` / `Progress` / `FailReason` / `LocalDir(type)` / `IndexUrl(type)`。
 
-版本不同拒绝加载旧包。详见 [06-发布机制简介](06-发布机制简介.md)。
+版本不同拒绝加载旧包。字段读取情况与完整加载流程见 [10 · Modpack 详解](10-Modpack详解.md)，概念见 [06-发布机制简介](06-发布机制简介.md)。
 
 ### ModpackEncryption
 
@@ -433,7 +433,7 @@ string path = MGCStorage.ModPath("我的mod", "data.bin");
 
 ## 地图系统
 
-> 命名空间 `MGC.MapSystem` + `MGC.Mappack`。写自定义地图 / 地图包时用。
+> 命名空间 `MGC.MapSystem` + `MGC.Mappack`。写自定义地图 / 地图包时用；文件格式与加载流程见 [09 · Mappack 详解](09-Mappack详解.md)。
 
 ### IMap / MapBase / MapConfig
 
@@ -475,7 +475,7 @@ public class MyMap : MapBase
 | `EnableMapPack(packName)` / `DisableMapPack(packName)` | 启停 |
 | `GetDiscoveredPacks()` / `GetMapPackThumbnail(packName)` / `ReadDescriptionFromZip(zipPath)` | 查询 |
 
-**坑**：包只在**启用 + 首次进地图页**时解压；只有内容变化（指纹=条目名|size|压缩size|CRC）才清空重解；缓存目录 `Cache/Maps/<pack>/.extracted`，**不用 mtime**（公共目录 FUSE 回读不稳）。判断"是否真解压"只看 `[MapPackManager] 开始解压` 日志。
+**坑**：包只在**启用 + 首次进地图页**时解压；只有内容变化（指纹=条目名|size|压缩size|CRC）才清空重解；缓存目录 `<ActiveRoot>/Maps/Cache/<pack>/.extracted`，**不用 mtime**（公共目录 FUSE 回读不稳）。后台解压由 `TickPendingExtractions()` 收尾，完整流程见 [09 · Mappack 详解](09-Mappack详解.md#42-首次进地图页解压)。
 
 ### MappackDownloader
 

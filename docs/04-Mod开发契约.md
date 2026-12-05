@@ -196,13 +196,13 @@ protected override void UnregisterEvents()
 5. **UI 形状都是 RoundedRect**；同形状遮罩要 `AddComponent<RoundedRect>()` 抄参数。
 6. 通关页留白 60px：`RewardBadge` anchoredPosition=(60,-60)；`UserInfoPanelView` MarginX/Y=60。
 7. `Canvas.sortingOrder` 是 16 位有符号，顶到最高用 32767（超限溢出成负数被盖住）。
-8. 社区页「排行榜」用 `RankPanelManager` 的**原生 UGUI 榜单**，不开 WebView、不 `OpenURL` 打断游戏（老 bundle 无面板才回退浏览器）。榜单底板浅色卡片+深色字，吃主题；一次最多渲染 100 行。
+8. 社区页「排行榜」用 `RankPanelManager` 的**原生 UGUI 榜单**，不开 WebView、不 `OpenURL` 打断游戏（老 bundle 无面板才回退浏览器）。榜单只占内容区，保留左侧「资源 / 排行榜」渠道栏；进入排行榜时资源页会真隐藏，切回资源再恢复。数据源是下载 `data.json` 到本地缓存再解析，默认筛选移动端（Android + iOS）；一次最多渲染 100 行。
 
 ---
 
 ## modpack 与分发
 
-`.modpack` 是 zip：
+`.modpack` 是 zip，完整结构、目录、状态文件和加载流程见 [10 · Modpack 详解](10-Modpack详解.md)：
 
 ```
 MyMod.modpack
@@ -211,7 +211,7 @@ MyMod.modpack
     └── MyMod.dll        (+ 你的运行时依赖，如 IlVault.dll)
 ```
 
-`manifest.json` 字段：`name` / `version` / `author` / `description` / `entryDll` / `encrypted` / `minModpackVersion`。
+`manifest.json` 字段：`name` / `version` / `author` / `description` / `entryDll` / `encrypted` / `minModpackVersion`。其中当前运行时**不读取** `entryDll` / `encrypted` / `minModpackVersion`——DLL 按 `libs/*.dll` 全扫，加密看 `MGCE` 文件头，版本门禁看 `version` 与站点清单。
 
 **分发渠道**：
 - 站点社区源 / 网盘源（走 `CommunitySource` / `NetdiskSource`）。
