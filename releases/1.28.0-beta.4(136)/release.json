@@ -1,7 +1,7 @@
 {
   "version": "1.28.0-beta.4",
   "build": 136,
-  "note": "v2 modpack cache + TAS startup stall fix in core",
+  "note": "v2 modpack cache and startup performance fix",
   "createdAt": "2026-12-09T00:27:53",
   "from": "1.28.0-beta.4(135)"
 }

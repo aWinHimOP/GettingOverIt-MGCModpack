@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 727,
-  "generatedAt": "2026-12-09T00:29:42",
+  "rev": 728,
+  "generatedAt": "2026-12-09T00:31:10",
   "channels": {
     "stable": {
       "label": "正式",
@@ -261,7 +261,7 @@
       "id": "1.28.0-beta.4(136)",
       "version": "1.28.0-beta.4",
       "build": 136,
-      "note": "v2 modpack cache + TAS startup stall fix in core",
+      "note": "v2 modpack cache and startup performance fix",
       "createdAt": "2026-12-09T00:27:53",
       "totalSize": 4962568,
       "files": [
