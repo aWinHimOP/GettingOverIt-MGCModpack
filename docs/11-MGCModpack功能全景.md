@@ -51,7 +51,7 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 | 社区与成绩 | RankPanelManager | 下载榜单 JSON、解析并原生渲染 | `CGOIRankList/data.json` | 排行榜页 |
 | 社区与成绩 | PlayStatisticsManager | 游玩统计、热力图、追赶榜 | 通关事件、RKS | 主页统计、统计面板 |
 | 社区与成绩 | SegmentTimerManager | 分段计时、PB、非计成绩局 | 游戏计时器、存档 mod | 通关页分段表、成绩判定 |
-| 社区与成绩 | Save / TAS 支持 | 抓取/放回物理快照 | 游戏 Saviour | 回档局不计成绩 |
+| 社区与成绩 | 存档支持 | 抓取/放回物理快照 | 游戏 Saviour | 回档局不计成绩 |
 
 ## 3. 启动、更新与版本
 
@@ -151,7 +151,7 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 ### 5.5 MGCWatermark（独立组件）
 
 - **用途**：给 mod 加可溯源水印，不依赖核心 DLL 或加密库。
-- **适用场景**：TAS、回放工具、需要标注玩家身份的 mod。
+- **适用场景**：需要标注玩家身份或来源的 mod。
 - **关键入口**：`Show(key, text)` / `Show(key, text, style)` / `SetText` / `SetColor` / `Hide` / `HideAll`；通过 csproj 链接源码复用。
 - **上下游 / 数据流**：mod 主动调用 → 自建 DDOL Canvas → 水印文本；同 key 重复 `Show` 只改文本，不替换样式。
 - **影响范围**：Canvas sortingOrder 钳到 `short.MaxValue`；每个方法都带 try/catch + 局部变量，避免被 IL 方法级加密空壳化。
@@ -274,10 +274,10 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
   - 存档 mod 回档后调用 `RestartRun(scored:false, ...)`，本局不计成绩、不刷 RKS。
   - 游戏内表格按屏幕高度缩放；通关页表格用 1080 基准固定物理尺寸。
 
-### 9.5 存档 / TAS 支持
+### 9.5 存档支持
 
-- **用途**：抓取/放回一帧物理状态，供存档 mod 做回档；TAS 工具通过溯源水印标注身份。
-- **适用场景**：玩家存读档练习、回档局冲分段、TAS 作者标注玩家。
+- **用途**：抓取/放回一帧物理状态，供存档 mod 做回档。
+- **适用场景**：玩家存读档练习、回档局冲分段。
 - **关键入口**：`SaveLoadMod` 通过游戏 `References.Saviour` 的 `Save/Load` 接口操作；不要自己解析 `SaveGame0/1` 原始文件。
 - **上下游 / 数据流**：Saviour 物理状态 → 内存快照 → 放回游戏 → 通知分段计时"本局不计成绩" → 通关卡点补算。
 - **影响范围**：项目自己不写原版存档文件；`saviour` 修复只清理 PlayerPrefs 里的双重 URL 编码与尾随垃圾，不改原版、不改存档结构。

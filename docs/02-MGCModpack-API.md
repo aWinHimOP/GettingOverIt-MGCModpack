@@ -572,8 +572,8 @@ UI 初始化（`Initialize()`）：从 AB 包加载 MainMenu/Pause 等面板并�
 > 独立组件 `01_源码/通用组件/MGCWatermark.cs`，**不在 DLL 里**——mod 用 csproj `<Compile Include=... Link=...>` 链接源码复用。
 
 ```csharp
-MGC.UI.MGCWatermark.Show("kdivTAS", "玩家昵称");   // 默认左下角，DDOL；颜色由 style.Color 决定
-MGC.UI.MGCWatermark.SetText("kdivTAS", "新昵称");
+MGC.UI.MGCWatermark.Show("myMod", "玩家昵称");   // 默认左下角，DDOL；颜色由 style.Color 决定
+MGC.UI.MGCWatermark.SetText("myMod", "新昵称");
 MGC.UI.MGCWatermark.HideAll();
 ```
 
