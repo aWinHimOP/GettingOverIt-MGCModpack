@@ -1,7 +1,0 @@
-{
-  "version": "1.28.0-beta.4",
-  "build": 140,
-  "note": "启动优化：跳过不可用的 Android Keystore 初始化；排行榜隐藏时不再渲染",
-  "createdAt": "2026-12-10T00:54:16",
-  "from": "1.28.0-beta.4(139)"
-}
