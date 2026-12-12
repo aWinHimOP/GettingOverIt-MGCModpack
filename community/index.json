@@ -1,18 +1,18 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-12T17:16:12",
+  "updatedAt": "2026-12-12T18:10:56",
   "packs": [
     {
       "kind": "mod",
       "name": "多人联机包",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": "Zonakkis",
       "description": "GOI联机Mod",
       "file": "mod/community/GOILauncher.Multiplayer.modpack",
-      "sha256": "afb1b88bf50fea1262f8962aff80e85741234c38cd41b0af7026b7cd3066139b",
-      "size": 1243608,
+      "sha256": "c5ae1bd5ee24cc2250fcc2598e82863e9eff4afb1e4cf03a483534ceebbd73c1",
+      "size": 1243596,
       "sizeText": "1.2 MB",
-      "uploadedAt": "2026-12-12T16:52:55"
+      "uploadedAt": "2026-12-12T18:10:31"
     }
   ]
 }
