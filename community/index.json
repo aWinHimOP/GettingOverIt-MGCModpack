@@ -1,5 +1,14 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-10T00:55:33",
-  "packs": []
+  "updatedAt": "2026-12-12T15:32:40",
+  "packs": [
+    {
+      "kind": "mod",
+      "name": "多人联机包",
+      "file": "mod/community/GOILauncher.Multiplayer.modpack",
+      "sha256": "5f61908ff6067a16f89076b0f025965b29d0bef9f51036946f2893013550e020",
+      "size": 1256175,
+      "uploadedAt": "2026-12-12T15:14:33"
+    }
+  ]
 }
