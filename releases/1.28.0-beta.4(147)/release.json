@@ -1,7 +1,0 @@
-{
-  "version": "1.28.0-beta.4",
-  "build": 147,
-  "note": "修复资源页 mod 下载落到私有目录（跟随 ActiveRoot）；联机包文件名固定为 GOILauncher.Multiplayer.modpack 避免更新失败",
-  "createdAt": "2026-12-12T17:15:10",
-  "from": "1.28.0-beta.4(146)"
-}
