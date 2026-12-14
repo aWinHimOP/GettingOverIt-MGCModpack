@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 787,
-  "generatedAt": "2026-12-14T22:08:12",
+  "rev": 789,
+  "generatedAt": "2026-12-14T22:17:58",
   "channels": {
     "stable": {
       "label": "正式",
@@ -11,8 +11,7 @@
       },
       "release": "1.28.0-beta.4(155)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4",
-        "map:MGCModpack": "?",
+        "loader:MGCModpack": "1.28.0-beta.4(155)",
         "mod:MGCModpack": "1.2.19",
         "mod:EnglishLanguagePack": "1.0.9"
       }
@@ -33,7 +32,7 @@
       },
       "release": "1.28.0-beta.4(155)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.4",
+        "loader:MGCModpack": "1.28.0-beta.4(155)",
         "map:MGCModpack": "?",
         "mod:MGCModpack": "1.2.19",
         "mod:EnglishLanguagePack": "1.0.9"
@@ -224,7 +223,7 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.4",
+          "version": "1.28.0-beta.4(155)",
           "file": "releases/1.28.0-beta.4(155)/dll/MGCModpack.dll",
           "sha256": "3089d9ffb563871041c7ebadee47a5931ff8cb8acb4caf9e324bb1380a86d0cf",
           "size": 860672
