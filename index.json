@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 794,
-  "generatedAt": "2026-12-15T15:15:30",
+  "rev": 795,
+  "generatedAt": "2026-12-15T15:16:44",
   "channels": {
     "stable": {
       "label": "正式",
@@ -12,8 +12,8 @@
       "release": "1.28.0-beta.4(155)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.4(155)",
-        "mod:MGCModpack": "1.2.19",
-        "mod:GearNTMod": "1.0.1"
+        "mod:GearNTMod": "1.0.1",
+        "mod:MGCModpack": "1.2.19"
       }
     },
     "test": {
