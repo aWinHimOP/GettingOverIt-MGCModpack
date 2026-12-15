@@ -104,8 +104,10 @@ def read_manifest(data):
         return None
 
 
-def fetch_upstream(src):
-    releases = api_get("%s/repos/%s/releases" % (API, src["repo"]))
+def fetch_upstream(src, token=None):
+    # ★ GitHub Actions runner 是共享 IP，未认证的 API 请求只有 60 次/小时且很容易被用光
+    #   （实测第一次 run 就 403 rate limit exceeded）。带上 GITHUB_TOKEN 后限流 5000 次/小时。
+    releases = api_get("%s/repos/%s/releases" % (API, src["repo"]), token)
     if not releases:
         print("  ✗ 无 release:", src["repo"])
         return None
@@ -175,7 +177,7 @@ def main():
     fetched = {}
     for src in SOURCES:
         print("拉取:", src["repo"])
-        v = fetch_upstream(src)
+        v = fetch_upstream(src, token)
         if v is None:
             return 2
         fetched[src["file"]] = v
