@@ -31,6 +31,15 @@ SOURCES = [
         "asset": "EnglishMod.modpack",
         "file": "mod/community/EnglishMod.modpack",
     },
+    {
+        # ★ 联机包：只抓 .modpack asset（release 里还有 BepInEx5.zip / Server.zip，
+        #   按 asset 名精确匹配 .modpack 会自动忽略它们）。
+        #   目标文件名必须固定不带版本号 —— 客户端按 LocalName 匹配来做更新，
+        #   带版本号会导致更新后 LocalName 变化、匹配失败（项目硬约定）。
+        "repo": "Zonakkis/GOILauncher.Multiplayer",
+        "asset": "GOILauncher.Multiplayer.modpack",
+        "file": "mod/community/GOILauncher.Multiplayer.modpack",
+    },
 ]
 # ────────────────────────────────────────────────────────────────
 
