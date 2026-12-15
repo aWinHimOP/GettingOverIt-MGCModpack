@@ -1,0 +1,7 @@
+{
+  "version": "1.28.0-beta.5",
+  "build": 157,
+  "note": "修复资源页每0.5s重算mod包SHA256导致周期性卡顿：ModpackDownloader加文件哈希缓存",
+  "createdAt": "2026-12-15T18:07:03",
+  "from": "1.28.0-beta.5(156)"
+}
