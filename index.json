@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 801,
-  "generatedAt": "2026-12-15T15:54:16",
+  "rev": 803,
+  "generatedAt": "2026-12-15T17:11:33",
   "channels": {
     "stable": {
       "label": "正式",
@@ -227,8 +227,8 @@
         {
           "version": "1.28.0-beta.5(156)",
           "file": "releases/1.28.0-beta.5(156)/dll/MGCModpack.dll",
-          "sha256": "118e969a472adf0845e6c7bc9a41b130a703a73b20f87869ebc7d6c012a7feca",
-          "size": 866816
+          "sha256": "4a38403cc47d88c4785e1205c3f5da9c1a43e3e68e5910c35a14d2937d31b437",
+          "size": 867328
         }
       ]
     }
@@ -323,7 +323,7 @@
       "build": 156,
       "note": "beta.5：社区mod启动自动更新 + mod描述自动换行 + 变速齿轮官方包 + 下架英文包",
       "createdAt": "2026-12-15T15:22:13",
-      "totalSize": 4979396,
+      "totalSize": 4979908,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -372,8 +372,8 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "118e969a472adf0845e6c7bc9a41b130a703a73b20f87869ebc7d6c012a7feca",
-          "size": 866816
+          "sha256": "4a38403cc47d88c4785e1205c3f5da9c1a43e3e68e5910c35a14d2937d31b437",
+          "size": 867328
         },
         {
           "path": "mod/MGCModpack.modpack",
@@ -397,7 +397,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "d316233dfd3431864b6931fe1a908dc15799d5b912add0e72b64390c985c9406",
+          "sha256": "a038be86c6304b3d007226de9aeffcb0bf301b4df19135ababf0394dfab9f15d",
           "size": 2638
         }
       ]
