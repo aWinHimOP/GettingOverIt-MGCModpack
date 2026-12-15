@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 809,
-  "generatedAt": "2026-12-15T18:16:04",
+  "rev": 810,
+  "generatedAt": "2026-12-15T18:30:22",
   "channels": {
     "stable": {
       "label": "正式",
@@ -12,7 +12,7 @@
       "release": "1.28.0-beta.5(158)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.5(158)",
-        "mod:MGCModpack": "1.2.19",
+        "mod:MGCModpack": "1.2.20",
         "mod:GearNTMod": "1.0.1"
       }
     },
@@ -33,7 +33,7 @@
       "release": "1.28.0-beta.5(158)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.5(158)",
-        "mod:MGCModpack": "1.2.19",
+        "mod:MGCModpack": "1.2.20",
         "mod:GearNTMod": "1.0.1"
       }
     }
@@ -179,6 +179,13 @@
           "file": "mod/official/versions/1.2.19/MGCModpack.modpack",
           "sha256": "77054221e52a695f22b15670e89d05cb02816c0dd2e4bd2ea030ce083087dccb",
           "size": 141656,
+          "category": "official"
+        },
+        {
+          "version": "1.2.20",
+          "file": "mod/official/versions/1.2.20/MGCModpack.modpack",
+          "sha256": "018b646fd5a5735cf0426bf25cfd7b35965a27b63c5dd5dbfbfda65f20505af9",
+          "size": 146387,
           "category": "official"
         }
       ],
