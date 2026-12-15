@@ -6,10 +6,10 @@
       "target": {
         "type": "all"
       },
-      "release": "1.28.0-beta.5(157)",
+      "release": "1.28.0-beta.5(158)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.5",
-        "mod:MGCModpack": "1.2.19"
+        "mod:MGCModpack": "1.2.20"
       }
     },
     "test": {
