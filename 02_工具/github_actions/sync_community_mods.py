@@ -220,10 +220,13 @@ def main():
         else:
             print("  已是最新:", src["file"])
 
-    idx_bytes = build_index(existing, fetched, now)
-    if not todo and idx_old == idx_bytes:
-        print("✓ 社区包与索引都已是最新，无需提交")
+    # ★ 包内容没变化就直接收手：不刷新 updatedAt、不产生空 commit。
+    #   （之前用 idx_old == idx_bytes 判断，但 updatedAt 每次都变 ⇒ 永远不等 ⇒ 每轮空转一次提交）
+    if not todo:
+        print("✓ 社区包已是最新，无需提交（索引不动，避免空 commit）")
         return 0
+
+    idx_bytes = build_index(existing, fetched, now)
 
     # 3) 只 PUT 变化的文件 + 索引，commit 信息带固定前缀
     for path, sha in todo:
