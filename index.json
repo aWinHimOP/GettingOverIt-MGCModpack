@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 803,
-  "generatedAt": "2026-12-15T17:11:33",
+  "rev": 805,
+  "generatedAt": "2026-12-15T17:17:52",
   "channels": {
     "stable": {
       "label": "正式",
@@ -227,7 +227,7 @@
         {
           "version": "1.28.0-beta.5(156)",
           "file": "releases/1.28.0-beta.5(156)/dll/MGCModpack.dll",
-          "sha256": "4a38403cc47d88c4785e1205c3f5da9c1a43e3e68e5910c35a14d2937d31b437",
+          "sha256": "afb72923ba928f70cc91f40e32c6747fad8d7a473bb68a0dbd8f51342015ecfa",
           "size": 867328
         }
       ]
@@ -372,7 +372,7 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "4a38403cc47d88c4785e1205c3f5da9c1a43e3e68e5910c35a14d2937d31b437",
+          "sha256": "afb72923ba928f70cc91f40e32c6747fad8d7a473bb68a0dbd8f51342015ecfa",
           "size": 867328
         },
         {
@@ -397,7 +397,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "a038be86c6304b3d007226de9aeffcb0bf301b4df19135ababf0394dfab9f15d",
+          "sha256": "3506604543a8ed61f433942a127e7ad51a129886fac5461c324edf64275b3f95",
           "size": 2638
         }
       ]
