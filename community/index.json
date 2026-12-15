@@ -1,7 +1,19 @@
 {
   "schema": 1,
-  "updatedAt": "2026-12-14T22:17:58",
+  "updatedAt": "2026-12-15T14:53:39",
   "packs": [
+    {
+      "kind": "mod",
+      "name": "EnglishMod",
+      "version": "1.0.0",
+      "author": "luckycdev",
+      "description": "Translates MGCModpack and Multiplayer mod text to English",
+      "file": "mod/community/EnglishMod.modpack",
+      "sha256": "95de9d9e17db2174e2694642eb132ba56bad44f0783f7326cc8f04ee9ab21393",
+      "size": 37573,
+      "sizeText": "36.7 KB",
+      "uploadedAt": "2026-12-15T14:51:44"
+    },
     {
       "kind": "mod",
       "name": "多人联机包",

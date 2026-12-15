@@ -29,7 +29,6 @@
       "release": "1.28.0-beta.4(155)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.4",
-        "map:MGCModpack": "?",
         "mod:MGCModpack": "1.2.19"
       }
     }
