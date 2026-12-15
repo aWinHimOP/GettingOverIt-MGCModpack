@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 792,
-  "generatedAt": "2026-12-15T14:54:57",
+  "rev": 794,
+  "generatedAt": "2026-12-15T15:15:30",
   "channels": {
     "stable": {
       "label": "正式",
@@ -13,7 +13,7 @@
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.4(155)",
         "mod:MGCModpack": "1.2.19",
-        "mod:EnglishLanguagePack": "1.0.9"
+        "mod:GearNTMod": "1.0.1"
       }
     },
     "test": {
@@ -33,42 +33,28 @@
       "release": "1.28.0-beta.4(155)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.4(155)",
-        "mod:MGCModpack": "1.2.19",
-        "mod:EnglishLanguagePack": "1.0.9"
+        "mod:GearNTMod": "1.0.1",
+        "mod:MGCModpack": "1.2.19"
       }
     }
   },
   "artifacts": [
     {
-      "id": "mod:EnglishLanguagePack",
+      "id": "mod:GearNTMod",
       "kind": "mod",
-      "name": "英语语言包",
+      "name": "变速齿轮",
       "category": "official",
       "versions": [
         {
-          "version": "1.0.0",
-          "file": "mod/official/versions/1.0.0/EnglishLanguagePack.modpack",
-          "sha256": "d0a61e244685d8f08f07efd5f2cd85077c16b99813586eb5bcf87f4d4bc952a8",
-          "size": 13622,
-          "category": "official"
-        },
-        {
-          "version": "1.0.6",
-          "file": "mod/official/versions/1.0.6/EnglishLanguagePack.modpack",
-          "sha256": "3cbb4e814a7ff4eb5afc991b89e75587663dff93b57a47ad72526c7b9efec038",
-          "size": 16967,
-          "category": "official"
-        },
-        {
-          "version": "1.0.9",
-          "file": "mod/official/versions/1.0.9/EnglishLanguagePack.modpack",
-          "sha256": "d942242b0a25d2b00deba9f4a5766fc1dcce55f800f8d4fe2ede6382ef2263ff",
-          "size": 25750,
+          "version": "1.0.1",
+          "file": "mod/official/versions/1.0.1/GearNTMod.modpack",
+          "sha256": "367cac9db9131df404cfee51fb375c6f072683696d9f6f370a7ee026ef7efecf",
+          "size": 2567,
           "category": "official"
         }
       ],
-      "author": "aWinHimOP",
-      "description": "将 MGCModpack 的界面文字翻译为英文。 / Translates the MGCModpack interface into English."
+      "author": "fwwh",
+      "description": "叠加型变速齿轮，最强方案"
     },
     {
       "id": "mod:MGCModpack",
