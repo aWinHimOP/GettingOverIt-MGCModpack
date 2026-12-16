@@ -55,6 +55,43 @@
 
 > 只支持 **安卓**，游戏版本 **1.9.2**。当前站点版本：`1.28.0-beta.5`（核心 DLL 热更；安装包仅通过网盘分发）。
 
+## 安装包内用到的 DLL
+
+安装包是在官方 1.9.2 的 il2cpp2mono 基础包上重新打包的：**不重编游戏逻辑，只替换/注入下面 3 个自有程序集 + 1 个 BCL 补充**，其余均为原版游戏自带的程序集。
+
+### 本项目提供 / 修改的 DLL
+
+| DLL | 作用 | APK 内位置 | 更新方式 |
+|---|---|---|---|
+| `MGCLoader.dll` | 启动引导 + 云更新加载器（冻结层）：注入入口、拉取 `index.json`、按哈希同步 `HotUpdate/`、离线兜底、加载页 UI | `assets/bin/Data/Managed/MGCLoader.dll`、`assets/Mono/Managed.zip!/MGCLoader.dll` | **冻结**，改它必须重编 loader + 重打 APK |
+| `MGCModpack.dll` | 模组核心：Mod 系统、UI 框架、快捷键、存档/计时、资源页、统计等 | 两处都以 `MGCModpack.dll.disabled` 存放，作**内置兜底** | **热更**：站点 `releases/<版本>/dll/MGCModpack.dll` → `<私有根>/MGCModpack/HotUpdate/dll/MGCModpack.dll`，优先于 APK 内置 |
+| `Assembly-CSharp.dll` | 原版游戏主程序集，仅注入幂等的 MGCLoader 启动钩子 | `assets/bin/Data/Managed/Assembly-CSharp.dll`、`assets/Mono/Managed.zip!/Assembly-CSharp.dll` | **冻结**，一般不动 |
+| `System.Configuration.dll` | Mono BCL 补充：原版存档的 `XmlSerializer` 依赖它；缺失会 `TypeLoadException` → 存档读不到、每次回起点 | 仅 `assets/Mono/Managed.zip!/System.Configuration.dll`（来源 `03_构建/bcl_extra/`） | **冻结**，不热更 |
+
+> **为什么 APK 里的 `MGCModpack.dll` 改叫 `.disabled`**：CLR 只要在 `Managed/` 目录看到同名 `.dll` 就会自己加载，`AssemblyResolve` 和“服务器优先”链路一次都不会触发，云更新直接失效。所以 APK 内故意存成 `MGCModpack.dll.disabled` 作为离线兜底；运行时由 `MGCLoader` 按「本地热更 → APK 内置」顺序加载。
+
+**两个托管程序集位置**（两处的 `MGCLoader.dll` / `Assembly-CSharp.dll` / `MGCModpack.dll.disabled` 必须一致）：
+
+- `assets/bin/Data/Managed/` —— arm64（il2cpp 桥）主路径
+- `assets/Mono/Managed.zip!/` —— armv7（mono）嵌套 zip，启动解压到 `files/mono_v5/` 后加载；`System.Configuration.dll` 只放在这里
+
+**热更与打包**
+
+- 当前 release 热更内容只有 `dll/MGCModpack.dll` 以及 bundles / config / mod / picture；Loader、`Assembly-CSharp.dll`、`System.Configuration.dll` 和原生 `.so` 都不走热更。
+- 打包链：`03_构建/build_apk.ps1` → `04_发布/UpdateSystem/Patch/RepackApk.ps1`，会把 `03_构建/dll/` 的程序集同时写入上面两个位置（以及 `Managed.zip` 里的 `System.Configuration.dll`）。
+- 加载优先级：`HotUpdate/dll/MGCModpack.dll`（已同步的热更版）→ APK 内置 `MGCModpack.dll.disabled` 兜底。
+
+### 原生库（.so，冻结层）
+
+| ABI | 库 | 说明 |
+|---|---|---|
+| `arm64-v8a` | `libil2cpp.so`、`libmonosgen-2.0.so`、`libmain.so`、`libunity.so` | il2cpp2mono 桥接运行时（`libil2cpp.so` 带源指纹，防止更新 APK 后旧程序集残留）；四个库必须同批替换 |
+| `armeabi-v7a` | `libmono.so`、`libmain.so`、`libunity.so` | 原版 mono 运行时，随基础包保留 |
+
+### 其余 DLL（原版自带，不修改）
+
+`mscorlib.dll`、`System.dll`、`System.Core.dll`、`System.Xml.dll`、`Mono.Security.dll`、`UnityEngine*.dll`（`CoreModule` / `UI` / `PhysicsModule` 等全部 Unity 模块）、`Assembly-CSharp-firstpass.dll`、`Assembly-UnityScript-firstpass.dll`、`Boo.Lang.dll`、`ICSharpCode.SharpZipLib.dll`、`InGameDebugger.dll`、`LibTessDotNet.dll`、`MeshExtension.dll`、`P31RestKit.dll`、`TextMeshPro-1.0.55.2017.1.0b11.dll`、`ArabicSupport.dll`。这些全部来自基础包，本项目不修改、不替换、不热更。
+
 ## 仓库内容
 
 | 路径 | 说明 |
