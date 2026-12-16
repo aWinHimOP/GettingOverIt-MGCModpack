@@ -133,6 +133,8 @@ color = GetConfig("color", "#FFFFFF");
 6. **全局快捷键默认关闭**——用户要在设置页手动开；别假设你的键一定显示。
 7. **别搞"关功能→按键自隐→点不回来"死结**：TimerMod 曾踩过，后来移除了随功能开关自隐，保留 `SetVisible` API 但不滥用。
 8. 显示条件回调里若抛异常，框架按"不显示"处理并告警，不会崩。
+9. **长按与视觉反馈（2026-12）**：句柄支持 `SetLongPress(Action)`（按住约 0.6 秒触发，传 `null` 清除）和 `SetVisualState(bool)`（临时绿底打勾外观，不落盘，用于待确认态）。`SaveLoadMod` 的「存档」键就是：单击变绿打勾，再点确认覆盖，长按取消复原；「读档」键单击即读。
+10. **新建快捷键默认值**：透明度 50%、显示图标、关闭全局总开关；布局坐标以 1920×1080 为基准按屏幕比例派生显示，不要把当前屏幕像素直接回写当基准。
 
 ### 快捷键图标怎么安排（最常问）
 
@@ -152,6 +154,7 @@ color = GetConfig("color", "#FFFFFF");
 5. 不想给图标就传 `null` 或空串：按钮只显示文字，不会报错。
 6. 内置可用图标（仅框架自身用，mod 可参照命名风格）：`Icons/` 下有 `home / map / mod / settings / newgame / info / tune / debug / community` 等。
 7. 改了图标文件要**重新打包 modpack 并更新版本号**，否则版本门禁会让改动不生效（见 [modpack 与分发](#modpack-与分发)）。
+8. **边界**：APK 冻结层 `assets/Icons/` 只放核心内置按键图标（如 `newgame.png`），**不得**混入任何 mod 专属图标；mod 图标一律放进自己的 `.modpack` 的 `assets/` 下。
 
 ---
 
@@ -226,7 +229,7 @@ MyMod.modpack
 
 | 现象 | 原因 / 规避 |
 |---|---|
-| Mod 页看不到 mod | 没有 `ModBase` 子类，或 manifest `entryDll` 写错 |
+| Mod 页看不到 mod | DLL 里没有 `ModBase` 子类，或 mod 未启用，或包被版本门禁 / 白名单拒绝 |
 | 加载即崩 / SIGSEGV | 把 `MGCModpack.dll`/`Assembly-CSharp.dll` 打进包；或启动早期同步 `LoadEnabledMap()`（包内图要等 MainMenu + 30 帧） |
 | 设置页列表消失 | 整体 `ModUIRoot.SetActive(false)` 了——用守卫只藏自己 uiRoot |
 | 快捷键点不动 | 有更高 sortingOrder 的 UI 盖住；浮层每秒重算排序 |

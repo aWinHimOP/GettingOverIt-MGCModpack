@@ -1,12 +1,12 @@
 # 02 · MGCModpack.dll API 参考
 
-> 框架层完整 API。本文的类型/签名由 Mono.Cecil 从实际 `MGCModpack.dll` 反射导出，覆盖全部 **168 个公开类型**。
+> 框架层完整 API。本文的类型/签名由 Mono.Cecil 从实际 `MGCModpack.dll` 反射导出，覆盖全部公开类型（随版本增删，以当前 DLL 为准）。
 > 命名空间前缀统一为 `MGC.`。**mod 只需要引用这一个框架 DLL**（+ Unity 官方程序集 + `Assembly-CSharp.dll`）。
 
 ## 阅读方式
 
 - 上半部分是**按功能分组的导览**：每个具体类型一条，写清它是什么、什么时候用、关键 API 和坑。
-- 末尾[附录 A](#附录-a完整类型签名索引)是**完整签名索引**：167 个公开类型逐类列出字段/属性/方法，查某个方法到底叫什么、几个参数时看这里。
+- 末尾[附录 A](#附录-a完整类型签名索引)是**完整签名索引**：公开类型逐类列出字段/属性/方法，查某个方法到底叫什么、几个参数时看这里。
 - 所有 `public static` 方法可以直接调；`protected` 方法只在 `ModBase` 子类里能调（见 [04](04-Mod开发契约.md)）。
 - 想按名字反查类型，用附录的 `### 类型名` 标题；想按用途找，用下面的目录。
 
@@ -196,9 +196,9 @@ bool menuOpen = ModActionGate.IsMenuOpen;
 
 ### ModpackManager / ModpackConfig / ModpackDownloader
 
-- `ModpackManager`：整合包管理。`Instance` / `Modpacks` / `CacheDir`；`Initialize(modManager[,loadEnabled])` / `LoadEnabledModpacks()` / `RefreshScan()` / `EnableModpack(info)` / `DisableModpack(info)` / `GetCachedAssetPath(packName, relativePath)`。
+- `ModpackManager`：整合包管理。`Instance` / `Modpacks` / `CacheDir`；`Initialize(modManager[,loadEnabled])` / `LoadEnabledModpacks()` / `RefreshScan()` / `EnableModpack(info)` / `DisableModpack(info)` / `GetCachedAssetPath(packName, relativePath)` / `InvalidateAllCaches()`（下载落盘后清缓存）。
 - `ModpackConfig`：`name / version / author / description / encrypted / entryDll / minModpackVersion / isEnabled / installPath / loadedModNames / PlayerDeviceId / AuthorMark`。
-- `ModpackDownloader`：下载栈。`MOD` / `MAP` / `BASE_URL` / `TIMEOUT_SEC`；`GetIndex(type)` / `Kick(done)` / `RefreshIndex` / `IsDownloaded` / `IsDownloading` / `Progress` / `FailReason` / `LocalDir(type)` / `IndexUrl(type)`。
+- `ModpackDownloader`：下载栈。`MOD` / `MAP` / `BASE_URL` / `TIMEOUT_SEC`；`GetIndex(type)` / `Kick(done)` / `RefreshIndex` / `IsDownloaded` / `IsDownloading` / `Progress` / `FailReason` / `LocalDir(type)` / `IndexUrl(type)` / `MoveToPublic(type, localName)` / `HasLocalFile(e)` / `IsUpdateAvailable(e)`。扫描只认 ActiveRoot，下载缓冲区在私有根，成功后 `MoveToPublic` 移入并清缓存。
 
 版本不同拒绝加载旧包。字段读取情况与完整加载流程见 [10 · Modpack 详解](10-Modpack详解.md)，概念见 [06-发布机制简介](06-发布机制简介.md)。
 
@@ -211,7 +211,7 @@ RSA/AES 包加解密，配合 `DeviceIdentifier` 派生密钥。`HasKeyPair()` /
 modpack 的三种来源抽象（各带 `*Host` MonoBehaviour）：
 
 - `PackSource`：`PagesBase`（站点根）、`Candidates(file, fallbackUrl)` / `NewStructurePath(file)` / `Kick([force])` / `Describe`。
-- `CommunitySource`：`Packs` / `Merged()` / `ForceRefresh()`；社区投稿清单。
+- `CommunitySource`：`Packs` / `Merged()` / `ForceRefresh()` / `Kick()` / `CachedPacksForUpdate()`（供自动更新检查已安装社区包的 sha）；社区投稿清单。
 - `NetdiskSource`：`Items` / `Kick()`；网盘备用渠道。
 
 三者都带 `Loaded / Loading / LastError / OnUpdated`，供下载页展示。
@@ -235,6 +235,8 @@ h.SetVisibleWhen(() => 有目标());
 h.ClearVisibleCondition();
 h.SetPosition(100f, 200f);
 h.SetAction("my.other");
+h.SetVisualState(true);              // 临时绿底打勾（待确认外观，不落盘）
+h.SetLongPress(delegate { ... });    // 长按约 0.6 秒触发，传 null 清除
 
 // ③ 显示自己 UI 时隐藏所有快捷键
 SetShortcutsHidden(true);      // ModBase 封装，按 mod 名引用计数
@@ -251,9 +253,12 @@ SetShortcutsHidden(false);     // 关闭 UI 时恢复（Unload 自动撤销）
 |---|---|
 | `RegisterModShortcut(owner, key, actionId, hasPosition, x, y)` | 注册（mod 一般走 `ModBase.RegisterShortcut`） |
 | `SetModKeyVisible(mod, key, bool)` / `SetModKeyVisibleCondition(mod, key, Func<bool>)` | 运行时显隐（不落盘） |
+| `SetModKeyVisualState(mod, key, bool)` / `GetVisualState(number)` | 临时外观态：绿底打勾（不落盘） |
+| `SetModKeyLongPress(mod, key, Action)` / `OnRuntimeLongPress(number)` | 长按回调（约 0.6 秒，不落盘） |
 | `EvaluateModKeyConditions()` | 每帧求值条件、翻转时返回 true（浮层内部用） |
 | `SetAllShortcutsHidden(requesterKey, bool)` / `AllShortcutsHidden` | 全局隐藏（引用计数） |
 | `SetModKeyPosition` / `SetModKeyAction` | 移动/改绑（落盘） |
+| `EnsureBaseline` / `DisplaySize` / `DisplayPosition` / `MoveDisplayItem` | 基准分辨率换算与显示坐标（编辑器/浮层内部用） |
 | `UnregisterModShortcuts(owner)` | 卸载清理（mod Unload 自动调） |
 | `SetEnabled` / `ResetLayout` / `OpenEditor` / `CloseEditor` | 设置/编辑 |
 | `Initialize` / `EnsureLayout` / `Save` / `NotifyChanged(persist)` | 生命周期/落盘 |
@@ -264,13 +269,13 @@ SetShortcutsHidden(false);     // 关闭 UI 时恢复（Unload 自动撤销）
 
 ### ModShortcutHandle
 
-注册返回的句柄：`OwnerMod` / `Key` / `ActionId` / `Created`；`SetVisible(bool)` / `SetVisibleWhen(Func<bool>)` / `ClearVisibleCondition()` / `SetPosition(x,y)` / `SetAction(actionId)`。后两者落盘。
+注册返回的句柄：`OwnerMod` / `Key` / `ActionId` / `Created`；`SetVisible(bool)` / `SetVisibleWhen(Func<bool>)` / `ClearVisibleCondition()` / `SetPosition(x,y)` / `SetAction(actionId)` / `SetVisualState(bool on)` / `SetLongPress(Action handler)`。位置与动作落盘；显隐、条件、外观态与长按回调都不落盘。
 
 ### ShortcutItem / ShortcutLayout / ShortcutStorage
 
 - `ShortcutItem`：`Number / ActionId / X / Y / Size / Alpha / Color / ShowIcon / Visible / ConfirmTap / OwnerMod / OwnerKey`。
 - `ShortcutLayout`：`Version / LastScreenW / LastScreenH / Enabled / ClaimedKeys[] / Items[]`（落盘 `state/shortcuts_v1.json`）。
-- `ShortcutStorage`：`CurrentVersion=4` / `DefaultSize=104` / `DefaultAlpha=0.5` / `DefaultX=72` / `DefaultY=280` / `DefaultColor=#23262E`；`Load()` / `Save(layout)` / `CreateDefault()` / `Normalize(layout)` / `FilePath`。
+- `ShortcutStorage`：`CurrentVersion=5` / `DefaultSize=104` / `DefaultAlpha=0.5` / `DefaultX=72` / `DefaultY=280` / `DefaultColor=#23262E`；`Load()` / `Save(layout)` / `CreateDefault()` / `Normalize(layout)` / `FilePath`。v5 起 `LastScreenW/H`（默认 1920×1080）作为坐标/尺寸基准持久化，当前分辨率只派生显示坐标。
 
 **坑**：`CreateDefault` 与 `Parse` 兜底都把 `Enabled=false`（用户要求默认关闭）；用户删掉的键进 `ClaimedKeys` 不再自动重建。
 
@@ -283,8 +288,8 @@ SetShortcutsHidden(false);     // 关闭 UI 时恢复（Unload 自动撤销）
 
 渲染与编辑层，mod 一般不直接用：
 
-- `ShortcutOverlay`：浮层，`MarkDirty()` / `SetConfirmDimmed(number, bool)`。
-- `ShortcutButtonView`：`Create(parent, name)` / `Apply(item, icon, editor)` / `SetDimmed` / `SetPosition` / `SetHighlight`，事件 `Clicked / DoubleClicked / Dragged / DragEnded`。
+- `ShortcutOverlay`：浮层，`MarkDirty()` / `SetConfirmDimmed(number, bool)` / `SetVisualState(number, bool)`。
+- `ShortcutButtonView`：`Create(parent, name)` / `Apply(item, icon, editor, displaySize)` / `SetVisualState(on)` / `SetDimmed` / `SetPosition` / `SetHighlight`，事件 `Clicked / DoubleClicked / Dragged / DragEnded`（长按由浮层计时触发）。
 - `ShortcutListRow`：设置页列表行，`SingleClicked / DoubleClicked`。
 - `ShortcutEditor` / `ShortcutDragWindow`：编辑模式与拖拽窗口。
 - `ShortcutToast`：`Show(message)` 轻量提示。
@@ -367,10 +372,10 @@ string path = MGCStorage.ModPath("我的mod", "data.bin");
 
 | 属性 | 含义 |
 |---|---|
-| `Root` / `ActiveRoot` | 当前根（玩家可选公共/私有） |
+| `Root` / `ActiveRoot` | `Root` = 私有根（固定，`HotUpdate/`、`state/`、缓存密钥在此）；`ActiveRoot` = 当前生效根（公共或私有） |
 | `PublicRoot` / `UsePublicStorage` | 公共根与开关 |
-| `ModsDir` / `MapsDir` / `SharedDir` / `MGCModpackDir` | 各数据目录 |
-| `DataScanRoots` | 扫描根（双根） |
+| `ModsDir` / `MapsDir` / `SharedDir` / `MGCModpackDir` | 各数据目录（跟随 ActiveRoot） |
+| `DataScanRoots` | 通用数据扫描根（公共优先的双根；Mod 包读取只认 `ActiveRoot/Mods`） |
 | `PublicRootFallback` | 公共目录无权限时回退私有 |
 
 安全边界：`GetModDir/GetMapDir` 经 `SafeChildPath` 清洗 `../` 并校验仍在 `ActiveRoot` 内；越界写入被 `ModWriteGuard` 拦截（`ModWriteGuardReject` / `OutOfScopeCount` / `LastOutOfScopePath`）。
@@ -621,7 +626,7 @@ API：`Show(key, text[, style])` / `SetText` / `SetColor` / `Hide` / `HideAll`�
 
 ### 系统服务
 
-- `AutoUpdateManager` / `AutoUpdateHost`：`IsOutdated(kind, packName, localVersion)` / `Boot()` / `WhenReady(cb)` / `SetEnabled(on)` / `Enabled`。`Boot()` 必须先于 `UIInitializer.Initialize()`；版本门禁对比本频道 index pin。
+- `AutoUpdateManager` / `AutoUpdateHost`：`IsOutdated(kind, packName, localVersion)` / `Boot()` / `WhenReady(cb)` / `SetEnabled(on)` / `Enabled` / `CheckCommunityUpdates()`。`Boot()` 必须先于 `UIInitializer.Initialize()`；版本门禁对比本频道 index pin，后台更新同时覆盖已安装的社区包（启动最多等社区列表 12 秒、等下载落盘 120 秒）。
 - `SaveGameGuard`：`Tick()` / `Flush()`——saviour 存档双重 URL 编码修复（自动生效）。
 - `DpiManager`：`MinDpi / MaxDpi / CustomDpi / HasOverride / OriginalDpi / DisplayValue`；`DpiToDisplay` / `DisplayToDpi` / `SetCustomDisplay` / `SetCustomDpi` / `RestoreOriginal`。
 - `PauseButtonManager`：`HideOnRewardScreen` / `ForceHide`；`ToggleMenu()` / `OnPointerDown/Up/Exit`。
@@ -712,9 +717,9 @@ bool EnsureGold()     // 立即执行一次修复，返回是否做了修正
 
 ## 附录 A：完整类型签名索引
 
-> 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部 167 个公开类型。
+> 由 Mono.Cecil 从 `MGCModpack.dll` 反射导出，覆盖全部公开类型。
 > 记号：`FIELD`/`PROP`/`METHOD` 后为可见性 + 类型 + 名 + 参数；`ENUM` 为枚举值。
-> 注：原始导出头 `TYPES: 169` 是模块内全部类型（含 2 个编译器生成的内部类型），实际列出的公开类型是 167 个。
+> 注：公开类型数量随版本增删，以当前 DLL 反射结果为准；内部类型与编译器生成类型不列出。
 
 
 ASSEMBLY: MGCModpack 0.0.0.0
@@ -1117,6 +1122,7 @@ TYPES: 170
   METHOD public static void Boot()
   METHOD public static void WhenReady(Action callback)
   METHOD public static void SetEnabled(bool on)
+  METHOD public static int CheckCommunityUpdates()
 ```
 
 ### MGC.Managers.AvatarManager [public abstract class] base=object
@@ -1882,6 +1888,7 @@ TYPES: 170
   FIELD public static float MinFetchInterval = 60
   METHOD public static void ForceRefresh()
   METHOD public static void Kick()
+  METHOD public static List<Pack> CachedPacksForUpdate()
   METHOD public static List<Row> Merged()
 ```
 
@@ -2111,6 +2118,7 @@ TYPES: 170
   METHOD public bool DisableModpack(ModpackConfig info)
   METHOD public void LoadEnabledModpacks()
   METHOD public void RefreshScan()
+  METHOD public static void InvalidateAllCaches()
   METHOD public void .ctor()
 ```
 
@@ -2260,6 +2268,8 @@ TYPES: 170
   METHOD public bool ClearVisibleCondition()
   METHOD public bool SetPosition(float x, float y)
   METHOD public bool SetAction(string actionId)
+  METHOD public bool SetVisualState(bool on)
+  METHOD public bool SetLongPress(Action handler)
 ```
 
 ### MGC.Shortcuts.ShortcutActionInfo [public class] base=object
@@ -2287,7 +2297,8 @@ TYPES: 170
   FIELD public Action<int,Vector2> Dragged
   FIELD public Action<int> DragEnded
   METHOD public static ShortcutButtonView Create(Transform parent, string name)
-  METHOD public void Apply(ShortcutItem item, Sprite icon, bool editor)
+  METHOD public void Apply(ShortcutItem item, Sprite icon, bool editor, float displaySize)
+  METHOD public void SetVisualState(bool on)
   METHOD public void SetDimmed(bool dimmed)
   METHOD public void SetPosition(float x, float y)
   METHOD public void SetHighlight(bool on)
@@ -2382,6 +2393,7 @@ TYPES: 170
   PROP public bool AllShortcutsHidden {get}
   METHOD public static void Initialize()
   METHOD public static void EnsureLayout()
+  METHOD public static void EnsureBaseline(bool persist)
   METHOD public static void Save()
   METHOD public static void NotifyChanged(bool persist)
   METHOD public static int CountItems()
@@ -2400,6 +2412,9 @@ TYPES: 170
   METHOD public static bool MoveItem(int number, float x, float y, bool persist)
   METHOD public static ModShortcutHandle RegisterModShortcut(ModBase owner, string key, string actionId, bool hasPosition, float x, float y)
   METHOD public static bool SetModKeyVisible(string ownerMod, string key, bool visible)
+  METHOD public static bool SetModKeyVisualState(string ownerMod, string key, bool on)
+  METHOD public static bool GetVisualState(int number)
+  METHOD public static bool SetModKeyLongPress(string ownerMod, string key, Action handler)
   METHOD public static bool SetModKeyVisibleCondition(string ownerMod, string key, Func<bool> condition)
   METHOD public static bool EvaluateModKeyConditions()
   METHOD public static void SetAllShortcutsHidden(string requesterKey, bool hidden)
@@ -2409,11 +2424,15 @@ TYPES: 170
   METHOD public static void UnregisterModShortcuts(ModBase owner)
   METHOD public static bool RescaleToScreen(bool persist)
   METHOD public static Vector2 ClampPosition(float x, float y, float size)
+  METHOD public static float DisplaySize(ShortcutItem item)
+  METHOD public static Vector2 DisplayPosition(ShortcutItem item)
+  METHOD public static bool MoveDisplayItem(int number, float displayX, float displayY, bool persist)
   METHOD public static bool ClampAllToScreen(bool persist)
   METHOD public static void ResetLayout()
   METHOD public static void OpenEditor()
   METHOD public static void CloseEditor()
   METHOD public static void OnRuntimeTap(int number)
+  METHOD public static void OnRuntimeLongPress(int number)
   METHOD public static void ShowToast(string message)
 ```
 
@@ -2422,13 +2441,14 @@ TYPES: 170
 ```text
   METHOD public void MarkDirty()
   METHOD public void SetConfirmDimmed(int number, bool dimmed)
+  METHOD public void SetVisualState(int number, bool on)
   METHOD public void .ctor()
 ```
 
 ### MGC.Shortcuts.ShortcutStorage [public abstract class] base=object
 
 ```text
-  FIELD public static int CurrentVersion = 4
+  FIELD public static int CurrentVersion = 5
   FIELD public static float DefaultSize = 104
   FIELD public static float DefaultAlpha = 0.5
   FIELD public static float DefaultX = 72

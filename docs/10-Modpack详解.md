@@ -54,29 +54,47 @@ MyMods.modpack
 - 公共模式：设备内部存储 `/MGCModpack`。
 - 私有模式：应用私有目录 `files/MGCModpack`。
 
-结构完全相同；下文统一写 `<ActiveRoot>/...`。扫描包时会同时看公共根和私有根（公共优先），但**下载落点固定是私有根的 `Mods/`**。
+结构完全相同；下文统一写 `<ActiveRoot>/...`。
+
+**当前代码事实（2026-12 核对）**：
+
+- Mod 包的扫描、读取、启用与删除**只认 `<ActiveRoot>/Mods/`**，不再同时扫描私有根。
+- 游戏内下载的临时落点是**私有根** `<私有根>/Mods/`（`MGCStorage.Root/Mods`）；下载完成并校验通过后 `ModpackDownloader.MoveToPublic()` 把成品移动到 `<ActiveRoot>/Mods/`（私有模式下两者相同），随后清理缓存并重扫。
+- 手动安装公共版 modpack 直接放进 `<ActiveRoot>/Mods/` 即可；私有根 `Mods/` 是下载缓冲区，手工放在那里的包不会被扫描到。
 
 | 用途 | 路径 |
 |---|---|
-| 已安装包 | `<ActiveRoot>/Mods/*.modpack`（公共与私有根都扫） |
-| 下载落点 | `<私有根>/Mods/*.modpack` |
-| 包资源缓存 | `<ActiveRoot>/Mods/Cache/<包名>/` |
+| 已安装包（扫描/读取/删除） | `<ActiveRoot>/Mods/*.modpack` |
+| 下载缓冲区 | `<私有根>/Mods/*.modpack`（下载成功后移入 ActiveRoot） |
+| 包资源缓存 | `<ActiveRoot>/Mods/Cache/<包名>/`（含 `.stamp`） |
+| 持久化解密缓存 | `<ActiveRoot>/Mods/DecryptedCache/<hash>.bin`、`ManifestIndex.enc` |
+| 缓存加密密钥 | `<私有根>/Cache/ModsCacheKey.bin`（不随公共目录走） |
 | 包启用状态 | `<ActiveRoot>/Mods/ModpackState/ModpackState.xml` |
 | 加密密钥 | `<ActiveRoot>/Mods/keys/device_public.xml`、`device_private.dat` |
 | 单 mod 配置 | `<ActiveRoot>/Mods/<mod 名>/<mod 名>.xml` |
 | 快捷键布局 | `<私有根>/state/shortcuts_v1.json`（注意：不是 ActiveRoot） |
 
-> 下载落点在私有根、扫描覆盖双根，这是代码事实。玩家把包手工放进公共 `Mods/` 也能被扫到，但游戏内“删除”只删私有根那份。
+> 公共模式下读取只认 `/sdcard/MGCModpack/Mods/`，私有模式只认私有根；切换存储模式不会自动搬运已有包。
 
 ### 2.2 缓存目录
 
 `ModpackManager.CacheDir = <ActiveRoot>/Mods/Cache`。
 
-- 每次 `Initialize()` 会**整目录删除并重建**，所以旧缓存不会累积；`RefreshScan()` 不会重做这一步。
+- 启动时 `PrepareCache()` **只确保目录存在并清空进程内缓存**，不再删除整个 `Cache/`；每个包按 stamp 单独判断是否复用已有资源。
+- stamp = 源包的 `Length:LastWriteTimeUtc.Ticks`，记录在 `Cache/<清洗后的包名>/.stamp`；stamp 相同就跳过重写 `assets/`，不同才重建该包目录并更新 `.stamp`。
 - 每个包解压到 `Cache/<清洗后的包名>/`；包名里的非法路径字符会被替换。
 - **`libs/*.dll` 不落盘**，只留在内存字典 `_packCache`，供装配解析和反射加载。
 - 非 DLL 条目（如 `assets/shortcuts/*.png`）写入缓存目录；`GetCachedAssetPath(packName, relativePath)` 从这里解析绝对路径。
 - 写缓存有目录穿越校验：含 `..` 或逃出根目录的路径直接拒绝，返回 `null`。
+- 下载/替换包后调用的 `InvalidateAllCaches()` 会清空内存缓存、删除 `DecryptedCache/*` 与 `Cache/*` 各包子目录（保留 `ModsCacheKey.bin` 与 `HotUpdate/`），下次扫描重建。
+
+**跨启动加密缓存（v2）**：
+
+- `DecryptedCacheDir = <ActiveRoot>/Mods/DecryptedCache`，缓存文件名为 `sha256(包绝对路径)` 前 32 位十六进制 + `.bin`。
+- 内容为 `AES-256-CBC + HMAC-SHA256` 加密信封（magic `MGCC`），内部只保存压缩后的 ZIP（含 `PlayerDeviceId` / `AuthorMark`），解压仍在内存完成。
+- 缓存内绑定源包 stamp 与 **7 天 TTL**；stamp 变化、过期、MAC/格式校验失败或版本不符都会按正常流程重建。
+- 密钥为随机 32 字节，首次运行生成在 `<私有根>/Cache/ModsCacheKey.bin`；密钥丢失/长度异常会重新生成，旧缓存自然失效。
+- `ManifestIndex.enc` 用同一机制缓存 manifest 解析结果。
 
 ### 2.3 manifest.json 字段与运行时读取情况
 
@@ -142,12 +160,12 @@ AES-256-CBC 密文（即原始 ZIP 字节）
 2. `ModManager.Initialize()` 先处理内置 `ModBase` 类型，再调 `ModpackManager.Initialize(this, loadEnabled:false)`，并注册 `AutoUpdateManager.WhenReady` 回调。
 3. `ModpackManager.Initialize()`：
    - 确保密钥对；
-   - `PrepareCache()` 删除并重建 `Mods/Cache`；
-   - `ScanInstalledModpacks()` 扫双根 `Mods/*.modpack`，读 manifest，按 `name` 去重，读启用状态；
+   - `PrepareCache()` 确保 `Mods/Cache` 存在并清内存缓存（不删盘上各包缓存）；
+   - `ScanInstalledModpacks()` 只扫 `<ActiveRoot>/Mods/*.modpack`，读 manifest（优先命中 `ManifestIndex.enc`），按 `name` 去重，读启用状态；
    - `PruneMissingModpackState()` 清失效状态；
-   - `ExtractAllToMemory()` 解密 → ZIP 解到内存 → 非 DLL 写缓存；
+   - `ExtractAllToMemory()`：优先命中 `DecryptedCache`；未命中则解密 → `ZipHelper.ExtractToMemory` → 写加密缓存；非 DLL 资源按 `.stamp` 写入 `Cache/<包名>/`；
    - 可选 `LoadEnabledModpacks()`。
-4. 自动更新就绪后 `RefreshScan()`：重扫 + 清状态 + 重解压 + 加载启用包。
+4. 自动更新就绪后 `RefreshScan()`：重扫 + 清状态 + 重解压（命中缓存）+ 加载启用包；不触发 `modpacks.changed`。
 5. `LoadDllAndRegisterMods()`：`Assembly.Load(byte[])` → `GetTypes()`（容忍 `ReflectionTypeLoadException`）→ 反射找 `ModBase` 子类 → 注入 `PlayerDeviceId` / `AuthorMark` / `SourcePackName` → `RegisterMod()`。
 6. `RegisterMod()` 按 `mod.Name` 去重：读配置、建设置 UI；若 `WillBeEnabled` 则 `Load()` 并创建 mod UI。
 
@@ -166,12 +184,13 @@ AES-256-CBC 密文（即原始 ZIP 字节）
 
 ### 4.3 下载、更新、删除
 
-- 索引来自加载器落盘的 `<私有根>/HotUpdate/index.json`，按频道 pin 选版本。
+- 索引来自加载器落盘的 `<私有根>/HotUpdate/index.json`，按频道 pin 选版本；社区包另来自 `community/index.json`。
+- 解密/解压缓存失效或手动调用 `InvalidateAllCaches()` 时，清的是 `DecryptedCache/` 与 `Cache/*/`，不会删 `Mods/*.modpack` 本体。
 - `GetIndex(type)` 只读内存/本地缓存；首启没有索引时会异步请求并返回 `null`，要用 `Kick(done)` 等回调。
-- `Download()` 用 2MB 分块 + Range 续传，失败保留 `.part`；SHA-256 校验；同一 `type/LocalName` 不并发。
-- 下载成功后 UI 调 `RefreshScan()` 重新扫描并加载。
-- 自动更新只更新“已安装且哈希不一致”的包；全部落盘后才放行 `WhenReady` 回调。
-- 删除只删私有根 `Mods/` 下的同名文件，公共根手工放的包不会删。
+- `Download()` 先下到私有根 `Mods/` 缓冲区，用 2MB 分块 + Range 续传，失败保留 `.part`；SHA-256 校验；同一 `type/LocalName` 不并发。
+- 下载成功后 `MoveToPublic()` 把成品移到 `<ActiveRoot>/Mods/`，`InvalidateAllCaches()` 清缓存，UI 调 `RefreshScan()` 重新扫描并加载。
+- 自动更新只更新“已安装且哈希不一致”的包（不自动下载从未安装的包）；来源包括官方索引与 `community/index.json` 社区清单。启动时先等社区列表就绪（最多 12 秒）再检查，所有下载落盘（最多等 120 秒）后才放行 `WhenReady` 回调；晚到落盘的社区包会补一次 `RefreshScan()`。
+- `MoveToPublic` / 删除都作用于 `<ActiveRoot>/Mods/`；私有根缓冲区的残留文件不影响扫描。
 
 ### 4.4 启用 / 禁用 / 热重载
 
@@ -195,7 +214,8 @@ AES-256-CBC 密文（即原始 ZIP 字节）
 | `LoadEnabledModpacks()` | 加载所有启用且不过期的包 | 启动/刷新 | `AutoUpdateManager` | public 且无重入保护；重复调用会重复 `Assembly.Load` |
 | `GetCachedAssetPath(packName, rel)` | 把包内相对路径解析成缓存绝对路径 | 图标等资源加载 | 缓存目录 | 含 `..` 或逃逸返回 null；旧包无 `SourcePackName` 会落空 |
 | `ReadManifestFromModpack(path)` | 解密 + 解 ZIP + 读 `manifest.json` | 扫描 | `MGCE`、`ZipHelper` | 严格匹配 key `manifest.json`，区分大小写 |
-| `PrepareCache()` | 删掉并重建整个 `Mods/Cache` | 仅 `Initialize()` | 文件系统 | `RefreshScan()` 不清已删包缓存 |
+| `PrepareCache()` | 确保 `Mods/Cache` 存在并清内存缓存 | 仅 `Initialize()` | 文件系统 | 不删各包盘上缓存，由 `.stamp` 判断复用/重建 |
+| `InvalidateAllCaches()` | 清内存缓存 + `DecryptedCache/*` + `Cache/*` 各包子目录 | 下载落盘后 / 手动刷新 | 文件系统 | 保留 `ModsCacheKey.bin` 与 `HotUpdate/` |
 
 ### ModManager / ModBase / ModpackDownloader
 
@@ -211,7 +231,8 @@ AES-256-CBC 密文（即原始 ZIP 字节）
 | `ModpackDownloader.GetIndex/type` | 取缓存索引 | 只读 | 首启可能返回 null |
 | `ModpackDownloader.Kick(done)` | 后台读索引并回调 | 页面需要云端列表 | 用回调，别假设索引已就绪 |
 | `ModpackDownloader.Download(e, done)` | 断点续传 + SHA-256 校验 | 玩家点下载 | 2MB 分块，失败留 `.part` |
-| `ModpackDownloader.Delete(e)` | 删私有根的包文件 | 玩家点删除 | 公共根同名包不删 |
+| `ModpackDownloader.Delete(e)` | 删 `<ActiveRoot>/Mods/` 里的包文件 | 玩家点删除 | 下载缓冲区在私有根，成功后才会移入 ActiveRoot |
+| `ModpackDownloader.MoveToPublic` / `HasLocalFile` / `IsUpdateAvailable` | 移入活动根 / 判断本地存在与更新 | 下载完成 / 自动更新 | 读取只认 ActiveRoot |
 
 ### 来源与事件
 
@@ -238,7 +259,7 @@ AES-256-CBC 密文（即原始 ZIP 字节）
 1. **包身份是 `manifest.name`，不是文件名**。改名等于新包，旧状态不会迁移。
 2. 当前运行时不读 `entryDll`：`libs/*.dll` 全部会被加载。若包里有不想注册的 DLL，不要放进去。
 3. 当前运行时不读 `encrypted` / `minModpackVersion`；加密只看 `MGCE` 文件头。
-4. `libs/*.dll` 不落盘，只进内存；`assets/` 才写 `Mods/Cache/<包名>/`。
+4. `libs/*.dll` 不落盘，只进内存；非 DLL 资源按 `.stamp` 写到 `Mods/Cache/<包名>/`；解密结果另存 `Mods/DecryptedCache/` 的加密缓存（v2，7 天 TTL，缺失/过期自动重建）。
 5. 不要把 `MGCModpack.dll` / `Assembly-CSharp.dll` / `UnityEngine*.dll` 打进自己的包，也不要随 mod 复制这些引用。
 6. 图标路径用包内相对路径 `assets/shortcuts/xxx.png`；含 `..` 会被安全校验拒绝。
 7. `Name` 是 mod 身份：白名单、配置目录、mod 间查找都按它；改名等于新 mod。
