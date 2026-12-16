@@ -1,0 +1,7 @@
+{
+  "version": "1.28.0-beta.5",
+  "build": 159,
+  "note": "修复设置里关掉自动更新仍会更新：CheckCommunityUpdates加Enabled闸门+协程yield点检查_running",
+  "createdAt": "2026-12-16T13:14:35",
+  "from": "1.28.0-beta.5(158)"
+}
