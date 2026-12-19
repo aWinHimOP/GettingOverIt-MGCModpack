@@ -28,8 +28,8 @@
 >
 > **GitHub 仓库和 GitHub Pages 上都不放完整 APK，也不放游戏本体。**
 > 需要安装请走两条路：
-> 1. **GitHub Releases** 下载最新补丁 zip（相对 1.9.2 原版的差异文件），用 **MGCModpack 工具箱**选择「1.9.2 原版 APK + 补丁 zip」在本地合成签名；
-> 2. 官网的[下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/download.html)（网盘渠道）获取完整安装包。
+> 1. 自行通过官方或合法渠道获取 **1.9.2 原版游戏 APK**（本项目不提供游戏本体）；
+> 2. 从 **GitHub Releases** 下载最新补丁 zip（相对 1.9.2 原版的差异文件），用 **MGCModpack 工具箱**选择「1.9.2 原版 APK + 补丁 zip」在本地合成签名并安装。
 > 仓库只存放版本清单、热更新文件、补丁源文件（`release-patch/`）与补丁 zip，**不构成对游戏或成品的再分发**。
 
 ## 功能
@@ -49,14 +49,14 @@
 
 ## 安装
 
-1. 从 [GitHub Releases](https://github.com/aWinHimOP/GettingOverIt-MGCModpack/releases) 下载最新补丁 zip（如 `MGCModpack1.28.0-beta.6.zip`），或在 [下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/) 走网盘获取完整安装包
-2. **用补丁 zip 安装**：打开 **MGCModpack 工具箱** →「安装」页顶部会显示仓库最新 Releases 版本，点击「下载最新补丁 zip」；再选择 **1.9.2 原版 APK** 作为原版包（补丁 zip 会自动选中，也可手动选），点击「开始合成并签名」生成可安装 APK（每次输出新文件，不覆盖原包）
+1. 自行准备 **1.9.2 原版游戏 APK**（通过官方或合法购买渠道获取；本项目不提供、不分发游戏本体）
+2. 打开 **MGCModpack 工具箱** →「安装」页顶部会显示仓库最新 Releases 版本，点击「下载最新补丁 zip」（如 `MGCModpack1.28.0-beta.6.zip`，也可从 [GitHub Releases](https://github.com/aWinHimOP/GettingOverIt-MGCModpack/releases) 手动下载后选择）；再选择 **1.9.2 原版 APK** 作为原版包，点击「开始合成并签名」在本地生成可安装 APK（每次输出新文件，不覆盖原包）
 3. 首次启动自动同步最新版本（需要联网；断网可在加载页点「离线模式」）
 4. 进游戏，左上角暂停键 → 左侧菜单就是各个页面
 5. 「社区 / 资源」页可搜索、按来源筛选并下载 Mod / 地图包；下载完成后在「Mod(模组)」「Map(地图)」里启用
 6. 需要快捷键时，到 设置 → 快捷键 打开「显示快捷键」，可拖动按键位置、改编号/图标/透明度
 
-> 只支持 **安卓**，游戏版本 **1.9.2**。当前站点版本：`1.28.0-beta.6(163)`（核心 DLL 热更；GitHub Releases 只分发相对 1.9.2 原版的差异补丁 zip，不直接分发 APK；完整安装包仅通过网盘分发）。
+> 只支持 **安卓**，游戏版本 **1.9.2**。当前站点版本：`1.28.0-beta.6(163)`（核心 DLL 热更；GitHub Releases 只分发相对 1.9.2 原版的差异补丁 zip，**不分发游戏本体或完整 APK**；1.9.2 原版 APK 需自行通过合法渠道获取，用工具箱本地合成）。
 
 ### GitHub Releases 补丁包规则
 
@@ -168,8 +168,8 @@
 3. **必须拥有正版。** 本项目只对已合法购买并安装的游戏生效，不得用于获取或运行盗版。
 
 4. **本仓库不托管完整安装包。** GitHub 仓库与 GitHub Pages 上**不放完整 APK、不放游戏本体、不放成品安装包**；
-   GitHub Releases 仅提供相对官方 1.9.2 原版的差异补丁 zip（需玩家自备正版 1.9.2 原版 APK，由工具箱在本地合成签名），
-   完整安装包仅通过网盘等第三方渠道分发，与 GitHub 无关。
+   GitHub Releases 仅提供相对官方 1.9.2 原版的差异补丁 zip（需玩家自行通过合法渠道自备正版 1.9.2 原版 APK，由工具箱在本地合成签名）；
+   本项目不提供、不托管、不引导下载游戏本体或成品安装包，合成后的 APK 请勿再次分发。
 
 5. **禁止商业用途。** 不得售卖、付费分发、捆绑推广或以任何形式从中获利。
 
