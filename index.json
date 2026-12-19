@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 821,
-  "generatedAt": "2026-12-20T00:04:10",
+  "rev": 822,
+  "generatedAt": "2026-12-20T00:06:31",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,9 +31,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(162)",
+      "release": "1.28.0-beta.6(163)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(162)",
+        "loader:MGCModpack": "1.28.0-beta.6(163)",
         "mod:GearNTMod": "1.0.2",
         "mod:MGCModpack": "1.2.21"
       }
@@ -247,10 +247,10 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.6(162)",
-          "file": "releases/1.28.0-beta.6(162)/dll/MGCModpack.dll",
-          "sha256": "0d6e1124617226eda097753aa9037d58ed7b797ed537413dbd9b0b534ad069b1",
-          "size": 891392
+          "version": "1.28.0-beta.6(163)",
+          "file": "releases/1.28.0-beta.6(163)/dll/MGCModpack.dll",
+          "sha256": "601f58add48cd0e9b52f1cfff43cf17ef4b2099b7baae82b5dc57a38d5d3700f",
+          "size": 891904
         },
         {
           "version": "1.28.0-beta.6(160)",
@@ -346,12 +346,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.6(162)",
+      "id": "1.28.0-beta.6(163)",
       "version": "1.28.0-beta.6",
-      "build": 162,
-      "note": "折叠列表背景再调淡，修字幕开关与快捷键页翻译",
-      "createdAt": "2026-12-19T23:51:45",
-      "totalSize": 4973410,
+      "build": 163,
+      "note": "修复字幕开关标签与游戏设置/快捷键页翻译，折叠背景调淡",
+      "createdAt": "2026-12-20T00:06:11",
+      "totalSize": 4974091,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -400,13 +400,13 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "0d6e1124617226eda097753aa9037d58ed7b797ed537413dbd9b0b534ad069b1",
-          "size": 891392
+          "sha256": "601f58add48cd0e9b52f1cfff43cf17ef4b2099b7baae82b5dc57a38d5d3700f",
+          "size": 891904
         },
         {
           "path": "language/en-US.language",
-          "sha256": "e4bc250d68cd83646891e5eb9d013c3ca91d29d0e84f85db652d8838c79a66d9",
-          "size": 31942
+          "sha256": "50655f7cbbb844d4bca0ccb9b23e32166b2709ba9d850b5069e45825d5eb2121",
+          "size": 32111
         },
         {
           "path": "language/zh-CN.language",
@@ -435,7 +435,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "5abfe205995eb12b7a04566754b5a471477b5ebac78603cbd1e12b96085ab4b5",
+          "sha256": "5c45c84a9237b9970a39d25d1ad15b95b3423bec979eb0b3191c8ba55b0ebfbc",
           "size": 2957
         }
       ]
