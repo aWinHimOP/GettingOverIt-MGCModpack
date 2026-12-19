@@ -98,6 +98,7 @@
       <li><b>关于页 / 仓库图标</b>：图标 URL 追加版本参数，避免旧图标缓存，展示新图标；</li>
       <li>通用设置页不再重复放语言入口，统一放到「语言」页。</li>
       <li><b>热修</b>：折叠菜单/下拉列表底色调为中性深灰、文字更清晰；修复游戏设置「字幕」开关的 开/关 与快捷键页/编辑面板的英文翻译。</li>
+      <li><b>语言机制</b>：MGCModpack 自身原生语言定义为中文（设置页固定「中文（原文）」，不再内置中文语言包）；mod 可声明 <code>NativeLanguage</code> 并在 modpack <code>assets/Language/</code> 放语言包，框架自动注册并按当前语言替换 mod 文字（原生语言相同则保持原文）。</li>
     </ul>
   </div></section>
 <section id="v1280-beta2-102"><div class="wrap">

@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 831,
-  "generatedAt": "2026-12-20T01:45:18",
+  "rev": 832,
+  "generatedAt": "2026-12-20T01:50:34",
   "channels": {
     "stable": {
       "label": "正式",
@@ -9,11 +9,11 @@
       "target": {
         "type": "all"
       },
-      "release": "1.28.0-beta.6(163)",
+      "release": "1.28.0-beta.6(166)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(163)",
+        "loader:MGCModpack": "1.28.0-beta.6(166)",
         "mod:GearNTMod": "1.0.2",
-        "mod:MGCModpack": "1.2.21"
+        "mod:MGCModpack": "1.2.23"
       }
     },
     "test": {
@@ -265,12 +265,6 @@
           "file": "releases/1.28.0-beta.6(166)/dll/MGCModpack.dll",
           "sha256": "0d279c20d70591a63c5bc5202d87115885994dab0b02752630a8fad6cca3e39f",
           "size": 896000
-        },
-        {
-          "version": "1.28.0-beta.6(163)",
-          "file": "releases/1.28.0-beta.6(163)/dll/MGCModpack.dll",
-          "sha256": "601f58add48cd0e9b52f1cfff43cf17ef4b2099b7baae82b5dc57a38d5d3700f",
-          "size": 891904
         }
       ]
     }
@@ -446,101 +440,6 @@
           "path": "release.lock.json",
           "sha256": "d1d7484a0d234e745cc3891167b4cf0c623f86461e791b43df1b955ec7c9bdd3",
           "size": 2796
-        }
-      ]
-    },
-    {
-      "id": "1.28.0-beta.6(163)",
-      "version": "1.28.0-beta.6",
-      "build": 163,
-      "note": "修复字幕开关标签与游戏设置/快捷键页翻译，折叠背景调淡",
-      "createdAt": "2026-12-20T00:06:11",
-      "totalSize": 4974091,
-      "files": [
-        {
-          "path": "bundles/ui_fpspanel.unity3d",
-          "sha256": "9f7ddf0b3411a33b74e844fa9f0cd6db2a19bd41893ec8b223a0585cecfb77f2",
-          "size": 17595
-        },
-        {
-          "path": "bundles/ui_mainmenu.unity3d",
-          "sha256": "868a9c1f0c6d5844fee8a6633cf72bd67b130e851b93778f6ec33e732b82f039",
-          "size": 1244028
-        },
-        {
-          "path": "bundles/ui_pause.unity3d",
-          "sha256": "a9b8db2e8482e65a090ff60c192c964c12e2b80ff41514cfb1d25aacae8d17a0",
-          "size": 10658
-        },
-        {
-          "path": "bundles/ui_splitstimer.unity3d",
-          "sha256": "99aa2942a1bdece16683a9c9ad3a7afae578e65764a11655e8c3d819cb2f4df8",
-          "size": 7263
-        },
-        {
-          "path": "bundles/ui_uicontrols.unity3d",
-          "sha256": "21504fb640c443cc28c099c4e1c6c3aac5b0f8d9c47ff6953a3ca76b31c2af36",
-          "size": 18966
-        },
-        {
-          "path": "config/announcements.json",
-          "sha256": "d99f9fd2d3310a2a0b4927dcff6e9a9a7c004c20a81fb34cbe5f6bb928d52548",
-          "size": 3283
-        },
-        {
-          "path": "config/config.json",
-          "sha256": "0b6f069854f48c53d7b908313337b3eb740b6392356b4baf0b0923ec28526328",
-          "size": 674
-        },
-        {
-          "path": "config/mainpanel.json",
-          "sha256": "9d0240e0d2a8d507e522641615f16871baca99fe8cd5840b724cf20ba3edb614",
-          "size": 117
-        },
-        {
-          "path": "config/rks.json",
-          "sha256": "b5cbeea25a3930afc252a851c102fe826a1d4aba85b45f94eaf50f4c90f1b44b",
-          "size": 313
-        },
-        {
-          "path": "dll/MGCModpack.dll",
-          "sha256": "601f58add48cd0e9b52f1cfff43cf17ef4b2099b7baae82b5dc57a38d5d3700f",
-          "size": 891904
-        },
-        {
-          "path": "language/en-US.language",
-          "sha256": "50655f7cbbb844d4bca0ccb9b23e32166b2709ba9d850b5069e45825d5eb2121",
-          "size": 32111
-        },
-        {
-          "path": "language/zh-CN.language",
-          "sha256": "87262fa8f637d0ae764502927e42f94c801a8278362a267be1cf4ec248d0bdc1",
-          "size": 337
-        },
-        {
-          "path": "mod/MGCModpack.modpack",
-          "sha256": "5a93a225a4724258be0a80e82a980239c53bdd774a7c9b84a42b0c86ffb10440",
-          "size": 146704
-        },
-        {
-          "path": "picture/about-icon.png",
-          "sha256": "a859fbdfaa902626602d75b79daa86cfc3c4b58be9cd31e85dc9ef9c99864bbd",
-          "size": 185413
-        },
-        {
-          "path": "picture/announcement-icon.png",
-          "sha256": "84e306c160ea1833f967b2c01d2a5a81951ab5f9340808bc84d61ece2939cbb5",
-          "size": 483
-        },
-        {
-          "path": "picture/panel-placeholder.png",
-          "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c",
-          "size": 2411285
-        },
-        {
-          "path": "release.lock.json",
-          "sha256": "5c45c84a9237b9970a39d25d1ad15b95b3423bec979eb0b3191c8ba55b0ebfbc",
-          "size": 2957
         }
       ]
     }
