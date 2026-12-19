@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="picture/about-icon.png" width="120" alt="MGC Modpack">
+<img src="picture/about-icon.png?v=2" width="120" alt="MGC Modpack">
 
 # MGC Modpack
 
@@ -49,21 +49,21 @@
 
 ## 安装
 
-1. 从 [GitHub Releases](https://github.com/aWinHimOP/GettingOverIt-MGCModpack/releases) 下载最新补丁 zip（如 `MGCModpack1.28.0-beta.5.zip`），或在 [下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/) 走网盘获取完整安装包
+1. 从 [GitHub Releases](https://github.com/aWinHimOP/GettingOverIt-MGCModpack/releases) 下载最新补丁 zip（如 `MGCModpack1.28.0-beta.6.zip`），或在 [下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/) 走网盘获取完整安装包
 2. **用补丁 zip 安装**：打开 **MGCModpack 工具箱** →「安装」页顶部会显示仓库最新 Releases 版本，点击「下载最新补丁 zip」；再选择 **1.9.2 原版 APK** 作为原版包（补丁 zip 会自动选中，也可手动选），点击「开始合成并签名」生成可安装 APK（每次输出新文件，不覆盖原包）
 3. 首次启动自动同步最新版本（需要联网；断网可在加载页点「离线模式」）
 4. 进游戏，左上角暂停键 → 左侧菜单就是各个页面
 5. 「社区 / 资源」页可搜索、按来源筛选并下载 Mod / 地图包；下载完成后在「Mod(模组)」「Map(地图)」里启用
 6. 需要快捷键时，到 设置 → 快捷键 打开「显示快捷键」，可拖动按键位置、改编号/图标/透明度
 
-> 只支持 **安卓**，游戏版本 **1.9.2**。当前站点版本：`1.28.0-beta.5(159)`（核心 DLL 热更；GitHub Releases 只分发相对 1.9.2 原版的差异补丁 zip，不直接分发 APK；完整安装包仅通过网盘分发）。
+> 只支持 **安卓**，游戏版本 **1.9.2**。当前站点版本：`1.28.0-beta.6(160)`（核心 DLL 热更；GitHub Releases 只分发相对 1.9.2 原版的差异补丁 zip，不直接分发 APK；完整安装包仅通过网盘分发）。
 
 ### GitHub Releases 补丁包规则
 
-- Release 标签格式保留构建编号：`1.28.0-beta.5(159)`（版本号 + `(构建号)`）。
-- Release 资产是补丁 zip（`MGCModpack1.28.0-beta.5.zip`），内容 = 新 APK 相对 **1.9.2 原版 APK** 的全部差异文件（Manifest / assets / arm64 原生库 / 图标等），不含完整 APK。
-- **同版本可反复替换更新**：`1.28.0-beta.5` 期间可以多次替换同名 zip 资产；升到 `1.28.0-beta.6(…)` 时再新建下一个 Release。
-- 补丁源文件直接放在仓库 `release-patch/<版本(构建号)>/` 目录（例如 [`release-patch/1.28.0-beta.5(159)/`](release-patch/1.28.0-beta.5(159)/)），改完该目录里的文件重新打包 zip 并替换 Release 资产即可。工具箱「安装」页也会自动读取最新 Release 并下载补丁 zip。
+- Release 标签格式保留构建编号：`1.28.0-beta.6(160)`（版本号 + `(构建号)`）。
+- Release 资产是补丁 zip（`MGCModpack1.28.0-beta.6.zip`），内容 = 新 APK 相对 **1.9.2 原版 APK** 的全部差异文件（Manifest / assets / arm64 原生库 / 图标等），不含完整 APK。
+- **同版本可反复替换更新**：`1.28.0-beta.6` 期间可以多次替换同名 zip 资产；升到 `1.28.0-beta.7(…)` 时再新建下一个 Release。
+- 补丁源文件直接放在仓库 `release-patch/<版本(构建号)>/` 目录（例如 [`release-patch/1.28.0-beta.6(160)/`](release-patch/1.28.0-beta.6(160)/)），改完该目录里的文件重新打包 zip 并替换 Release 资产即可。工具箱「安装」页也会自动读取最新 Release 并下载补丁 zip。
 
 ## 安装包内用到的 DLL
 
@@ -133,7 +133,7 @@
 - **包格式与资源**：[Mappack 详解](docs/09-Mappack详解.md) · [Modpack 详解](docs/10-Modpack详解.md) · [AB 资源包](docs/05-AB资源包.md)
 - **API 参考**：[MGCModpack API](docs/02-MGCModpack-API.md) · [游戏 API](docs/03-Assembly-CSharp-API.md) · [发布机制简介](docs/06-发布机制简介.md)
 
-文档内容已按当前源码（`1.28.0-beta.5`，2026-12）核对：含快捷键长按/视觉状态/基准分辨率布局、资源页搜索与分类过滤、社区 mod 自动更新、Modpack 持久化加密缓存与 `.stamp` 资源缓存等实现。
+文档内容已按当前源码（`1.28.0-beta.6`，2026-12）核对：含快捷键长按/视觉状态/基准分辨率布局、资源页搜索与分类过滤、社区 mod 自动更新、Modpack 持久化加密缓存与 `.stamp` 资源缓存等实现。
 
 ## 用到的开源项目
 

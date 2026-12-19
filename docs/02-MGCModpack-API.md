@@ -1,5 +1,9 @@
 # 02 · MGCModpack.dll API 参考
 
+
+
+> 界面语言包（`.language`）与 mod 自定义语言包接口见 [12-语言包](12-语言包.md)。
+
 > 框架层完整 API。本文的类型/签名由 Mono.Cecil 从实际 `MGCModpack.dll` 反射导出，覆盖全部公开类型（随版本增删，以当前 DLL 为准）。
 > 命名空间前缀统一为 `MGC.`。**mod 只需要引用这一个框架 DLL**（+ Unity 官方程序集 + `Assembly-CSharp.dll`）。
 
