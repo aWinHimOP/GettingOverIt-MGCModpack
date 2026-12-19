@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 836,
-  "generatedAt": "2026-12-20T02:19:34",
+  "rev": 837,
+  "generatedAt": "2026-12-20T02:23:15",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,11 +31,11 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(167)",
+      "release": "1.28.0-beta.6(168)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(167)",
+        "loader:MGCModpack": "1.28.0-beta.6(168)",
         "mod:GearNTMod": "1.0.3",
-        "mod:MGCModpack": "1.2.23"
+        "mod:MGCModpack": "1.2.24"
       }
     }
   },
@@ -223,6 +223,13 @@
           "sha256": "4530be1a40834490912d6fa7359fe10f3c3ac2060bff31a0913ef1783e41663a",
           "size": 179121,
           "category": "official"
+        },
+        {
+          "version": "1.2.24",
+          "file": "mod/official/versions/1.2.24/MGCModpack.modpack",
+          "sha256": "514ea1f89dd22f2db7a33bbbe469c5a6c5786a6d44c2e86ef0823a0f9ca64a5c",
+          "size": 154180,
+          "category": "official"
         }
       ],
       "author": "Various Mod Developer",
@@ -267,6 +274,12 @@
       "kind": "loader",
       "name": "MGCModpack",
       "versions": [
+        {
+          "version": "1.28.0-beta.6(168)",
+          "file": "releases/1.28.0-beta.6(168)/dll/MGCModpack.dll",
+          "sha256": "ae0cdcbbe12463ed5d729422b7b19a7e2387222f598d84988554c5b5ae8cdf96",
+          "size": 896512
+        },
         {
           "version": "1.28.0-beta.6(167)",
           "file": "releases/1.28.0-beta.6(167)/dll/MGCModpack.dll",
@@ -360,6 +373,96 @@
     }
   ],
   "releases": [
+    {
+      "id": "1.28.0-beta.6(168)",
+      "version": "1.28.0-beta.6",
+      "build": 168,
+      "note": "核心语言包只保留 MGC 自身文案；mod 翻译由 modpack 自带语言包管理；修复语言页/Mod页翻译",
+      "createdAt": "2026-12-20T02:22:56",
+      "totalSize": 4981423,
+      "files": [
+        {
+          "path": "bundles/ui_fpspanel.unity3d",
+          "sha256": "9f7ddf0b3411a33b74e844fa9f0cd6db2a19bd41893ec8b223a0585cecfb77f2",
+          "size": 17595
+        },
+        {
+          "path": "bundles/ui_mainmenu.unity3d",
+          "sha256": "868a9c1f0c6d5844fee8a6633cf72bd67b130e851b93778f6ec33e732b82f039",
+          "size": 1244028
+        },
+        {
+          "path": "bundles/ui_pause.unity3d",
+          "sha256": "a9b8db2e8482e65a090ff60c192c964c12e2b80ff41514cfb1d25aacae8d17a0",
+          "size": 10658
+        },
+        {
+          "path": "bundles/ui_splitstimer.unity3d",
+          "sha256": "99aa2942a1bdece16683a9c9ad3a7afae578e65764a11655e8c3d819cb2f4df8",
+          "size": 7263
+        },
+        {
+          "path": "bundles/ui_uicontrols.unity3d",
+          "sha256": "21504fb640c443cc28c099c4e1c6c3aac5b0f8d9c47ff6953a3ca76b31c2af36",
+          "size": 18966
+        },
+        {
+          "path": "config/announcements.json",
+          "sha256": "d99f9fd2d3310a2a0b4927dcff6e9a9a7c004c20a81fb34cbe5f6bb928d52548",
+          "size": 3283
+        },
+        {
+          "path": "config/config.json",
+          "sha256": "0b6f069854f48c53d7b908313337b3eb740b6392356b4baf0b0923ec28526328",
+          "size": 674
+        },
+        {
+          "path": "config/mainpanel.json",
+          "sha256": "9d0240e0d2a8d507e522641615f16871baca99fe8cd5840b724cf20ba3edb614",
+          "size": 117
+        },
+        {
+          "path": "config/rks.json",
+          "sha256": "b5cbeea25a3930afc252a851c102fe826a1d4aba85b45f94eaf50f4c90f1b44b",
+          "size": 313
+        },
+        {
+          "path": "dll/MGCModpack.dll",
+          "sha256": "ae0cdcbbe12463ed5d729422b7b19a7e2387222f598d84988554c5b5ae8cdf96",
+          "size": 896512
+        },
+        {
+          "path": "language/en-US.language",
+          "sha256": "1e555b3c55a235b190cb440ca07ecfd766f34c60f8f066a778a4fb53b4e467a2",
+          "size": 27857
+        },
+        {
+          "path": "mod/MGCModpack.modpack",
+          "sha256": "514ea1f89dd22f2db7a33bbbe469c5a6c5786a6d44c2e86ef0823a0f9ca64a5c",
+          "size": 154180
+        },
+        {
+          "path": "picture/about-icon.png",
+          "sha256": "a859fbdfaa902626602d75b79daa86cfc3c4b58be9cd31e85dc9ef9c99864bbd",
+          "size": 185413
+        },
+        {
+          "path": "picture/announcement-icon.png",
+          "sha256": "84e306c160ea1833f967b2c01d2a5a81951ab5f9340808bc84d61ece2939cbb5",
+          "size": 483
+        },
+        {
+          "path": "picture/panel-placeholder.png",
+          "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c",
+          "size": 2411285
+        },
+        {
+          "path": "release.lock.json",
+          "sha256": "83fdb29b6c0c62fa2c78f2dd8453542e865fafad53a635a50f65a50998b23fc8",
+          "size": 2796
+        }
+      ]
+    },
     {
       "id": "1.28.0-beta.6(167)",
       "version": "1.28.0-beta.6",
