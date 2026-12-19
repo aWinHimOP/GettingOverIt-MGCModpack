@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 829,
-  "generatedAt": "2026-12-20T01:29:51",
+  "rev": 830,
+  "generatedAt": "2026-12-20T01:36:24",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,11 +31,11 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(165)",
+      "release": "1.28.0-beta.6(166)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(165)",
+        "loader:MGCModpack": "1.28.0-beta.6(166)",
         "mod:GearNTMod": "1.0.2",
-        "mod:MGCModpack": "1.2.22"
+        "mod:MGCModpack": "1.2.23"
       }
     }
   },
@@ -209,6 +209,13 @@
           "sha256": "d5f0e881adc6843d0dfe3a599e97342a5975d9d50a48da64980feb229e1def76",
           "size": 179452,
           "category": "official"
+        },
+        {
+          "version": "1.2.23",
+          "file": "mod/official/versions/1.2.23/MGCModpack.modpack",
+          "sha256": "4530be1a40834490912d6fa7359fe10f3c3ac2060bff31a0913ef1783e41663a",
+          "size": 179121,
+          "category": "official"
         }
       ],
       "author": "Various Mod Developer",
@@ -254,10 +261,10 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.6(165)",
-          "file": "releases/1.28.0-beta.6(165)/dll/MGCModpack.dll",
-          "sha256": "3c7b71c4bc635c664f57657d10f1b8a54be79d3a1f6d39b091fefd6ccaa0bf75",
-          "size": 895488
+          "version": "1.28.0-beta.6(166)",
+          "file": "releases/1.28.0-beta.6(166)/dll/MGCModpack.dll",
+          "sha256": "0d279c20d70591a63c5bc5202d87115885994dab0b02752630a8fad6cca3e39f",
+          "size": 896000
         },
         {
           "version": "1.28.0-beta.6(163)",
@@ -353,12 +360,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.6(165)",
+      "id": "1.28.0-beta.6(166)",
       "version": "1.28.0-beta.6",
-      "build": 165,
-      "note": "语言包自动扫描去重",
-      "createdAt": "2026-12-20T01:24:14",
-      "totalSize": 5010428,
+      "build": 166,
+      "note": "MGCModpack 原生语言=中文：不再内置中文语言包，设置页固定提供中文（原文）",
+      "createdAt": "2026-12-20T01:35:43",
+      "totalSize": 5010136,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -407,23 +414,18 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "3c7b71c4bc635c664f57657d10f1b8a54be79d3a1f6d39b091fefd6ccaa0bf75",
-          "size": 895488
+          "sha256": "0d279c20d70591a63c5bc5202d87115885994dab0b02752630a8fad6cca3e39f",
+          "size": 896000
         },
         {
           "path": "language/en-US.language",
-          "sha256": "50655f7cbbb844d4bca0ccb9b23e32166b2709ba9d850b5069e45825d5eb2121",
-          "size": 32111
-        },
-        {
-          "path": "language/zh-CN.language",
-          "sha256": "87262fa8f637d0ae764502927e42f94c801a8278362a267be1cf4ec248d0bdc1",
-          "size": 337
+          "sha256": "a9ebe7fc76f92acae0ee88305860af6b5272e90bb620ea8bd7f7af21a4164dc8",
+          "size": 32141
         },
         {
           "path": "mod/MGCModpack.modpack",
-          "sha256": "d5f0e881adc6843d0dfe3a599e97342a5975d9d50a48da64980feb229e1def76",
-          "size": 179452
+          "sha256": "4530be1a40834490912d6fa7359fe10f3c3ac2060bff31a0913ef1783e41663a",
+          "size": 179121
         },
         {
           "path": "picture/about-icon.png",
@@ -442,8 +444,8 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "b89a8d0c95e8dcc40a79a905872b0855b0c6979e72c20685a2d479338471d6bf",
-          "size": 2962
+          "sha256": "d1d7484a0d234e745cc3891167b4cf0c623f86461e791b43df1b955ec7c9bdd3",
+          "size": 2796
         }
       ]
     },

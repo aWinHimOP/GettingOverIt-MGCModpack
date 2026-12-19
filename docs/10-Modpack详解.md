@@ -277,11 +277,10 @@ MyMod.modpack
 ├── manifest.json
 ├── libs/MyMod.dll
 └── assets/Language/
-    ├── en-US.language
-    └── zh-CN.language
+    └── en-US.language      # 原生中文 mod 的英文翻译；原生英文 mod 可放 zh-CN.language
 ```
 
-- mod 在 `ModBase` 里 override `NativeLanguage`（默认 `"zh-CN"`，原生英文 mod 写 `"en-US"`）；当前语言 == 原生语言时框架不替换 mod 文字。
+- mod 在 `ModBase` 里 override `NativeLanguage`（默认 `"zh-CN"`，原生英文 mod 写 `"en-US"`）；当前语言 == 原生语言时框架不替换 mod 文字。MGCModpack 自身原生语言同样是中文（`zh-CN`），没有内置中文语言包。
 - `ModBase.Load()` 会自动扫描并注册包内 `assets/Language/`、`assets/language/`、`Language/` 下的 `*.language`，无需额外代码；`Unload()` 自动注销。
 - MGC 设置页里该 mod 的设置区会自动带 `ModTextScope`，UGUI 文字按该 mod 自己的语言层替换；自建 UGUI 面板调用 `AttachLanguageScope(root)`；IMGUI 由 mod 作者调用 `Translate/TranslateFormat/TranslateDynamic`。
 - 当前语言与原生语言不同且 mod 没有对应语言层时，保留 mod 原生文字，不会套用 MGCModpack 自己的词条。
