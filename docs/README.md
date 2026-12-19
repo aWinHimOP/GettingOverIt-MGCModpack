@@ -2,6 +2,8 @@
 
 > 面向给 MGCModpack 写 **mod / 地图包 / 外接工具** 的开发者。
 > 本目录随每次站点发布自动同步到公开仓库，地址：<https://awinhimop.github.io/GettingOverIt-MGCModpack/docs/>
+>
+> 线上文档：<https://awinhimop.github.io/GettingOverIt-MGCModpack/docs/> ｜ 更新日志：<https://awinhimop.github.io/GettingOverIt-MGCModpack/changelog.html> ｜ Releases：<https://github.com/aWinHimOP/GettingOverIt-MGCModpack/releases>
 
 ## 这份文档写什么
 
@@ -19,6 +21,7 @@
 | **AB 资源包**（`bundle/*.unity3d`） | 本仓库 [`bundle/`](../bundle/)，可直接下载解包 | 用框架 UI 预制体、通用控件模板搭自己的界面 |
 | **Mappack**（`*.mappack` / `*.zip`） | 地图分发包，可解包核对 | 做地图、分发关卡、理解缓存与场景加载 |
 | **Modpack**（`*.modpack`） | 社区/站点分发的 mod 整合包，可解包核对 | 做 mod、打整合包、理解启用状态与版本门禁 |
+| **MGCModpack 工具箱** | 安卓端辅助 APK（站点/渠道分发） | 合并 1.9.2 原版 APK + Releases 补丁 zip 并签名；管理地图/Mod；下载云端包 |
 
 > `MGCLoader.dll`（加载器）、`AetherLib.dll` 不在本文范围——前者是冻结层，mod 不应引用。
 
@@ -44,12 +47,13 @@
 
 8. [Mod 开发契约](04-Mod开发契约.md) — 生命周期、显隐铁律、快捷键、配置、UI、常见坑
 9. [方法功能详解](08-方法功能详解.md) — **逐个方法**用自然语言讲"做什么、和谁关联"，含关联速查图
-10. [语言包与本地化](12-语言包.md) — `.language` 格式、内置/热更目录、语言设置、mod 注册自己的语言包
+10. [语言包与本地化](12-语言包.md) — `.language` 格式、内置/热更目录、语言设置、外部 mod/modpack 制作并注册专属语言包
+11. [MGCModpack 工具箱](13-MGCModpack工具箱.md) — 手机端工具箱：补丁 zip 合成签名、地图/Mod 管理、云端下载、设置与权限
 
-**内部机制（仅简述）**
+**发布与内部说明**
 
-11. [发布机制简介](06-发布机制简介.md) — 三层架构、版本门禁与 GitHub Releases 补丁包概念，仅此
-12. [内部工具说明](07-内部工具说明.md) — 私有构建/发布/调试工具一句话带过
+12. [发布、版本机制与 Releases 补丁包](06-发布机制简介.md) — 三层更新、版本清单/频道、补丁 zip 结构、安装与更新流程、故障排查
+13. [内部工具说明](07-内部工具说明.md) — 私有构建/发布/调试工具一句话带过
 
 ## 约定
 

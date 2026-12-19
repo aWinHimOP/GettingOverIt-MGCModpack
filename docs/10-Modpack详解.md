@@ -267,3 +267,21 @@ AES-256-CBC 密文（即原始 ZIP 字节）
 9. 不通过白名单的 mod 会否决 `BestTime` 写入；`modpacks.changed` 会重算白名单。
 10. `ModpackUIManager` 的键列表行数不要拿 `childCount` 判空（模板恒占 3 个）；框架内部有专门刷新入口。
 11. 外部可核对：反编译 `MGCModpack.dll` 的 `MGC.ModSystem.ModpackManager` / `ModpackEncryption`；用 ZIP 工具直接打开 `.modpack` 看 `manifest.json` 与 `libs/`、`assets/`。
+
+## 8. 在 Modpack 里带语言包
+
+`.modpack` 可以把自身 UI 的翻译放进 `assets/Language/*.language`（ZIP 根目录含 `manifest.json` + `strings.json`/`strings.txt`，格式见 [12 · 语言包](12-语言包.md)）：
+
+```text
+MyMod.modpack
+├── manifest.json
+├── libs/MyMod.dll
+└── assets/Language/
+    ├── en-US.language
+    └── ja-JP.language
+```
+
+- 框架会把非 DLL 资源解压到 `Mods/Cache/<包名>/`，`ModpackManager.GetCachedAssetPath(SourcePackName, "assets/Language")` 可拿到绝对目录；
+- mod 在 `ModBase.OnLoad()` 中调用 `RegisterLanguagePackFile(path)` 注册（`Unload()` 自动注销），也可直接 `RegisterLanguagePack` / `RegisterLanguagePackFromJson` 在代码里给词条；
+- 用户选中对应语言时，mod 词条叠加在 MGCModpack 基础语言包上，并参与动态替换层；基础包没有的语言 id（如 `ja-JP`）会生成可选语言包出现在设置页「语言」列表；
+- 完整示例代码、owner 规则、占位符/动态文案限制和排查步骤见 [12 · 语言包 §6](12-语言包.md#6-外部-mod--modpack-如何带自己的专属语言包)。
