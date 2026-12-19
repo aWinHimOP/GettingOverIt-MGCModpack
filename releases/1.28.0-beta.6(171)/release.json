@@ -1,0 +1,7 @@
+{
+  "version": "1.28.0-beta.6",
+  "build": 171,
+  "note": "Mod管理列表恢复原逻辑：显示 manifest 配置名称+版本",
+  "createdAt": "2026-12-20T02:46:31",
+  "from": "1.28.0-beta.6(170)"
+}
