@@ -278,10 +278,11 @@ MyMod.modpack
 ├── libs/MyMod.dll
 └── assets/Language/
     ├── en-US.language
-    └── ja-JP.language
+    └── zh-CN.language
 ```
 
-- 框架会把非 DLL 资源解压到 `Mods/Cache/<包名>/`，`ModpackManager.GetCachedAssetPath(SourcePackName, "assets/Language")` 可拿到绝对目录；
-- mod 在 `ModBase.OnLoad()` 中调用 `RegisterLanguagePackFile(path)` 注册（`Unload()` 自动注销），也可直接 `RegisterLanguagePack` / `RegisterLanguagePackFromJson` 在代码里给词条；
-- 用户选中对应语言时，mod 词条叠加在 MGCModpack 基础语言包上，并参与动态替换层；基础包没有的语言 id（如 `ja-JP`）会生成可选语言包出现在设置页「语言」列表；
-- 完整示例代码、owner 规则、占位符/动态文案限制和排查步骤见 [12 · 语言包 §6](12-语言包.md#6-外部-mod--modpack-如何带自己的专属语言包)。
+- mod 在 `ModBase` 里 override `NativeLanguage`（默认 `"zh-CN"`，原生英文 mod 写 `"en-US"`）；当前语言 == 原生语言时框架不替换 mod 文字。
+- `ModBase.Load()` 会自动扫描并注册包内 `assets/Language/`、`assets/language/`、`Language/` 下的 `*.language`，无需额外代码；`Unload()` 自动注销。
+- MGC 设置页里该 mod 的设置区会自动带 `ModTextScope`，UGUI 文字按该 mod 自己的语言层替换；自建 UGUI 面板调用 `AttachLanguageScope(root)`；IMGUI 由 mod 作者调用 `Translate/TranslateFormat/TranslateDynamic`。
+- 当前语言与原生语言不同且 mod 没有对应语言层时，保留 mod 原生文字，不会套用 MGCModpack 自己的词条。
+- 完整说明、示例与排查见 [12 · 语言包 §6](12-语言包.md#6-外部-mod--modpack-如何带自己的专属语言包原生语言机制)。

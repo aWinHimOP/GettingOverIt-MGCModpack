@@ -1,0 +1,7 @@
+{
+  "version": "1.28.0-beta.6",
+  "build": 164,
+  "note": "原生语言机制：ModBase.NativeLanguage、modpack 自带语言包自动扫描注册、按 mod 作用域翻译",
+  "createdAt": "2026-12-20T01:18:55",
+  "from": "1.28.0-beta.6(163)"
+}
