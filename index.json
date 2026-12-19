@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 839,
-  "generatedAt": "2026-12-20T02:35:04",
+  "rev": 840,
+  "generatedAt": "2026-12-20T02:41:46",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,9 +31,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(169)",
+      "release": "1.28.0-beta.6(170)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(169)",
+        "loader:MGCModpack": "1.28.0-beta.6(170)",
         "mod:GearNTMod": "1.0.3",
         "mod:MGCModpack": "1.2.25"
       }
@@ -282,10 +282,10 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.6(169)",
-          "file": "releases/1.28.0-beta.6(169)/dll/MGCModpack.dll",
-          "sha256": "87c4ad9d1d6a66482e6e2788e140f0670743acd535b0a71eb9be3d77c07e3924",
-          "size": 899072
+          "version": "1.28.0-beta.6(170)",
+          "file": "releases/1.28.0-beta.6(170)/dll/MGCModpack.dll",
+          "sha256": "460398d59c0072e302a7bed8928bae326d0a36dcb78466ee2ce18282c1f12c3c",
+          "size": 899584
         },
         {
           "version": "1.28.0-beta.6(167)",
@@ -381,12 +381,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.6(169)",
+      "id": "1.28.0-beta.6(170)",
       "version": "1.28.0-beta.6",
-      "build": 169,
-      "note": "MGC内置语言包仅自身文案；mod语言包随包激活；动态内容不翻译；语言切换性能优化",
-      "createdAt": "2026-12-20T02:32:46",
-      "totalSize": 4984643,
+      "build": 170,
+      "note": "改为代码层本地化：移除运行期全场景Text扫描；内置语言包仅自身文案；动态内容不翻译",
+      "createdAt": "2026-12-20T02:41:10",
+      "totalSize": 4985155,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -435,8 +435,8 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "87c4ad9d1d6a66482e6e2788e140f0670743acd535b0a71eb9be3d77c07e3924",
-          "size": 899072
+          "sha256": "460398d59c0072e302a7bed8928bae326d0a36dcb78466ee2ce18282c1f12c3c",
+          "size": 899584
         },
         {
           "path": "language/en-US.language",
@@ -465,7 +465,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "22075b52ac45b785e6b4cf4511168c8d188b80144228bcf2f5d3c518d03543f5",
+          "sha256": "b10d6c256e81686f8b1a341319337b358c32cc25b3329308966f52a5aa780671",
           "size": 2796
         }
       ]
