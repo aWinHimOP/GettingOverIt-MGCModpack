@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 841,
-  "generatedAt": "2026-12-20T02:46:55",
+  "rev": 842,
+  "generatedAt": "2026-12-20T02:55:09",
   "channels": {
     "stable": {
       "label": "正式",
@@ -9,11 +9,11 @@
       "target": {
         "type": "all"
       },
-      "release": "1.28.0-beta.6(167)",
+      "release": "1.28.0-beta.6(171)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(167)",
+        "loader:MGCModpack": "1.28.0-beta.6(171)",
         "mod:GearNTMod": "1.0.3",
-        "mod:MGCModpack": "1.2.23"
+        "mod:MGCModpack": "1.2.25"
       }
     },
     "test": {
@@ -286,12 +286,6 @@
           "file": "releases/1.28.0-beta.6(171)/dll/MGCModpack.dll",
           "sha256": "2436838aa6fd336ac2419ea96f0f01b87072e50a1f8bb33dc889685f86aa86d0",
           "size": 899584
-        },
-        {
-          "version": "1.28.0-beta.6(167)",
-          "file": "releases/1.28.0-beta.6(167)/dll/MGCModpack.dll",
-          "sha256": "93369c895c6b401e1cdf45aa7048d9538f2742a2125c9c222fadcd66aa734713",
-          "size": 896000
         }
       ]
     }
@@ -467,96 +461,6 @@
           "path": "release.lock.json",
           "sha256": "9ac95a4c6ca5dee6a38988908451c282ad5a5bfe2eec8a03ab1b6cc291432f9e",
           "size": 2796
-        }
-      ]
-    },
-    {
-      "id": "1.28.0-beta.6(167)",
-      "version": "1.28.0-beta.6",
-      "build": 167,
-      "note": "modpack 激活时即读取语言包（mod 未开启也生效）；MGC 自带语言包不覆盖 mod 语言层",
-      "createdAt": "2026-12-20T02:13:19",
-      "totalSize": 5010141,
-      "files": [
-        {
-          "path": "bundles/ui_fpspanel.unity3d",
-          "sha256": "9f7ddf0b3411a33b74e844fa9f0cd6db2a19bd41893ec8b223a0585cecfb77f2",
-          "size": 17595
-        },
-        {
-          "path": "bundles/ui_mainmenu.unity3d",
-          "sha256": "868a9c1f0c6d5844fee8a6633cf72bd67b130e851b93778f6ec33e732b82f039",
-          "size": 1244028
-        },
-        {
-          "path": "bundles/ui_pause.unity3d",
-          "sha256": "a9b8db2e8482e65a090ff60c192c964c12e2b80ff41514cfb1d25aacae8d17a0",
-          "size": 10658
-        },
-        {
-          "path": "bundles/ui_splitstimer.unity3d",
-          "sha256": "99aa2942a1bdece16683a9c9ad3a7afae578e65764a11655e8c3d819cb2f4df8",
-          "size": 7263
-        },
-        {
-          "path": "bundles/ui_uicontrols.unity3d",
-          "sha256": "21504fb640c443cc28c099c4e1c6c3aac5b0f8d9c47ff6953a3ca76b31c2af36",
-          "size": 18966
-        },
-        {
-          "path": "config/announcements.json",
-          "sha256": "d99f9fd2d3310a2a0b4927dcff6e9a9a7c004c20a81fb34cbe5f6bb928d52548",
-          "size": 3283
-        },
-        {
-          "path": "config/config.json",
-          "sha256": "0b6f069854f48c53d7b908313337b3eb740b6392356b4baf0b0923ec28526328",
-          "size": 674
-        },
-        {
-          "path": "config/mainpanel.json",
-          "sha256": "9d0240e0d2a8d507e522641615f16871baca99fe8cd5840b724cf20ba3edb614",
-          "size": 117
-        },
-        {
-          "path": "config/rks.json",
-          "sha256": "b5cbeea25a3930afc252a851c102fe826a1d4aba85b45f94eaf50f4c90f1b44b",
-          "size": 313
-        },
-        {
-          "path": "dll/MGCModpack.dll",
-          "sha256": "93369c895c6b401e1cdf45aa7048d9538f2742a2125c9c222fadcd66aa734713",
-          "size": 896000
-        },
-        {
-          "path": "language/en-US.language",
-          "sha256": "a9ebe7fc76f92acae0ee88305860af6b5272e90bb620ea8bd7f7af21a4164dc8",
-          "size": 32141
-        },
-        {
-          "path": "mod/MGCModpack.modpack",
-          "sha256": "4530be1a40834490912d6fa7359fe10f3c3ac2060bff31a0913ef1783e41663a",
-          "size": 179121
-        },
-        {
-          "path": "picture/about-icon.png",
-          "sha256": "a859fbdfaa902626602d75b79daa86cfc3c4b58be9cd31e85dc9ef9c99864bbd",
-          "size": 185413
-        },
-        {
-          "path": "picture/announcement-icon.png",
-          "sha256": "84e306c160ea1833f967b2c01d2a5a81951ab5f9340808bc84d61ece2939cbb5",
-          "size": 483
-        },
-        {
-          "path": "picture/panel-placeholder.png",
-          "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c",
-          "size": 2411285
-        },
-        {
-          "path": "release.lock.json",
-          "sha256": "514c91e9b4c12cd76b1afeafc050116bce82dbcec37111960a35ed3739501904",
-          "size": 2801
         }
       ]
     }
