@@ -94,7 +94,20 @@ MGCModpack 从 `1.28.0-beta.5(159)` 起，GitHub Releases **只提供补丁 zip*
 
 - **文件**：显示全文件权限状态、数据根、输出目录、工具箱版本与签名标识；提供「申请所有文件访问权限」按钮。
 - **语言 · Language**：三选一（跟随系统 / 简体中文 / English）；默认跟随系统，非中文系统语言显示英文。
+- **更新**（位于「关于」上方）：
+  - 顶部卡片显示 GitHub 仓库 `aWinHimOP/MGCModpack-Toolbox` 的最新 Releases 版本，以及当前版本 / 是否有新版本；
+  - 「自动更新提醒」开关（默认开启，本地持久化）：每次启动后在后台检查一次最新 Release，发现版本号更高时弹出更新弹窗；
+  - 更新弹窗：左侧「更新」、右侧「取消」；点「更新」下载最新 APK 到 `Toolbox/downloads/`，下载完成后**自动拉起系统安装器**；点「取消」关闭弹窗；
+  - 弹窗按钮下方与更新页「手动更新」按钮下方都有灰色小字「重新尝试安装」：若已下载过更新包（例如上次取消了安装或安装权限未给），点它会再次调用安装器，无需重新下载；
+  - 「手动更新」按钮：立即检查最新 Release，有新版本弹更新弹窗，没有则提示已是最新版本。
 - **关于**：版本信息、说明与 GitHub 仓库入口（用浏览器打开仓库地址）。
+
+### 3.5 工具箱自更新
+
+- 最新版本来源：`https://api.github.com/repos/aWinHimOP/MGCModpack-Toolbox/releases/latest`（tag 作为版本号，资产选 `.apk`）。
+- 当前版本取 `PackageManager` 的 `versionName`，与最新 tag 做数字段比较（忽略前导 `v`）；高于当前版本才提示更新。
+- 下载的更新包保存在 `Toolbox/downloads/`，安装时通过 `ApkProvider` 的 `content://` URI 授权给系统安装器（`downloads` 与 `outputs` 都支持）；需要「安装未知应用」权限，未授权时会提示去设置，授权后回到「更新」页点「重新尝试安装」即可。
+- 该功能在工具箱 `1.3` 起提供（`AndroidManifest` versionName `1.3` / versionCode `10`）。
 
 ## 4. 常见问题
 
