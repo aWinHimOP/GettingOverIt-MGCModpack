@@ -1,0 +1,7 @@
+{
+  "version": "1.28.0-beta.6",
+  "build": 167,
+  "note": "modpack 激活时即读取语言包（mod 未开启也生效）；MGC 自带语言包不覆盖 mod 语言层",
+  "createdAt": "2026-12-20T02:13:19",
+  "from": "1.28.0-beta.6(166)"
+}
