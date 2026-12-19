@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 827,
-  "generatedAt": "2026-12-20T01:20:00",
+  "rev": 828,
+  "generatedAt": "2026-12-20T01:24:53",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,9 +31,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(164)",
+      "release": "1.28.0-beta.6(165)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(164)",
+        "loader:MGCModpack": "1.28.0-beta.6(165)",
         "mod:GearNTMod": "1.0.2",
         "mod:MGCModpack": "1.2.22"
       }
@@ -254,9 +254,9 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.6(164)",
-          "file": "releases/1.28.0-beta.6(164)/dll/MGCModpack.dll",
-          "sha256": "bdfccbb148bc9b6ac9b89bb55f0746224b743956234adb6cb32a335b74f81888",
+          "version": "1.28.0-beta.6(165)",
+          "file": "releases/1.28.0-beta.6(165)/dll/MGCModpack.dll",
+          "sha256": "3c7b71c4bc635c664f57657d10f1b8a54be79d3a1f6d39b091fefd6ccaa0bf75",
           "size": 895488
         },
         {
@@ -353,11 +353,11 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.6(164)",
+      "id": "1.28.0-beta.6(165)",
       "version": "1.28.0-beta.6",
-      "build": 164,
-      "note": "原生语言机制：ModBase.NativeLanguage、modpack 自带语言包自动扫描注册、按 mod 作用域翻译",
-      "createdAt": "2026-12-20T01:18:55",
+      "build": 165,
+      "note": "语言包自动扫描去重",
+      "createdAt": "2026-12-20T01:24:14",
       "totalSize": 5010428,
       "files": [
         {
@@ -407,7 +407,7 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "bdfccbb148bc9b6ac9b89bb55f0746224b743956234adb6cb32a335b74f81888",
+          "sha256": "3c7b71c4bc635c664f57657d10f1b8a54be79d3a1f6d39b091fefd6ccaa0bf75",
           "size": 895488
         },
         {
@@ -442,7 +442,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "a44738a9050435c818456736f51bb66e5e461aafa224f3be43639c62ed27e26d",
+          "sha256": "b89a8d0c95e8dcc40a79a905872b0855b0c6979e72c20685a2d479338471d6bf",
           "size": 2962
         }
       ]
