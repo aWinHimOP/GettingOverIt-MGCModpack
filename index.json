@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 843,
-  "generatedAt": "2026-12-20T03:18:24",
+  "rev": 844,
+  "generatedAt": "2026-12-20T03:21:16",
   "channels": {
     "stable": {
       "label": "正式",
@@ -9,9 +9,9 @@
       "target": {
         "type": "all"
       },
-      "release": "1.28.0-beta.6(171)",
+      "release": "1.28.0-beta.6(172)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(171)",
+        "loader:MGCModpack": "1.28.0-beta.6(172)",
         "mod:GearNTMod": "1.0.3",
         "mod:MGCModpack": "1.2.25"
       }
@@ -286,12 +286,6 @@
           "file": "releases/1.28.0-beta.6(172)/dll/MGCModpack.dll",
           "sha256": "be2cb18256dfe539eeb930884f53eea3f5f8aec96c7899f26b023eb4471968ce",
           "size": 900608
-        },
-        {
-          "version": "1.28.0-beta.6(171)",
-          "file": "releases/1.28.0-beta.6(171)/dll/MGCModpack.dll",
-          "sha256": "2436838aa6fd336ac2419ea96f0f01b87072e50a1f8bb33dc889685f86aa86d0",
-          "size": 899584
         }
       ]
     }
@@ -466,96 +460,6 @@
         {
           "path": "release.lock.json",
           "sha256": "76740d7a9195be92b9ad928b178255706424450c8979fe784e39f5b2d793779d",
-          "size": 2796
-        }
-      ]
-    },
-    {
-      "id": "1.28.0-beta.6(171)",
-      "version": "1.28.0-beta.6",
-      "build": 171,
-      "note": "Mod管理列表恢复原逻辑：显示 manifest 配置名称+版本",
-      "createdAt": "2026-12-20T02:46:31",
-      "totalSize": 4985155,
-      "files": [
-        {
-          "path": "bundles/ui_fpspanel.unity3d",
-          "sha256": "9f7ddf0b3411a33b74e844fa9f0cd6db2a19bd41893ec8b223a0585cecfb77f2",
-          "size": 17595
-        },
-        {
-          "path": "bundles/ui_mainmenu.unity3d",
-          "sha256": "868a9c1f0c6d5844fee8a6633cf72bd67b130e851b93778f6ec33e732b82f039",
-          "size": 1244028
-        },
-        {
-          "path": "bundles/ui_pause.unity3d",
-          "sha256": "a9b8db2e8482e65a090ff60c192c964c12e2b80ff41514cfb1d25aacae8d17a0",
-          "size": 10658
-        },
-        {
-          "path": "bundles/ui_splitstimer.unity3d",
-          "sha256": "99aa2942a1bdece16683a9c9ad3a7afae578e65764a11655e8c3d819cb2f4df8",
-          "size": 7263
-        },
-        {
-          "path": "bundles/ui_uicontrols.unity3d",
-          "sha256": "21504fb640c443cc28c099c4e1c6c3aac5b0f8d9c47ff6953a3ca76b31c2af36",
-          "size": 18966
-        },
-        {
-          "path": "config/announcements.json",
-          "sha256": "d99f9fd2d3310a2a0b4927dcff6e9a9a7c004c20a81fb34cbe5f6bb928d52548",
-          "size": 3283
-        },
-        {
-          "path": "config/config.json",
-          "sha256": "71848381e33acfb6cd6a8a3b2859950ea3982dfa3b179241484078c0e44ea762",
-          "size": 674
-        },
-        {
-          "path": "config/mainpanel.json",
-          "sha256": "9d0240e0d2a8d507e522641615f16871baca99fe8cd5840b724cf20ba3edb614",
-          "size": 117
-        },
-        {
-          "path": "config/rks.json",
-          "sha256": "b5cbeea25a3930afc252a851c102fe826a1d4aba85b45f94eaf50f4c90f1b44b",
-          "size": 313
-        },
-        {
-          "path": "dll/MGCModpack.dll",
-          "sha256": "2436838aa6fd336ac2419ea96f0f01b87072e50a1f8bb33dc889685f86aa86d0",
-          "size": 899584
-        },
-        {
-          "path": "language/en-US.language",
-          "sha256": "3ebea294b596462829d38f4c6ad4de8546715bc8eaf4bfc22424ca15bd661567",
-          "size": 25940
-        },
-        {
-          "path": "mod/MGCModpack.modpack",
-          "sha256": "5b4756944f904e57c984966abbf81ba6ecf734f7ca979102f6e8d3409a097c4d",
-          "size": 156757
-        },
-        {
-          "path": "picture/about-icon.png",
-          "sha256": "a859fbdfaa902626602d75b79daa86cfc3c4b58be9cd31e85dc9ef9c99864bbd",
-          "size": 185413
-        },
-        {
-          "path": "picture/announcement-icon.png",
-          "sha256": "84e306c160ea1833f967b2c01d2a5a81951ab5f9340808bc84d61ece2939cbb5",
-          "size": 483
-        },
-        {
-          "path": "picture/panel-placeholder.png",
-          "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c",
-          "size": 2411285
-        },
-        {
-          "path": "release.lock.json",
-          "sha256": "9ac95a4c6ca5dee6a38988908451c282ad5a5bfe2eec8a03ab1b6cc291432f9e",
           "size": 2796
         }
       ]
