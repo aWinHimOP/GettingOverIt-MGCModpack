@@ -8,9 +8,9 @@
 
 热更新 · Mod 系统 · 地图包 · 内置资源下载
 
-[**🌐 官网 / 下载页**](https://awinhimop.github.io/GettingOverIt-MGCModpack/) · Bilibili **@aWinHimOP** · QQ 群 **549361403**
+[**🌐 官网 / 下载页**](https://awinhimop.github.io/GettingOverIt-MGCModpack/) · [**📦 GitHub Releases（补丁包）**](https://github.com/aWinHimOP/GettingOverIt-MGCModpack/releases) · Bilibili **@aWinHimOP** · QQ 群 **549361403**
 
-</div>
+</div></div>
 
 ---
 
@@ -24,11 +24,13 @@
 这个仓库只做一件事：**当更新服务器 + 项目主页**。
 客户端启动时来这里拉版本清单、配置和更新文件；官网也放在这里。
 
-> ### ⚠ 本仓库不提供安装包
+> ### ⚠ 本仓库不提供完整安装包
 >
-> **GitHub 仓库和 GitHub Pages 上都不放 APK，也不放游戏本体。**
-> 下载请走官网的[下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/download.html)（网盘渠道）。
-> 这里只存放版本清单、配置和热更新用的文件，**不构成对游戏或成品的再分发**。
+> **GitHub 仓库和 GitHub Pages 上都不放完整 APK，也不放游戏本体。**
+> 需要安装请走两条路：
+> 1. **GitHub Releases** 下载最新补丁 zip（相对 1.9.2 原版的差异文件），用 **MGCModpack 工具箱**选择「1.9.2 原版 APK + 补丁 zip」在本地合成签名；
+> 2. 官网的[下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/download.html)（网盘渠道）获取完整安装包。
+> 仓库只存放版本清单、热更新文件、补丁源文件（`release-patch/`）与补丁 zip，**不构成对游戏或成品的再分发**。
 
 ## 功能
 
@@ -47,13 +49,21 @@
 
 ## 安装
 
-1. 从 [下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/) 拿安装包
-2. 首次启动自动同步最新版本（需要联网；断网可在加载页点「离线模式」）
-3. 进游戏，左上角暂停键 → 左侧菜单就是各个页面
-4. 「社区 / 资源」页可搜索、按来源筛选并下载 Mod / 地图包；下载完成后在「Mod(模组)」「Map(地图)」里启用
-5. 需要快捷键时，到 设置 → 快捷键 打开「显示快捷键」，可拖动按键位置、改编号/图标/透明度
+1. 从 [GitHub Releases](https://github.com/aWinHimOP/GettingOverIt-MGCModpack/releases) 下载最新补丁 zip（如 `MGCModpack1.28.0-beta.5.zip`），或在 [下载页](https://awinhimop.github.io/GettingOverIt-MGCModpack/) 走网盘获取完整安装包
+2. **用补丁 zip 安装**：打开 **MGCModpack 工具箱** →「安装」页顶部会显示仓库最新 Releases 版本，点击「下载最新补丁 zip」；再选择 **1.9.2 原版 APK** 作为原版包（补丁 zip 会自动选中，也可手动选），点击「开始合成并签名」生成可安装 APK（每次输出新文件，不覆盖原包）
+3. 首次启动自动同步最新版本（需要联网；断网可在加载页点「离线模式」）
+4. 进游戏，左上角暂停键 → 左侧菜单就是各个页面
+5. 「社区 / 资源」页可搜索、按来源筛选并下载 Mod / 地图包；下载完成后在「Mod(模组)」「Map(地图)」里启用
+6. 需要快捷键时，到 设置 → 快捷键 打开「显示快捷键」，可拖动按键位置、改编号/图标/透明度
 
-> 只支持 **安卓**，游戏版本 **1.9.2**。当前站点版本：`1.28.0-beta.5`（核心 DLL 热更；安装包仅通过网盘分发）。
+> 只支持 **安卓**，游戏版本 **1.9.2**。当前站点版本：`1.28.0-beta.5(159)`（核心 DLL 热更；GitHub Releases 只分发相对 1.9.2 原版的差异补丁 zip，不直接分发 APK；完整安装包仅通过网盘分发）。
+
+### GitHub Releases 补丁包规则
+
+- Release 标签格式保留构建编号：`1.28.0-beta.5(159)`（版本号 + `(构建号)`）。
+- Release 资产是补丁 zip（`MGCModpack1.28.0-beta.5.zip`），内容 = 新 APK 相对 **1.9.2 原版 APK** 的全部差异文件（Manifest / assets / arm64 原生库 / 图标等），不含完整 APK。
+- **同版本可反复替换更新**：`1.28.0-beta.5` 期间可以多次替换同名 zip 资产；升到 `1.28.0-beta.6(…)` 时再新建下一个 Release。
+- 补丁源文件直接放在仓库 `release-patch/<版本(构建号)>/` 目录（例如 [`release-patch/1.28.0-beta.5(159)/`](release-patch/1.28.0-beta.5(159)/)），改完该目录里的文件重新打包 zip 并替换 Release 资产即可。工具箱「安装」页也会自动读取最新 Release 并下载补丁 zip。
 
 ## 安装包内用到的 DLL
 
@@ -107,6 +117,7 @@
 | `community/index.json` | 社区 mod 清单（启动自动更新与资源页读取） |
 | `config/` `announcements.json` | 运营配置（`config.json` / `rks.json` 白名单）、公告 |
 | `netdisk.json` | 网盘备用渠道（**官网的下载列表也读这个**） |
+| `release-patch/` | 各版本补丁源文件目录（`release-patch/<版本(构建号)>/`，与 1.9.2 原版的差异文件；GitHub Releases 补丁 zip 由此打包） |
 | `channels.json` | 正式 / 测试双频道配置与 pin |
 | `server.json` | 更新服务器地址 |
 | [`docs/`](docs/README.md) | **开发者文档**：MGCModpack.dll / Assembly-CSharp.dll API 参考、功能全景、Mod 开发契约、Mappack / Modpack / AB 资源包详解 |
@@ -156,8 +167,9 @@
 
 3. **必须拥有正版。** 本项目只对已合法购买并安装的游戏生效，不得用于获取或运行盗版。
 
-4. **本仓库不托管安装包。** GitHub 仓库与 GitHub Pages 上**不放 APK、不放游戏本体、不放成品安装包**，
-   只存放版本清单、配置与热更新文件。所有安装包仅通过网盘等第三方渠道分发，与 GitHub 无关。
+4. **本仓库不托管完整安装包。** GitHub 仓库与 GitHub Pages 上**不放完整 APK、不放游戏本体、不放成品安装包**；
+   GitHub Releases 仅提供相对官方 1.9.2 原版的差异补丁 zip（需玩家自备正版 1.9.2 原版 APK，由工具箱在本地合成签名），
+   完整安装包仅通过网盘等第三方渠道分发，与 GitHub 无关。
 
 5. **禁止商业用途。** 不得售卖、付费分发、捆绑推广或以任何形式从中获利。
 
