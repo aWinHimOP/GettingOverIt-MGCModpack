@@ -1,7 +1,7 @@
 {
   "version": "1.28.0-beta.6",
-  "build": 168,
-  "createdAt": "2026-12-20 02:22:57",
+  "build": 169,
+  "createdAt": "2026-12-20 02:32:46",
   "generatedBy": "mgcpush (lock v1)",
   "components": {
     "loader": "1.28.0-beta.6",
@@ -43,7 +43,7 @@
     {
       "path": "config/config.json",
       "size": 674,
-      "sha256": "0b6f069854f48c53d7b908313337b3eb740b6392356b4baf0b0923ec28526328"
+      "sha256": "71848381e33acfb6cd6a8a3b2859950ea3982dfa3b179241484078c0e44ea762"
     },
     {
       "path": "config/mainpanel.json",
@@ -57,18 +57,18 @@
     },
     {
       "path": "dll/MGCModpack.dll",
-      "size": 896512,
-      "sha256": "ae0cdcbbe12463ed5d729422b7b19a7e2387222f598d84988554c5b5ae8cdf96"
+      "size": 899072,
+      "sha256": "87c4ad9d1d6a66482e6e2788e140f0670743acd535b0a71eb9be3d77c07e3924"
     },
     {
       "path": "language/en-US.language",
-      "size": 27857,
-      "sha256": "1e555b3c55a235b190cb440ca07ecfd766f34c60f8f066a778a4fb53b4e467a2"
+      "size": 25940,
+      "sha256": "3ebea294b596462829d38f4c6ad4de8546715bc8eaf4bfc22424ca15bd661567"
     },
     {
       "path": "mod/MGCModpack.modpack",
-      "size": 154180,
-      "sha256": "514ea1f89dd22f2db7a33bbbe469c5a6c5786a6d44c2e86ef0823a0f9ca64a5c"
+      "size": 156757,
+      "sha256": "5b4756944f904e57c984966abbf81ba6ecf734f7ca979102f6e8d3409a097c4d"
     },
     {
       "path": "picture/about-icon.png",
@@ -86,5 +86,5 @@
       "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c"
     }
   ],
-  "digest": "7cf7d4b6bdf0d2e51e11f2711ac2478ad4bc90085335566009768a4032aac92c"
+  "digest": "b56e5219cb2ac573791d69ea949fbddee54dbbb2633d1873b15cbc0a6dfd265b"
 }
