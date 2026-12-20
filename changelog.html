@@ -28,6 +28,7 @@
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-175">1.28.0-beta.6(175)<span>正式频道 · 2026-12-20 · 修复游戏设置「游戏语言 / 输入加速度」行标题未翻译</span></a>
     <a href="#v1280-beta6-174">1.28.0-beta.6(174)<span>正式频道 · 2026-12-20 · 游戏设置原版 UI 文字补全（输入加速度档位/游戏语言选项/行标题）</span></a>
     <a href="#v1280-beta6-173">1.28.0-beta.6(173)<span>正式频道 · 2026-12-20 · 补齐核心与官方整合包英文翻译遗漏（排行榜/游戏设置/动态文案/各 mod HUD）</span></a>
     <a href="#v1280-beta6-160">1.28.0-beta.6(163)<span>正式频道 · 2026-12-19 · 语言包接口与英文翻译；地图加载遮罩/分段表隐藏；变速齿轮修复；社区页去网盘</span></a>
@@ -76,6 +77,15 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-175"><div class="wrap">
+    <h2>1.28.0-beta.6(175) <span class="badge">正式频道 · 2026-12-20</span></h2>
+    <p class="lead">修复游戏设置「游戏语言 / 输入加速度」行标题仍显示中文的问题。</p>
+    <ul>
+      <li>根因：<code>LocalizeRow</code> 使用 <code>FirstTextIn</code> 取行内第一个 Text 时，对这两个折叠行误命中了展开按钮里的文字，行标题本身没有被写入译文；</li>
+      <li>改为优先定位 <code>LabelContent/Text</code> 再退回兜底查找，折叠菜单内的加速档位与语言选项继续分别绑定；</li>
+      <li>英文界面下「Game Language」「Input acceleration」及所有折叠选项均正确翻译，切换语言同步刷新。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-174"><div class="wrap">
     <h2>1.28.0-beta.6(174) <span class="badge">正式频道 · 2026-12-20</span></h2>
     <p class="lead">补全游戏设置里未经代码修改的原版 UI 文字翻译。</p>
