@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 861,
-  "generatedAt": "2026-12-20T23:23:42",
+  "rev": 862,
+  "generatedAt": "2026-12-20T23:31:14",
   "channels": {
     "stable": {
       "label": "正式",
@@ -9,11 +9,11 @@
       "target": {
         "type": "all"
       },
-      "release": "1.28.0-beta.6(178)",
+      "release": "1.28.0-beta.6(179)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(178)",
-        "mod:GearNTMod": "1.0.3",
-        "mod:MGCModpack": "1.2.29"
+        "loader:MGCModpack": "1.28.0-beta.6(179)",
+        "mod:MGCModpack": "1.2.29",
+        "mod:GearNTMod": "1.0.3"
       }
     },
     "test": {
@@ -314,12 +314,6 @@
           "file": "releases/1.28.0-beta.6(179)/dll/MGCModpack.dll",
           "sha256": "c7a3ffa139cf00d56eb4c424a81ff89720b999d2aec1c1ca79a53a53fae34095",
           "size": 935424
-        },
-        {
-          "version": "1.28.0-beta.6(178)",
-          "file": "releases/1.28.0-beta.6(178)/dll/MGCModpack.dll",
-          "sha256": "de36735f22bc36de91793870f09080a05cf2ff7dab49c13991ba1b43599700b7",
-          "size": 905216
         }
       ]
     }
@@ -495,96 +489,6 @@
           "path": "release.lock.json",
           "sha256": "303ee5a56c9590ca3f52190cc8a7c39a56d34a352c2722dec12c570a088f540f",
           "size": 2801
-        }
-      ]
-    },
-    {
-      "id": "1.28.0-beta.6(178)",
-      "version": "1.28.0-beta.6",
-      "build": 178,
-      "note": "核心修复快捷键按钮 SetVisualState 复原时位置被重置；蛛丝发射器 1.0.3 移除默认坐标/视觉态并修复蛛丝关节初始拉力；官方整合包 1.2.29",
-      "createdAt": "2026-12-20T13:11:42",
-      "totalSize": 4999394,
-      "files": [
-        {
-          "path": "bundles/ui_fpspanel.unity3d",
-          "sha256": "9f7ddf0b3411a33b74e844fa9f0cd6db2a19bd41893ec8b223a0585cecfb77f2",
-          "size": 17595
-        },
-        {
-          "path": "bundles/ui_mainmenu.unity3d",
-          "sha256": "868a9c1f0c6d5844fee8a6633cf72bd67b130e851b93778f6ec33e732b82f039",
-          "size": 1244028
-        },
-        {
-          "path": "bundles/ui_pause.unity3d",
-          "sha256": "a9b8db2e8482e65a090ff60c192c964c12e2b80ff41514cfb1d25aacae8d17a0",
-          "size": 10658
-        },
-        {
-          "path": "bundles/ui_splitstimer.unity3d",
-          "sha256": "99aa2942a1bdece16683a9c9ad3a7afae578e65764a11655e8c3d819cb2f4df8",
-          "size": 7263
-        },
-        {
-          "path": "bundles/ui_uicontrols.unity3d",
-          "sha256": "21504fb640c443cc28c099c4e1c6c3aac5b0f8d9c47ff6953a3ca76b31c2af36",
-          "size": 18966
-        },
-        {
-          "path": "config/announcements.json",
-          "sha256": "d99f9fd2d3310a2a0b4927dcff6e9a9a7c004c20a81fb34cbe5f6bb928d52548",
-          "size": 3283
-        },
-        {
-          "path": "config/config.json",
-          "sha256": "71848381e33acfb6cd6a8a3b2859950ea3982dfa3b179241484078c0e44ea762",
-          "size": 674
-        },
-        {
-          "path": "config/mainpanel.json",
-          "sha256": "9d0240e0d2a8d507e522641615f16871baca99fe8cd5840b724cf20ba3edb614",
-          "size": 117
-        },
-        {
-          "path": "config/rks.json",
-          "sha256": "b5cbeea25a3930afc252a851c102fe826a1d4aba85b45f94eaf50f4c90f1b44b",
-          "size": 313
-        },
-        {
-          "path": "dll/MGCModpack.dll",
-          "sha256": "de36735f22bc36de91793870f09080a05cf2ff7dab49c13991ba1b43599700b7",
-          "size": 905216
-        },
-        {
-          "path": "language/en-US.language",
-          "sha256": "b85aed7cea515a53d174721a7bf17094e942cc579d52e98b8f887299a688f1a8",
-          "size": 26445
-        },
-        {
-          "path": "mod/MGCModpack.modpack",
-          "sha256": "f948a07e6d7bf39164bbc956eaf010005c854fd5f6bd307381d665c5a84cbc8e",
-          "size": 164859
-        },
-        {
-          "path": "picture/about-icon.png",
-          "sha256": "a859fbdfaa902626602d75b79daa86cfc3c4b58be9cd31e85dc9ef9c99864bbd",
-          "size": 185413
-        },
-        {
-          "path": "picture/announcement-icon.png",
-          "sha256": "84e306c160ea1833f967b2c01d2a5a81951ab5f9340808bc84d61ece2939cbb5",
-          "size": 483
-        },
-        {
-          "path": "picture/panel-placeholder.png",
-          "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c",
-          "size": 2411285
-        },
-        {
-          "path": "release.lock.json",
-          "sha256": "a0f785a1de66f0344440c0d30826dd29b23ef46c2d08da3bf64557b259f17675",
-          "size": 2796
         }
       ]
     }
