@@ -23,11 +23,12 @@
 
 <header class="hero"><div class="wrap">
   <h1>更新<em>日志</em></h1>
-  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.2(102)。</p>
+  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(179)。</p>
 </div></header>
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-179">1.28.0-beta.6(179)<span>正式频道 · 2026-12-20 · 主菜单点击右上角头像生成 B50 等效 RKS 表长图（5 排 × 10 张卡片 + 均值图表）</span></a>
     <a href="#v1280-beta6-178">1.28.0-beta.6(178)<span>正式频道 · 2026-12-20 · 修复快捷键按钮按第二下跳到左边；蛛丝发射器 1.0.3 移除默认坐标/视觉态</span></a>
     <a href="#v1280-beta6-177">1.28.0-beta.6(177)<span>正式频道 · 2026-12-20 · 蛛丝发射器修复：可抓 Tree 层；拉远视野同步调整背景相机</span></a>
     <a href="#v1280-beta6-176">1.28.0-beta.6(176)<span>正式频道 · 2026-12-20 · 官方整合包 1.2.27：移植 WebSling 蛛丝发射器，新增快捷键动作「发射蛛丝」</span></a>
@@ -80,6 +81,18 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-179"><div class="wrap">
+    <h2>1.28.0-beta.6(179) <span class="badge">正式频道 · 2026-12-20</span></h2>
+    <p class="lead">主菜单点击右上角头像，生成一张 B50 等效 RKS 表长图并保存到公共目录。</p>
+    <ul>
+      <li><b>入口</b>：MGCModpack 主菜单显示时，点击右上角圆形头像触发；生成期间全屏进度浮层，完成后显示保存路径、尺寸和大小，点击任意处或 12 秒自动关闭；</li>
+      <li><b>版式</b>：横向画板 4770 × 3102；5 排 × 每排 10 张卡片（第 1 排 B1–B10，第 2 排 B11–B20……第 5 排 B41–B50）；顶部圆形头像、昵称、完整精度 rks（前 3 位小数标亮绿色表示游戏内 0.000 精度）；</li>
+      <li><b>卡片</b>：每张卡片显示 B 几、通关时间、时间戳、10 个分段（新手树/新手村/工地/家具岛/橘子山/铁砧跳/木桶跳/雪山/信号塔/太空）的分段用时与累计用时，以及该局贡献 RKS；未入榜槽位显示占位卡；</li>
+      <li><b>图表</b>：底部绘制 B50 均值与每局贡献 RKS 柱状图（含绿色均值虚线），并列出 B1–B50 全部具体贡献值；B50 均值按 Σ(入榜得分) ÷ 50 计算；</li>
+      <li><b>离屏长图</b>：WorldSpace UGUI 画布 + 屏幕外正交相机分片渲染（4770×800），逐行写入流式 PNG 编码器，不依赖 WebView/浏览器引擎，不新增第三方依赖；</li>
+      <li><b>输出</b>：<code>/storage/emulated/0/MGCModpack/MGCModpack/UserInfo_RKS/B50_&lt;yyyyMMdd_HHmmss&gt;.png</code>；核心 DLL sha256 <code>c7a3ffa139cf...</code>；官方整合包与变速齿轮版本保持不变。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-178"><div class="wrap">
     <h2>1.28.0-beta.6(178) <span class="badge">正式频道 · 2026-12-20</span></h2>
     <p class="lead">修复快捷键按钮按第二下跳到左边的问题，蛛丝发射器 1.0.3 同步清理默认坐标与视觉态。</p>
