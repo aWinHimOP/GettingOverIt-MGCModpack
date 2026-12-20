@@ -28,6 +28,7 @@
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-177">1.28.0-beta.6(177)<span>正式频道 · 2026-12-20 · 蛛丝发射器修复：可抓 Tree 层；拉远视野同步调整背景相机</span></a>
     <a href="#v1280-beta6-176">1.28.0-beta.6(176)<span>正式频道 · 2026-12-20 · 官方整合包 1.2.27：移植 WebSling 蛛丝发射器，新增快捷键动作「发射蛛丝」</span></a>
     <a href="#v1280-beta6-175">1.28.0-beta.6(175)<span>正式频道 · 2026-12-20 · 修复游戏设置「游戏语言 / 输入加速度」行标题未翻译</span></a>
     <a href="#v1280-beta6-174">1.28.0-beta.6(174)<span>正式频道 · 2026-12-20 · 游戏设置原版 UI 文字补全（输入加速度档位/游戏语言选项/行标题）</span></a>
@@ -78,6 +79,15 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-177"><div class="wrap">
+    <h2>1.28.0-beta.6(177) <span class="badge">正式频道 · 2026-12-20</span></h2>
+    <p class="lead">修复蛛丝发射器的 Tree 层抓取与拉远视野背景相机问题。</p>
+    <ul>
+      <li><b>Tree 层</b>：射线遮罩改为动态 <code>Terrain | Tree</code>（掩码 66560），树上的碰撞体现在也能被蛛丝抓住；</li>
+      <li><b>拉远视野</b>：参考 TAS 插件，同时调整主相机与背景相机（TreeCam / BackgroundCamera / BGCamera）；背景相机若为透视会切成正交，关闭开关/停用 mod/切场景时恢复原值；</li>
+      <li>缩放在存在 Player 的关卡场景才生效，主菜单不会误改相机；官方整合包 1.2.28。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-176"><div class="wrap">
     <h2>1.28.0-beta.6(176) <span class="badge">正式频道 · 2026-12-20</span></h2>
     <p class="lead">移植 WebSling 蛛丝发射器 mod 到官方整合包 1.2.27，并加入与快捷键系统整合的发射按键。</p>

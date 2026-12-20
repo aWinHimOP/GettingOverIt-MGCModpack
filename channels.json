@@ -6,11 +6,11 @@
       "target": {
         "type": "all"
       },
-      "release": "1.28.0-beta.6(176)",
+      "release": "1.28.0-beta.6(177)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(176)",
+        "loader:MGCModpack": "1.28.0-beta.6(177)",
         "mod:GearNTMod": "1.0.3",
-        "mod:MGCModpack": "1.2.27"
+        "mod:MGCModpack": "1.2.28"
       }
     },
     "test": {
