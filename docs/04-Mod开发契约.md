@@ -232,7 +232,7 @@ protected override void UnregisterEvents()
 
 ### 官方参考
 
-- 官方整合包 `MGCModpack.modpack` 1.2.28 自带 `assets/Language/en-US.language`（526 条），包含全部官方 mod 的名称/简介/设置项/HUD/IMGUI 文案；变速齿轮 `GearNTMod.modpack` 1.0.3 自带 7 条英文词条；
+- 官方整合包 `MGCModpack.modpack` 1.2.29 自带 `assets/Language/en-US.language`（526 条），包含全部官方 mod 的名称/简介/设置项/HUD/IMGUI 文案；变速齿轮 `GearNTMod.modpack` 1.0.3 自带 7 条英文词条；
 - MGCModpack 自身原生语言为中文 `zh-CN`，不内置 `zh-CN.language`；核心内置语言包 `en-US.language` 只包含 MGC 自身文案（1212 条）。
 
 ### 常见语言问题

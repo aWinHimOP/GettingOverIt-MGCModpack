@@ -62,7 +62,7 @@ MGCModpack 从 `1.28.0-beta.5(159)` 起不再直接分发完整 APK，GitHub Rel
 
 ### 3.1 主页
 
-- **MGCModpack 最新版本**：从发布站点 `index.json` 读取正式频道版本（当前为 `1.28.0-beta.6(177)` 这一类构建号），标注「来自 GitHub Pages 发布站点」；点击卡片可刷新；
+- **MGCModpack 最新版本**：从发布站点 `index.json` 读取正式频道版本（当前为 `1.28.0-beta.6(178)` 这一类构建号），标注「来自 GitHub Pages 发布站点」；点击卡片可刷新；
 - **GitHub Pages 连接**：每 60 秒自动检测一次（也可点击刷新），显示「已连接（绿色）/ 检测中 / 连接失败」、延迟 ms 与检测时间；请求 `index.json?t=时间戳` 绕过缓存；
 - **设备信息**：设备型号、真实屏幕分辨率、刷新率（Hz）、支持指令集 ABI、SoC（API 31+ Build.SOC_*，低版本回退 hardware/board）、Android 版本、内核版本（`os.version`）。
 

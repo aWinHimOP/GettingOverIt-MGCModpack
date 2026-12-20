@@ -28,6 +28,7 @@
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-178">1.28.0-beta.6(178)<span>正式频道 · 2026-12-20 · 修复快捷键按钮按第二下跳到左边；蛛丝发射器 1.0.3 移除默认坐标/视觉态</span></a>
     <a href="#v1280-beta6-177">1.28.0-beta.6(177)<span>正式频道 · 2026-12-20 · 蛛丝发射器修复：可抓 Tree 层；拉远视野同步调整背景相机</span></a>
     <a href="#v1280-beta6-176">1.28.0-beta.6(176)<span>正式频道 · 2026-12-20 · 官方整合包 1.2.27：移植 WebSling 蛛丝发射器，新增快捷键动作「发射蛛丝」</span></a>
     <a href="#v1280-beta6-175">1.28.0-beta.6(175)<span>正式频道 · 2026-12-20 · 修复游戏设置「游戏语言 / 输入加速度」行标题未翻译</span></a>
@@ -79,6 +80,16 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-178"><div class="wrap">
+    <h2>1.28.0-beta.6(178) <span class="badge">正式频道 · 2026-12-20</span></h2>
+    <p class="lead">修复快捷键按钮按第二下跳到左边的问题，蛛丝发射器 1.0.3 同步清理默认坐标与视觉态。</p>
+    <ul>
+      <li><b>根因</b>：核心 <code>ShortcutButtonView.Apply</code> 在复原外观时把按钮位置重置成基准坐标（<code>item.X/item.Y</code>），而正常浮层随后使用的是 <code>DisplayPosition</code>；WebSling 每次发射/收回调用 <code>SetVisualState</code> 就触发按钮跳位，暂停/菜单重建浮层后才恢复；</li>
+      <li><b>核心修复</b>：<code>Apply</code> 不再写基准坐标位置，由调用方统一设置当前屏幕显示位置；核心 DLL sha256 <code>de36735f22bc...</code>；</li>
+      <li><b>蛛丝发射器 1.0.3</b>：移除 <code>SetVisualState</code> 调用和代码内写死的默认坐标，改用快捷键系统默认放置；<code>DistanceJoint2D</code> 关闭自动距离并显式设置当前距离，避免发射瞬间被拉向左侧；</li>
+      <li>官方整合包升级到 1.2.29；测试机本地验证通过后发布正式频道。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-177"><div class="wrap">
     <h2>1.28.0-beta.6(177) <span class="badge">正式频道 · 2026-12-20</span></h2>
     <p class="lead">修复蛛丝发射器的 Tree 层抓取与拉远视野背景相机问题。</p>
