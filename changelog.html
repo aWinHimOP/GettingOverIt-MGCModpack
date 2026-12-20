@@ -23,11 +23,12 @@
 
 <header class="hero"><div class="wrap">
   <h1>更新<em>日志</em></h1>
-  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(180)。</p>
+  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(181)。</p>
 </div></header>
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-181">1.28.0-beta.6(181)<span>正式频道 · 2026-12-21 · B50 图表改为各 best 自己的得分 RKS 直接比较（均值虚线仍为等效 RKS）</span></a>
     <a href="#v1280-beta6-180">1.28.0-beta.6(180)<span>正式频道 · 2026-12-21 · RKS v3 时间差值分：B1–B50 严格按通关时间从快到慢排序</span></a>
     <a href="#v1280-beta6-179">1.28.0-beta.6(179)<span>正式频道 · 2026-12-20 · 主菜单点击右上角头像生成 B50 等效 RKS 表长图（5 排 × 10 张卡片 + 均值图表）</span></a>
     <a href="#v1280-beta6-178">1.28.0-beta.6(178)<span>正式频道 · 2026-12-20 · 修复快捷键按钮按第二下跳到左边；蛛丝发射器 1.0.3 移除默认坐标/视觉态</span></a>
@@ -82,6 +83,16 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-181"><div class="wrap">
+    <h2>1.28.0-beta.6(181) <span class="badge">正式频道 · 2026-12-21</span></h2>
+    <p class="lead">B50 表底部图表改为用每个 best 自己的单局得分 RKS 直接比较，绿色虚线仍表示 B50 均值（等效 RKS）。</p>
+    <ul>
+      <li><b>柱状图</b>：每根柱 = 该局自己的得分 RKS（<code>Score</code>，单局上限 16.75），不再用除以 50 后的贡献值；Y 轴刻度 0.00 / 4.00 / 8.00 / 12.00 / 16.00；</li>
+      <li><b>均值线</b>：绿色虚线仍是 <code>B50 均值（等效 RKS）= Σ(入榜 Score) ÷ 50</code>，与 16.75 单局上限同轴对比，直观看出单局得分与 50 槽均值的差距；</li>
+      <li><b>数值列表</b>：图表下方 B1–B50 改为列出各自的单局得分 RKS（4 位小数）；卡片里的「贡献 RKS」仍是 得分 ÷ 50，用于相加得到均值；</li>
+      <li>图表标题与说明同步改为「B50 等效 RKS 与各局得分 RKS」；核心 DLL sha256 <code>5b48bfdc3bd0...</code>；官方整合包与变速齿轮版本不变。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-180"><div class="wrap">
     <h2>1.28.0-beta.6(180) <span class="badge">正式频道 · 2026-12-21</span></h2>
     <p class="lead">修复 B 表里「总用时更快却排在后面」的问题：新增时间差值分，让最终得分随通关时间严格递减，名次仍按得分排序。</p>
