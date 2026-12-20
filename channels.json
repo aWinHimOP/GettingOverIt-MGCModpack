@@ -6,9 +6,9 @@
       "target": {
         "type": "all"
       },
-      "release": "1.28.0-beta.6(173)",
+      "release": "1.28.0-beta.6(174)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(173)",
+        "loader:MGCModpack": "1.28.0-beta.6(174)",
         "mod:GearNTMod": "1.0.3",
         "mod:MGCModpack": "1.2.26"
       }
