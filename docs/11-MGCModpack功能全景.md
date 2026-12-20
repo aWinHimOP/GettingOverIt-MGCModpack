@@ -167,7 +167,7 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 - **适用场景**：玩家在设置 →「语言」切到 English / 中文（原文）；mod 作者给 mod 提供英文/多语言界面。
 - **关键入口/配置**：
   - 配置：`ConfigService` → 分类 `MGCModpack` / owner `MGCSetting` / key `Language`，值 `auto` / `zh-CN` / `en-US` 等；
-  - MGC 原生语言固定 `zh-CN`，不内置 `zh-CN.language`；核心内置 `assets/Language/en-US.language` 只含 MGC 自身文案（当前 1211 条）；
+  - MGC 原生语言固定 `zh-CN`，不内置 `zh-CN.language`；核心内置 `assets/Language/en-US.language` 只含 MGC 自身文案（当前 1212 条）；
   - mod 在 `ModBase.NativeLanguage` 声明原生语言（默认 `zh-CN`），`.modpack` 的 `assets/Language/` 下的 `.language` 在包激活时自动注册（即使 mod 未开启也生效）；
   - 语言包 API：`Localization.T/Format/TranslateDynamic`、`TForMod/FormatForMod/TranslateDynamicForMod`、`TForContext/FormatForContext`、`RegisterModLanguageProfile`、`RegisterModLanguagePack*` / `RegisterModLanguagePackFile/Bytes`。
 - **上下游 / 数据流**：内置语言包（APK `assets/Language` + `index.json`）+ 热更语言包（`HotUpdate/Language` 或 `language`）→ `Localization.Initialize/ReloadPacks` → `SetLanguage` 落盘 → 触发 `OnLanguageChanged` → 设置页重建、静态标题/档位/排行榜/主页统计刷新；mod 语言层按当前语言与 `NativeLanguage` 判定。

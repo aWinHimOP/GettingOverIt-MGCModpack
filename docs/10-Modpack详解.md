@@ -24,7 +24,7 @@ MyMods.modpack
 - `libs/*.dll` 由 `Assembly.Load(byte[])` 载入内存，反射寻找 `ModBase` 子类并注册为 mod。
 - `assets/` 等非 DLL 文件写入缓存目录，供图标、贴图等运行时读取。
 - 明文 ZIP 直接可用；也可以套一层 `MGCE` 加密信封（见 §2.4）；
-- 可选在 `assets/Language/*.language` 放 mod 专属语言包（见 §8），官方整合包当前版本 `1.2.26` 即自带 520 条英文词条。
+- 可选在 `assets/Language/*.language` 放 mod 专属语言包（见 §8），官方整合包当前版本 `1.2.27` 即自带 526 条英文词条。
 
 ### 与 Mappack 的区别
 
