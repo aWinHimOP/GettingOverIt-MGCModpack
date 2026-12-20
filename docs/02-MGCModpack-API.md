@@ -3357,3 +3357,42 @@ TYPES: 170
   METHOD public static byte[] ExtractEntryToMemory(byte[] zipData, string entryName)
 ```
 
+---
+
+## 补充：语言包与原生语言 API（2026-12，`1.28.0-beta.6(175)` 核对）
+
+> 以下成员已在当前 `MGCModpack.dll` 中公开；完整用法、示例与排查见 [12 · 语言包与本地化](12-语言包.md)。
+
+### ModBase（`MGC.ModSystem.ModBase`）
+
+| 成员 | 签名 / 说明 |
+|---|---|
+| `NativeLanguage` | `public virtual string NativeLanguage { get; }` — 默认为 `"zh-CN"`；原生英文 mod override 为 `"en-US"` |
+| `EnsureLanguageRegistered()` | `public void EnsureLanguageRegistered()` — 登记原生语言并自动扫描 `.modpack` 的 `assets/Language/`、`assets/language/`、`Language/` 下 `*.language`；幂等，`.modpack` 激活时由 `ModManager.RegisterMod` 调用 |
+| `ReleaseLanguageRegistration()` | `public void ReleaseLanguageRegistration()` — `.modpack` 停用/移除时注销本 mod 语言层与原生语言登记 |
+| `Translate(string key)` | `protected string` — 按 mod 作用域翻译，等价 `Localization.TForMod(Name, key)` |
+| `TranslateFormat(string key, params object[] args)` | `protected string` — 按 mod 作用域格式化，等价 `Localization.FormatForMod(Name, key, args)` |
+| `TranslateDynamic(string text)` | `protected string` — 按 mod 作用域整串/子串替换，等价 `Localization.TranslateDynamicForMod(Name, text)` |
+| `AttachLanguageScope(GameObject root)` | `protected void` — 给自建 UGUI 根节点挂 `ModTextScope` |
+| `RegisterLanguagePack(string languageId, Dictionary<string,string> strings, string displayName = null)` | `protected bool` |
+| `RegisterLanguagePackFromJson(string languageId, string json, string displayName = null)` | `protected bool` |
+| `RegisterLanguagePackFile(string filePath, string displayName = null)` | `protected bool` |
+
+### Localization（`MGC.Services.Localization`，静态类）
+
+| 成员 | 说明 |
+|---|---|
+| `MgcNativeLanguageId` / `MgcNativeLanguage` | 固定 `"zh-CN"` |
+| `IsMgcNativeLanguageActive` | 当前生效语言是否为 MGC 原生中文 |
+| `EffectiveLanguageId` | 当前生效语言 id（无语言包视为 `zh-CN`） |
+| `T(key)` / `Translate(key)` / `Format(key, args)` / `TranslateDynamic(text)` | MGC 自身文案翻译接口 |
+| `TForContext(Transform context, string key)` / `FormatForContext(...)` | 按 UI 上下文（`ModTextScope`）翻译 |
+| `RegisterModLanguageProfile(string owner, string nativeLanguage)` | 登记 mod 原生语言 |
+| `GetModNativeLanguage(string owner)` / `IsModNativeLanguageActive(string owner)` | 查询 mod 原生语言 / 是否命中原生语言 |
+| `TForMod(string owner, string key)` / `FormatForMod(...)` / `TranslateDynamicForMod(string owner, string text)` | 按 mod 作用域翻译（只查 mod 自己的语言层） |
+| `RegisterModLanguagePack(string owner, string languageId, Dictionary<string,string> strings, string displayName = null, string fallback = null)` | 字典注册语言层 |
+| `RegisterModLanguagePackFromJson(string owner, string languageId, string json, string displayName = null)` | JSON 注册语言层 |
+| `RegisterModLanguagePackFile(string owner, string filePath, string displayName = null)` | `.language` 文件注册 |
+| `RegisterModLanguagePackBytes(string owner, byte[] data, string fileName, string displayName = null)` | `.language` 字节注册 |
+| `UnregisterModLanguagePacks(string owner)` | 注销 owner 的全部语言层 |
+| `LanguageInfo` 字段 | `Id` / `Name` / `NativeName` / `Version` / `Author` / `Fallback` / `Order` / `Source`（`builtin` / `hotupdate` / `mod`） / `FileName` / `Strings` |

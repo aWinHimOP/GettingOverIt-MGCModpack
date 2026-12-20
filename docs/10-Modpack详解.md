@@ -23,7 +23,8 @@ MyMods.modpack
 - `manifest.json` 反序列化为 `ModpackConfig`，`name` 是包的身份（不是文件名）。
 - `libs/*.dll` 由 `Assembly.Load(byte[])` 载入内存，反射寻找 `ModBase` 子类并注册为 mod。
 - `assets/` 等非 DLL 文件写入缓存目录，供图标、贴图等运行时读取。
-- 明文 ZIP 直接可用；也可以套一层 `MGCE` 加密信封（见 §2.4）。
+- 明文 ZIP 直接可用；也可以套一层 `MGCE` 加密信封（见 §2.4）；
+- 可选在 `assets/Language/*.language` 放 mod 专属语言包（见 §8），官方整合包当前版本 `1.2.26` 即自带 520 条英文词条。
 
 ### 与 Mappack 的区别
 
@@ -285,3 +286,89 @@ MyMod.modpack
 - MGC 设置页里该 mod 的设置区会自动带 `ModTextScope`，`UIControls` 创建的文字按该 mod 自己的语言层翻译（代码层，无运行时扫描）；自建 UGUI 用 `AttachLanguageScope(root)` + `UIControls`，IMGUI/直接写 Text 由 mod 作者调用 `Translate/TranslateFormat/TranslateDynamic`。
 - 当前语言与原生语言不同且 mod 没有对应语言层时，保留 mod 原生文字，不会套用 MGCModpack 自己的词条。
 - 完整说明、示例与排查见 [12 · 语言包 §6](12-语言包.md#6-外部-mod--modpack-如何带自己的专属语言包原生语言机制)。
+
+---
+
+## 9. 制作与打包 `.modpack`：完整步骤与自检清单
+
+### 9.1 目录准备
+
+从你编译好的 mod DLL 开始，建立如下临时打包目录（示例名 `package/`）：
+
+```text
+package/
+├── manifest.json
+├── libs/
+│   ├── MyMod.dll
+│   └── （可选的运行时依赖 DLL，不要放框架/Unity 程序集）
+└── assets/
+    ├── shortcuts/（可选：快捷键图标，使用包内相对路径引用）
+    └── Language/
+        └── en-US.language（可选：mod 自带语言包）
+```
+
+`manifest.json` 建议包含：
+
+```json
+{
+  "name": "MyMod",
+  "version": "1.0.0",
+  "author": "YourName",
+  "description": "示例 mod",
+  "entryDll": "MyMod.dll",
+  "encrypted": false,
+  "minModpackVersion": "1.28.0"
+}
+```
+
+- `name` 是包身份（去重、状态键、缓存目录名都按它），不要随语言切换改 `name`；
+- `version` 是版本门禁/自动更新判断依据，每次改动必须递增；
+- 当前运行时实际**不读取** `entryDll` / `encrypted` / `minModpackVersion`，但建议保留以兼容旧包和工具链。
+
+### 9.2 打包命令
+
+PowerShell（注意 `package\*` 保证 manifest 在 zip 根目录，不额外套一层目录）：
+
+```powershell
+$ver = "1.0.0"
+$out = "MyMod-$ver.modpack"
+if (Test-Path $out) { Remove-Item $out }
+Compress-Archive -Path "package\*" -DestinationPath "MyMod.zip" -Force
+Move-Item "MyMod.zip" $out -Force
+```
+
+Python：
+
+```python
+import os, zipfile
+
+with zipfile.ZipFile("MyMod-1.0.0.modpack", "w", zipfile.ZIP_DEFLATED) as z:
+    for root, _, files in os.walk("package"):
+        for f in files:
+            full = os.path.join(root, f)
+            arc = os.path.relpath(full, "package").replace("\\", "/")
+            z.write(full, arc)
+```
+
+### 9.3 打包前自检（逐条）
+
+- [ ] ZIP 根目录有 `manifest.json`，JSON 合法（UTF-8），`name` / `version` 非空；
+- [ ] `libs/` 里只有自己的 DLL 与运行时依赖，没有 `MGCModpack.dll` / `Assembly-CSharp.dll` / `UnityEngine*.dll`；
+- [ ] 所有 `assets/` 路径不含 `..`（会被安全校验拒绝）；图标/语言包用包内相对路径 `assets/...` 引用；
+- [ ] 若带语言包：`assets/Language/en-US.language` 是合法 zip，根目录有 `manifest.json` + `strings.json`，`manifest.id` 与文件名一致；
+- [ ] 修改了语言包/DLL 后版本号已 bump（同版本不会触发自动更新，站点门禁也会拦住旧版本）；
+- [ ] 测试机安装/刷新后，日志确认包被扫描、DLL 加载、`[Language] mod「...」自动注册 ...`；
+- [ ] 在设置 →「语言」切 English / 中文（原文）验证 mod 名称、简介、设置项、HUD/IMGUI；
+- [ ] 若 mod 不支持热重载，修改后重启游戏验证生效。
+
+### 9.4 常见打包错误
+
+| 现象 | 原因 |
+|---|---|
+| 扫描不到包 / `manifest.json` 读取失败 | zip 内多套了一层文件夹，或 manifest 非 UTF-8/JSON 语法错误 |
+| 加载时 `TypeLoadException` / 崩溃 | 打进了框架/Unity DLL，或使用了 C# 8+/.NET 4.x API |
+| Mod 列表出现但设置页空白 | `OnCreateModSettingUI` 抛异常（看日志）或 UI prefab/依赖缺失 |
+| 改完包不生效 | `manifest.version` 未递增被版本门禁拒绝；或自动更新/站点旧包覆盖；缓存未刷新 |
+| 图标 404/不显示 | 图标没打进 `assets/`；路径写成绝对路径或包含 `..`；使用了框架冻结层 `Icons/` |
+| 语言包不生效 | 当前语言等于原生语言；路径不在 `assets/Language/`；zip 根目录缺 manifest；key 与界面原文不一致 |
+

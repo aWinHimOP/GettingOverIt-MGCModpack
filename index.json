@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 853,
-  "generatedAt": "2026-12-20T11:43:58",
+  "rev": 854,
+  "generatedAt": "2026-12-20T12:02:23",
   "channels": {
     "stable": {
       "label": "正式",

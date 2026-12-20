@@ -17,6 +17,7 @@
 - [Hook 与事件](#hook-与事件)
 - [文件存储契约](#文件存储契约)
 - [主题与 UI](#主题与-ui)
+- [语言与本地化契约](#语言与本地化契约)
 - [modpack 与分发](#modpack-与分发)
 - [常见崩溃与规避](#常见崩溃与规避)
 
@@ -207,6 +208,45 @@ protected override void UnregisterEvents()
 
 ---
 
+## 语言与本地化契约
+
+> 完整格式、API 与接入示例见 [12 · 语言包与本地化](12-语言包.md)。这里只列 mod 作者必须遵守的规则。
+
+### 原生语言与语言包
+
+1. **声明原生语言**：`public override string NativeLanguage { get { return "zh-CN"; } }`（默认 `zh-CN`，原生英文 mod 写 `en-US`）。当前 MGC 生效语言 == `NativeLanguage` 时框架不翻译该 mod 的任何文字；原生英文 mod 不需要做英文翻译；
+2. **自带语言包放 `.modpack`**：
+   ```text
+   MyMod.modpack
+   ├── manifest.json
+   ├── libs/MyMod.dll
+   └── assets/Language/
+       └── en-US.language    # 原生中文 mod 的英文翻译；原生英文 mod 可放 zh-CN.language
+   ```
+   `.language` 是 zip，根目录放 `manifest.json` + `strings.json`/`strings.txt`；`.modpack` 激活时 `ModBase.EnsureLanguageRegistered()` 自动扫描 `assets/Language/`、`assets/language/`、`Language/` 并注册为 mod 语言层（即使 mod 未开启也生效），`.modpack` 停用/移除时注销；
+3. **UGUI 自动翻译**：`OnCreateModSettingUI` 的设置区已自动挂 `ModTextScope`；用 `UIControls.Create*` 创建的文字/按钮/开关/折叠项传入的原文会自动按本 mod 语言层翻译。自建面板根节点调用 `AttachLanguageScope(root)`；
+4. **IMGUI / 直接写 Text / 动态拼接**：必须显式调用 `Translate(key)` / `TranslateFormat(key, args)` / `TranslateDynamic(text)`；不要把中文拆开拼接后用 `Translate` 查片段，应把完整模板作为 key 并用 `TranslateFormat`；
+5. **只在 mod 自己的语言层查词**：MGC 基础语言包不会覆盖 mod 翻译，mod 的语言层也不会污染 MGC 界面；原生语言一致时保留原文；
+6. **动态内容不翻译**：公告、关于页描述、社区资源名称/描述、Mod 管理列表等是动态内容，保持原文；mod 的 `Name`/`Description` 通过 mod 语言包里的原文 key 翻译，`Name` 本身不要改；
+7. **`.modpack` 自带语言包也属于包内容**：修改后重新打包并 bump `manifest.version`，在测试机切换 English / 中文（原文）验证。
+
+### 官方参考
+
+- 官方整合包 `MGCModpack.modpack` 1.2.26 自带 `assets/Language/en-US.language`（520 条），包含全部官方 mod 的名称/简介/设置项/HUD/IMGUI 文案；变速齿轮 `GearNTMod.modpack` 1.0.3 自带 7 条英文词条；
+- MGCModpack 自身原生语言为中文 `zh-CN`，不内置 `zh-CN.language`；核心内置语言包 `en-US.language` 只包含 MGC 自身文案（1211 条）。
+
+### 常见语言问题
+
+| 现象 | 原因 / 解决 |
+|---|---|
+| mod 设置页还是中文 | 当前语言是否等于 `NativeLanguage`；`.language` 是否在 zip 根目录；key 是否与界面原文逐字符一致；是否用了 `UIControls` |
+| 自建 UGUI 不翻译 | 根节点调 `AttachLanguageScope(root)`，内部用 `UIControls` 或对 `Text.text` 调 `Translate` |
+| IMGUI/HUD 不翻译 | `OnGUI`/`GUI.Label`/`GUILayout` 不会自动翻译，需改 `Translate`/`TranslateFormat` |
+| 变量没替换/显示一半 | 语言包模板是否包含 `{0}` 等占位符且 key 完整一致；动态拼接改用 `TranslateFormat` |
+| 词条注册日志没出现 | 检查 `.modpack` 是否重新打包并 bump 版本；日志搜索 `[Language] mod「...」自动注册` |
+
+---
+
 ## modpack 与分发
 
 `.modpack` 是 zip，完整结构、目录、状态文件和加载流程见 [10 · Modpack 详解](10-Modpack详解.md)：
@@ -224,6 +264,7 @@ MyMod.modpack
 - 站点社区源 / 网盘源（走 `CommunitySource` / `NetdiskSource`）。
 - QQ 群分发（官方地图包已下架站点）。
 - 加密分发（IL 方法级加密工具见私有仓 `IL加密方案.md`）。
+- 语言包随 `.modpack` 的 `assets/Language/*.language` 一起分发；也可用 `RegisterLanguagePack*` 在代码里注册少量词条。
 
 **版本门禁**：modpack 版本与站点清单版本不符会被拒绝加载；改 mod 侧要同步更新站点上对应的 modpack 与清单版本，否则改动不会生效。概念见 [06](06-发布机制简介.md)。
 
@@ -251,8 +292,21 @@ MyMod.modpack
 
 项目内置 mod（按需读源码，私有仓 `01_源码/Modpack_src/MGC.Modpack/`）：
 
-- `TimerMod.cs` — 动作/快捷键/分段表，最完整
-- `FPSMod.cs` — OnGUI 绘制 + 配置
-- `PerfMod.cs` — 分辨率/性能
-- `SaveLoadMod.cs` — 存档/回档
+- `TimerMod.cs` — 动作/快捷键/分段表 + 计时器配置
+- `FPSMod.cs` — OnGUI / UGUI 帧率面板 + 配置
+- `PerfMod.cs` — 分辨率/性能设置
+- `SaveLoadMod.cs` — 存档/回档 + 快捷键长按/视觉状态
 - `DrawCollisionBoxMod.cs` — 物理/绘制
+- `AIGOIMod.cs` / `AIRLMod.cs` / `RemoteCtrlMod.cs` — 动态 HUD / IMGUI / 网络等较复杂场景与语言包接入参考
+- `assets/Language/en-US.language` — 官方整合包语言包完整示例
+
+### 发布前自检清单（完整版）
+
+- [ ] `Name` 唯一、`ModVersion`/`SupportedModpackVersion`/`Description` 已提供；原生英文 mod 已 override `NativeLanguage = "en-US"`；
+- [ ] 只使用 `.NET 3.5` + C# 7.3 支持的 API；未把框架/Unity 程序集打进包；
+- [ ] `OnLoad` 注册动作/快捷键/事件，`OnUnload`/`UnregisterEvents` 成对清理；`HotReload=true` 时清理彻底；
+- [ ] mod UI 显隐只走 `ModActionGate`，不改 `ModUIRoot`；
+- [ ] 配置通过 `GetConfig/SetConfig` + `CollectConfig` 落盘，大文件用原子写；
+- [ ] 设置页/U I 文案走 `UIControls` 或 `Translate*`，关键动态文案有模板 key；
+- [ ] `.modpack` 含 `manifest.json`、`libs/*.dll`、按需 `assets/`；版本号已递增；无 `..` 路径；
+- [ ] 在测试机切换 English/中文（原文）验证文字、快捷键、日志无异常。

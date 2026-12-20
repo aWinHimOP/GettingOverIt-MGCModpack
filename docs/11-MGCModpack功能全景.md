@@ -46,12 +46,15 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 | UI 与主题 | ThemeManager | 三主题染色与主页统计取色 | 设置页 `Theme` | 各页面、统计文字 |
 | UI 与主题 | UIRegistry / UIInitializer | 面板注册与 UI 子系统初始化 | AB 包 | 主菜单/设置/社区/通关页 |
 | UI 与主题 | RoundedRect / UIGraphic | 圆角形状与颜色适配 | UI 代码 | 所有框架 UI |
+| 本地化 | Localization / ModTextScope | 界面语言切换、`.language` 语言包、mod 原生语言与语言层 | 内置/热更语言包、modpack 语言包 | 所有 UI 文案、mod 设置页、日志 |
 | UI 与主题 | MGCWatermark | 独立溯源水印组件 | mod 主动调用 | 水印文本，不依赖核心 DLL |
 | 社区与成绩 | CommunityManager | 资源页与排行榜页切换、云端清单合并 | 官方/社区/网盘来源 | 资源列表、RankPanel |
 | 社区与成绩 | RankPanelManager | 下载榜单 JSON、解析并原生渲染 | `CGOIRankList/data.json` | 排行榜页 |
 | 社区与成绩 | PlayStatisticsManager | 游玩统计、热力图、追赶榜 | 通关事件、RKS | 主页统计、统计面板 |
 | 社区与成绩 | SegmentTimerManager | 分段计时、PB、非计成绩局 | 游戏计时器、存档 mod | 通关页分段表、成绩判定 |
 | 社区与成绩 | 存档支持 | 抓取/放回物理快照 | 游戏 Saviour | 回档局不计成绩 |
+| 地图加载 | MapLoadScreen | 地图加载遮罩 + 冻结时间 + 渐变撤除 | MapManager 加载流程 | 画面遮罩/提示，不影响 UI |
+| 安装工具 | MGCModpack 工具箱 | 补丁 zip 合成安装包、管理地图/Mod、云端下载、自更新 | GitHub Releases / 站点清单 | 本地 1.9.2 原版 APK + 补丁 → 可安装 APK |
 
 ## 3. 启动、更新与版本
 
@@ -158,6 +161,21 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 - **上下游 / 数据流**：mod 主动调用 → 自建 DDOL Canvas → 水印文本；同 key 重复 `Show` 只改文本，不替换样式。
 - **影响范围**：Canvas sortingOrder 钳到 `short.MaxValue`；每个方法都带 try/catch + 局部变量，避免被 IL 方法级加密空壳化。
 
+### 5.6 Localization（语言包与本地化）
+
+- **用途**：切换 MGCModpack 界面语言；加载 `.language`（zip：`manifest.json` + `strings.json/txt`）；为每个 mod 维护独立的「原生语言 + 语言层」。
+- **适用场景**：玩家在设置 →「语言」切到 English / 中文（原文）；mod 作者给 mod 提供英文/多语言界面。
+- **关键入口/配置**：
+  - 配置：`ConfigService` → 分类 `MGCModpack` / owner `MGCSetting` / key `Language`，值 `auto` / `zh-CN` / `en-US` 等；
+  - MGC 原生语言固定 `zh-CN`，不内置 `zh-CN.language`；核心内置 `assets/Language/en-US.language` 只含 MGC 自身文案（当前 1211 条）；
+  - mod 在 `ModBase.NativeLanguage` 声明原生语言（默认 `zh-CN`），`.modpack` 的 `assets/Language/` 下的 `.language` 在包激活时自动注册（即使 mod 未开启也生效）；
+  - 语言包 API：`Localization.T/Format/TranslateDynamic`、`TForMod/FormatForMod/TranslateDynamicForMod`、`TForContext/FormatForContext`、`RegisterModLanguageProfile`、`RegisterModLanguagePack*` / `RegisterModLanguagePackFile/Bytes`。
+- **上下游 / 数据流**：内置语言包（APK `assets/Language` + `index.json`）+ 热更语言包（`HotUpdate/Language` 或 `language`）→ `Localization.Initialize/ReloadPacks` → `SetLanguage` 落盘 → 触发 `OnLanguageChanged` → 设置页重建、静态标题/档位/排行榜/主页统计刷新；mod 语言层按当前语言与 `NativeLanguage` 判定。
+- **影响范围与铁律**：
+  - 代码层本地化，不做运行时全场景 Text 扫描（无每帧/定时开销）；新写 UI 文案必须走 `UIControls` 或 `Translate*`；
+  - 动态内容（公告正文、关于描述、社区资源名称/描述、Mod 管理列表）不翻译；
+  - 改语言包后不需要重启：设置页「重新扫描语言包（热更新）」即可；详细格式与接入见 [12 · 语言包](12-语言包.md)。
+
 ## 6. Mod 与扩展框架
 
 ### 6.1 ModpackManager / ModManager / ModBase
@@ -210,6 +228,14 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 - **上下游 / 数据流**：地图包缓存 → AB/场景文件 → Additive Scene → 原版物体隐藏 → 分段计时初始化。
 - **影响范围**：原版地图不碰相机；Pogostuck 不开树视角；其余官方图启用树视角。加载早期禁止同步切图，需等主菜单就绪后延迟应用。
 
+### 7.3 MapLoadScreen（地图加载遮罩）
+
+- **用途**：地图加载期间显示黑色遮罩与「正在加载地图… 地图名」提示，并把 `Time.timeScale` 持续压回 0，加载完成后恢复 1 并渐变为透明撤除。
+- **适用场景**：玩家切换到外部/地图包场景时的加载过渡，避免黑屏或误操作。
+- **关键入口**：`MapLoadScreen.Begin(mapName)` / `Tick()` / `Finish()`；由 `MapManager` 在加载开始/每帧/结束时驱动。
+- **上下游 / 数据流**：加载开始 → `Begin` 建遮罩（只遮游戏画面，不遮 UI，提示居中偏下）→ 每帧 `Tick` 持续压 `timeScale=0` 并刷新省略号 → 加载完成 `Finish` 恢复 `timeScale=1` 并淡出。
+- **影响范围**：遮罩只覆盖游戏画面层，不影响 MGC 面板 UI；超时安全兜底会强制恢复 `timeScale`；提示文案走 `Localization.T("正在加载地图…")`。
+
 ## 8. 包与资源
 
 ### 8.1 Mappack（地图包）
@@ -245,7 +271,7 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 
 - **用途**：管理社区页的两个渠道——**资源**与**排行榜**；合并官方包与社区包，提供搜索、分类过滤与下载入口。
 - **适用场景**：玩家搜索资源、按来源筛选、下载 mod/地图包、查看排行榜、从榜单切回资源。
-- **关键入口**：社区页左侧「资源 / 排行榜」渠道栏；资源页顶部有**搜索框 + 分类按钮（全部 / 官方 / 社区 / 网盘）**，搜索词与分类实时过滤行；默认资源页。
+- **关键入口**：社区页左侧「资源 / 排行榜」渠道栏；资源页顶部有**搜索框 + 分类按钮（全部 / 官方 / 社区）**，搜索词与分类实时过滤行；网盘分类入口已移除（旧网盘链接不再在资源页展示）；默认资源页。
 - **上下游 / 数据流**：官方清单 + 社区清单（GitHub releases 镜像同步到 `mod/community/`）+ 网盘备用清单 → 合并去重（官方优先）→ 搜索/分类过滤 → 资源列表；切到排行榜 → 隐藏资源内容区 → 显示 RankPanel。
 - **影响范围与铁律**：进排行榜时资源页要**真隐藏**（不是被榜单底板盖住），但左侧渠道栏保留；切回资源页恢复列表。老 bundle 没有社区面板时整类静默停用；mod 描述自动换行显示。
 
@@ -296,6 +322,12 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 | 切公共/私有存储 | 设置页「存储」→ MGCStorage.ActiveRoot → 所有数据目录 | 重启生效；不自动搬运；HotUpdate 永远私有 |
 | 排查启动异常 | 加载页四键 + 会话日志 + 问题复现报告 | 日志目录跟随当前数据根；离线模式只影响启动同步 |
 
+## 12. 工具箱与补丁包（客户端外部工具）
+
+- **MGCModpack 工具箱（安卓 APK，1.3）**：独立于游戏运行；读取 GitHub Releases 最新补丁 zip，与本机 1.9.2 原版 APK 合并并做 V1 签名，输出可安装 APK；还负责本地地图/Mod 开关与导入、云端链接下载、设备信息、GitHub Pages 连通性与自更新。详见 [13 · MGCModpack 工具箱](13-MGCModpack工具箱.md)。
+- **补丁 zip**：GitHub Releases 只发 `MGCModpack<短版本>.zip`（相对 1.9.2 原版的差异文件），不同版本构建号更新覆盖同一个 beta.6 Release；补丁源文件在仓库 `release-patch/<版本(构建号)>/`。详见 [06 · 发布机制简介](06-发布机制简介.md)。
+- **版权边界**：工具箱与补丁都不含游戏本体；1.9.2 原版 APK 需要玩家自行合法获取；禁止再分发合成后的 APK。详见 [00 · 安装与版权](00-安装与版权.md)。
+
 ## 11. 相关文档
 
 - [01 · 快速开始](01-快速开始.md)
@@ -305,3 +337,6 @@ MGCLoader（冻结层，随 APK） ──→ HotUpdate 文件与核心 DLL ─�
 - [09 · Mappack 地图包详解](09-Mappack详解.md)
 - [10 · Modpack mod 包详解](10-Modpack详解.md)
 - [06 · 发布机制简介](06-发布机制简介.md)（概念层，不含内部命令）
+- [12 · 语言包与本地化](12-语言包.md)
+- [13 · MGCModpack 工具箱](13-MGCModpack工具箱.md)
+- [00 · 安装方式、补丁包与版权说明](00-安装与版权.md)
