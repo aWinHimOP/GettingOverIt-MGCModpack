@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 869,
-  "generatedAt": "2026-12-22T00:41:18",
+  "rev": 870,
+  "generatedAt": "2026-12-22T00:56:32",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,10 +31,10 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(182)",
+      "release": "1.28.0-beta.6(183)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(182)",
-        "mod:MGCModpack": "1.2.30",
+        "loader:MGCModpack": "1.28.0-beta.6(183)",
+        "mod:MGCModpack": "1.2.31",
         "mod:GearNTMod": "1.0.3"
       }
     }
@@ -269,8 +269,15 @@
         {
           "version": "1.2.30",
           "file": "mod/official/versions/1.2.30/MGCModpack.modpack",
-          "sha256": "7cc23665720bdae3f2cca679e54cec4dc56f57a66f554f9f6e5b7e70a5848d98",
-          "size": 175203,
+          "sha256": "bb3caf6631277bd8197d8c6aa32520f346a9946bc4e5b227c76174bb600f8722",
+          "size": 178026,
+          "category": "official"
+        },
+        {
+          "version": "1.2.31",
+          "file": "mod/official/versions/1.2.31/MGCModpack.modpack",
+          "sha256": "bb3caf6631277bd8197d8c6aa32520f346a9946bc4e5b227c76174bb600f8722",
+          "size": 178026,
           "category": "official"
         }
       ],
@@ -317,8 +324,8 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.6(182)",
-          "file": "releases/1.28.0-beta.6(182)/dll/MGCModpack.dll",
+          "version": "1.28.0-beta.6(183)",
+          "file": "releases/1.28.0-beta.6(183)/dll/MGCModpack.dll",
           "sha256": "b8515508cb09975882e6fb72ba305a5560306f22446ddf62af64c52965c81fc7",
           "size": 936448
         },
@@ -416,12 +423,12 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.6(182)",
+      "id": "1.28.0-beta.6(183)",
       "version": "1.28.0-beta.6",
-      "build": 182,
-      "note": "自定义皮肤 3D 示例图 / 自定义背景渐变预览与 UGUI 编辑器；背景文件加载兼容 PC 模组包；修复原版背景还原；官方整合包 1.2.30",
-      "createdAt": "2026-12-22T00:39:30",
-      "totalSize": 5040975,
+      "build": 183,
+      "note": "背景编辑器独立可拖动 UGUI 窗口/新建背景文件/分段快捷按钮/场景重载立即应用；官方整合包 1.2.31",
+      "createdAt": "2026-12-22T00:56:12",
+      "totalSize": 5043798,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -480,8 +487,8 @@
         },
         {
           "path": "mod/MGCModpack.modpack",
-          "sha256": "7cc23665720bdae3f2cca679e54cec4dc56f57a66f554f9f6e5b7e70a5848d98",
-          "size": 175203
+          "sha256": "bb3caf6631277bd8197d8c6aa32520f346a9946bc4e5b227c76174bb600f8722",
+          "size": 178026
         },
         {
           "path": "picture/about-icon.png",
@@ -500,7 +507,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "b1af4ec2312a57ad187c103e41a06fd8a0e0f8bf31d0f2e452eda7bda5106330",
+          "sha256": "17d73bf527ea075f202d859b2917c9d08b26eb879615fd68794162fcffe1980b",
           "size": 2801
         }
       ]
