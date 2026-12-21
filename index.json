@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 878,
-  "generatedAt": "2026-12-22T02:55:36",
+  "rev": 879,
+  "generatedAt": "2026-12-22T03:22:43",
   "channels": {
     "stable": {
       "label": "正式",
@@ -398,8 +398,8 @@
       "name": "about-icon.png",
       "file": "picture/about-icon.png",
       "url": "https://awinhimop.github.io/GettingOverIt-MGCModpack/picture/about-icon.png",
-      "sha256": "d712c71eaf59e4881ceb198b0b023e69ce9c4ce02a121a9ad52fabc96f4f3bd3",
-      "size": 206250
+      "sha256": "b1970021b76682295843ed10238d2968d946cbcbca6fadb97ac94998000b561c",
+      "size": 970596
     },
     {
       "id": "picture:announcement-icon.png",
@@ -436,7 +436,7 @@
       "build": 187,
       "note": "MGCModpack icon refresh",
       "createdAt": "2026-12-22T02:49:25",
-      "totalSize": 5066129,
+      "totalSize": 5830480,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -500,8 +500,8 @@
         },
         {
           "path": "picture/about-icon.png",
-          "sha256": "d712c71eaf59e4881ceb198b0b023e69ce9c4ce02a121a9ad52fabc96f4f3bd3",
-          "size": 206250
+          "sha256": "b1970021b76682295843ed10238d2968d946cbcbca6fadb97ac94998000b561c",
+          "size": 970596
         },
         {
           "path": "picture/announcement-icon.png",
@@ -515,8 +515,8 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "e2cde57d140167a9e7c26b60ead5f4e9dde8f1978f6ce4c20e411199fc3d1a78",
-          "size": 2796
+          "sha256": "3060b841c17efa1fcb1d7fc614dd6e29d1bf14e8e724abae026453f646849d83",
+          "size": 2801
         }
       ]
     }

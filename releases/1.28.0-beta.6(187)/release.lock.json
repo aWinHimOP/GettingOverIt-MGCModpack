@@ -1,11 +1,11 @@
 {
   "version": "1.28.0-beta.6",
   "build": 187,
-  "createdAt": "2026-12-22 02:49:33",
+  "createdAt": "2026-12-22 03:21:45",
   "generatedBy": "mgcpush (lock v1)",
   "components": {
     "loader": "1.28.0-beta.6",
-    "mod": "?",
+    "mod": "1.2.33",
     "map": "?",
     "bundles": "5"
   },
@@ -72,8 +72,8 @@
     },
     {
       "path": "picture/about-icon.png",
-      "size": 206250,
-      "sha256": "d712c71eaf59e4881ceb198b0b023e69ce9c4ce02a121a9ad52fabc96f4f3bd3"
+      "size": 970596,
+      "sha256": "b1970021b76682295843ed10238d2968d946cbcbca6fadb97ac94998000b561c"
     },
     {
       "path": "picture/announcement-icon.png",
@@ -86,5 +86,5 @@
       "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c"
     }
   ],
-  "digest": "2dad55a4758e6158b6f571be551aecbf9b12379a8ee1adb7c56fcaec06461dad"
+  "digest": "afae9d2a77dfcf2016be250193f61e424b711fb9a0064b25d91dbcb36d6338c3"
 }
