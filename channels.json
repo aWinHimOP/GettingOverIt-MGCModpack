@@ -27,10 +27,10 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(181)",
+      "release": "1.28.0-beta.6(182)",
       "pin": {
         "loader:MGCModpack": "1.28.0-beta.6",
-        "mod:MGCModpack": "1.2.29"
+        "mod:MGCModpack": "1.2.30"
       }
     }
   }

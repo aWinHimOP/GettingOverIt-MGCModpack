@@ -13,14 +13,14 @@
 
 | 项 | 当前值 |
 |---|---|
-| 最新发布 | `1.28.0-beta.6(181)`（stable = test） |
+| 最新发布 | `1.28.0-beta.6(182)`（stable = test） |
 | 核心 DLL | `MGCModpack.dll` sha256 `5b48bfdc3bd0...`，936448 B（含 B50 长图、RKS v3 时间差值分） |
 | 核心语言包 | `assets/Language/en-US.language`，1212 条 / 26445 B（只含 MGC 自身文案，原生语言中文 `zh-CN`，无 `zh-CN.language`） |
 | 官方整合包 | `MGCModpack.modpack` 1.2.29（自带 `assets/Language/en-US.language` 526 条，含蛛丝发射器 1.0.3 等官方 mod） |
 | 变速齿轮 | `GearNTMod.modpack` 1.0.3（自带 7 条英文语言包） |
 | 工具箱 | MGCModpack 工具箱 1.3（versionCode 10） |
 | GitHub Releases | 同一 `1.28.0-beta.6` 只保留一个 Release，构建号更新时覆盖标签/正文/补丁 zip（资产 `MGCModpack1.28.0-beta.6.zip`） |
-| 补丁源目录 | `release-patch/1.28.0-beta.6(181)/`（相对 1.9.2 原版的差异文件） |
+| 补丁源目录 | `release-patch/1.28.0-beta.6(182)/`（相对 1.9.2 原版的差异文件） |
 
 ---
 
@@ -138,7 +138,7 @@
 - **API 真实性**：02/03 的签名来自实际 DLL 反射导出，不是手写猜测；提取工具与原始输出在私有仓，不在本文范围。语言包相关新增 API 以 [12 §4](12-语言包.md#4-核心-api-参考mgcserviceslocalization) 为准。
 - **包格式真实性**：09/10 的目录、字段、状态键和加载流程来自当前源码；`manifest.json` 中运行时不读取的字段会明确标注。
 - **AB 真实性**：05 的资源清单来自本仓库 `bundle/` 目录和 `index.json`，包可直接下载解包核对。
-- **版本**：本文跟随站点最新发布（当前 2026-12-21 `1.28.0-beta.6(181)`）；API 有变更时以 DLL 实际签名为准。
+- **版本**：本文跟随站点最新发布（当前 2026-12-22 `1.28.0-beta.6(182)`）；API 有变更时以 DLL 实际签名为准。
 - **版权**：本项目为非官方玩家作品，不包含游戏本体；游戏程序与资源版权归原作者及发行方所有；必须拥有正版游戏；禁止商业用途。完整声明见 [00](00-安装与版权.md) 与站点 `disclaimer.html`。
 - **命名**：`MGC.*` 是框架命名空间；`GOI.GameAPI.*` 是游戏侧插桩桥；`I2.*` / `FogVolume*` / `FxPro*` 等第三方类型不在覆盖范围。
 
