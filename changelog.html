@@ -23,11 +23,12 @@
 
 <header class="hero"><div class="wrap">
   <h1>更新<em>日志</em></h1>
-  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(187)。</p>
+  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(188)。</p>
 </div></header>
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-188">1.28.0-beta.6(188)<span>正式频道 · 2026-12-23 · 海报改为进游戏后后台下载（UGUI 左侧空白圆形进度环），loader 不再等待海报同步；替换新版主面板海报</span></a>
     <a href="#v1280-beta6-187">1.28.0-beta.6(187)<span>正式频道 · 2026-12-22 · MGCModpack 图标换用高清新版（启动图标最高 1024×1024 / 关于页图标同步更新）</span></a>
     <a href="#v1280-beta6-186">1.28.0-beta.6(186)<span>正式频道 · 2026-12-22 · 自定义皮肤示例图改用独立预览光照（主光+补光+固定环境光/关雾），不随地图天空变化</span></a>
     <a href="#v1280-beta6-182">1.28.0-beta.6(182)<span>正式频道 · 2026-12-22 · 自定义皮肤 3D 示例图 / 自定义背景渐变预览与 UGUI 编辑器；背景文件加载兼容 PC 模组包并修复原版还原</span></a>
@@ -86,6 +87,17 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-188"><div class="wrap">
+    <h2>1.28.0-beta.6(188) <span class="badge">正式频道 · 2026-12-23</span></h2>
+    <p class="lead">主面板海报改为进入游戏后后台按需更新，不再让加载页等待海报下载；左侧空白区显示圆形下载进度环。</p>
+    <ul>
+      <li><b>加载页提速</b>：<code>config/loader.json</code> 的同步跳过名单加入 <code>picture/panel-placeholder.png</code>，MGCLoader 启动同步不再下载 4MB 主海报；其它图片（关于页图标、公告图标、顶栏图标）保持原同步方式；</li>
+      <li><b>游戏内后台更新</b>：<code>HomePanelManager</code> 先立即显示本地已有海报（没有则显示内置离线海报），再按 <code>index.json</code> 素材的 sha256 / 大小校验本地文件；不一致或缺失时在后台下载新海报；</li>
+      <li><b>低开销</b>：下载用 <code>DownloadHandlerFile</code> 边收边写盘，进度每 0.2 秒轮询一次且仅在整数百分比变化时刷新界面；文件 sha256 校验放在后台线程；完成后原子替换 <code>HotUpdate/picture/</code> 文件并换上新海报；</li>
+      <li><b>UGUI 进度环</b>：主页面板左侧空白区新增圆形下载进度环（圆环填充 + 居中百分比），下载完成或失败自动隐藏；</li>
+      <li><b>海报图</b>：主面板海报 <code>panel-placeholder.png</code> 同步替换为新版（3280×1456）；核心 DLL sha256 <code>db3edd4c91a0...</code>；官方整合包 1.2.33 与蛛丝发射器 1.0.3 保持不变。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-187"><div class="wrap">
     <h2>1.28.0-beta.6(187) <span class="badge">正式频道 · 2026-12-22</span></h2>
     <p class="lead">MGCModpack 图标换用高清新版。</p>
