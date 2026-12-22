@@ -1,7 +1,7 @@
 {
   "version": "1.28.0-beta.6",
   "build": 187,
-  "createdAt": "2026-12-22 03:21:45",
+  "createdAt": "2026-12-23 00:10:56",
   "generatedBy": "mgcpush (lock v1)",
   "components": {
     "loader": "1.28.0-beta.6",
@@ -82,9 +82,9 @@
     },
     {
       "path": "picture/panel-placeholder.png",
-      "size": 2411285,
-      "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c"
+      "size": 3197672,
+      "sha256": "b3d8a5dc7e4b4bf6c08475f576cf0c8de0633e69d76b246eb7a2de499e414134"
     }
   ],
-  "digest": "afae9d2a77dfcf2016be250193f61e424b711fb9a0064b25d91dbcb36d6338c3"
+  "digest": "25e05d68a699b1d3f9012072463d42f58aea151d7d367062026e9c3c1892b3ef"
 }

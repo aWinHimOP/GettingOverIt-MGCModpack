@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 881,
-  "generatedAt": "2026-12-22T03:30:52",
+  "rev": 883,
+  "generatedAt": "2026-12-23T00:12:16",
   "channels": {
     "stable": {
       "label": "正式",
@@ -416,8 +416,8 @@
       "name": "panel-placeholder.png",
       "file": "picture/panel-placeholder.png",
       "url": "https://awinhimop.github.io/GettingOverIt-MGCModpack/picture/panel-placeholder.png",
-      "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c",
-      "size": 2411285
+      "sha256": "b3d8a5dc7e4b4bf6c08475f576cf0c8de0633e69d76b246eb7a2de499e414134",
+      "size": 3197672
     },
     {
       "id": "picture:screenshot-ingame.png",
@@ -436,7 +436,7 @@
       "build": 187,
       "note": "MGCModpack icon refresh",
       "createdAt": "2026-12-22T02:49:25",
-      "totalSize": 5830480,
+      "totalSize": 6616867,
       "files": [
         {
           "path": "bundles/ui_fpspanel.unity3d",
@@ -510,12 +510,12 @@
         },
         {
           "path": "picture/panel-placeholder.png",
-          "sha256": "14599cb985e7447dacf80de0b610d1e7ddaa91a5d5d14daf7824089d60c2357c",
-          "size": 2411285
+          "sha256": "b3d8a5dc7e4b4bf6c08475f576cf0c8de0633e69d76b246eb7a2de499e414134",
+          "size": 3197672
         },
         {
           "path": "release.lock.json",
-          "sha256": "3060b841c17efa1fcb1d7fc614dd6e29d1bf14e8e724abae026453f646849d83",
+          "sha256": "e2224b2e18ae0b27be43968b657c2e8ae7d4dec30c77bbff6d6d89c5f41e5065",
           "size": 2801
         }
       ]
