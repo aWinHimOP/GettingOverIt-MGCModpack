@@ -23,11 +23,12 @@
 
 <header class="hero"><div class="wrap">
   <h1>更新<em>日志</em></h1>
-  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(190)。</p>
+  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(191)。</p>
 </div></header>
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-191">1.28.0-beta.6(191)<span>正式频道 · 2026-12-23 · 保留调试页「跳到通关页」按键（所有频道可用，只做场景跳转，不附带其它调试逻辑）</span></a>
     <a href="#v1280-beta6-190">1.28.0-beta.6(190)<span>正式频道 · 2026-12-23 · 调试面板「跳到通关页」仅测试频道显示并修复切场景时间流速；关于页更新动态增加缓存与本地清单兜底</span></a>
     <a href="#v1280-beta6-189">1.28.0-beta.6(189)<span>正式频道 · 2026-12-23 · 通关页左上角文字 / 右上角玩家信息 / 右下角分段计时器按屏幕分辨率自适应缩放，修复低分辨率下过大的问题</span></a>
     <a href="#v1280-beta6-188">1.28.0-beta.6(188)<span>正式频道 · 2026-12-23 · 海报改为进游戏后后台下载（UGUI 左侧空白圆形进度环），loader 不再等待海报同步；替换新版主面板海报</span></a>
@@ -89,6 +90,15 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-191"><div class="wrap">
+    <h2>1.28.0-beta.6(191) <span class="badge">正式频道 · 2026-12-23</span></h2>
+    <p class="lead">保留调试页「跳到通关页」按键，所有频道可用；该按键只做场景跳转，不附带其它调试逻辑。</p>
+    <ul>
+      <li><b>跳到通关页</b>：不再按频道隐藏；点击只切换场景到 <code>Reward Loader Mobile</code>（切前恢复 <code>Time.timeScale=1</code> 与光标，避免暂停状态卡住），不启动自测流程、不携带其它调试工具；</li>
+      <li><b>关于页更新动态</b>：保留缓存/本地清单兜底修复，打开即显示，不再因接口失败或慢网空白；</li>
+      <li>核心 DLL sha256 <code>0bc676bf5961...</code>；官方整合包 1.2.33 与蛛丝发射器 1.0.3 保持不变。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-190"><div class="wrap">
     <h2>1.28.0-beta.6(190) <span class="badge">正式频道 · 2026-12-23</span></h2>
     <p class="lead">收起正式频道的调试跳转入口；关于页「更新动态」不再因接口失败或慢网空白。</p>

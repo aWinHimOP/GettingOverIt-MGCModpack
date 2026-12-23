@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 891,
-  "generatedAt": "2026-12-23T19:37:46",
+  "rev": 892,
+  "generatedAt": "2026-12-23T19:52:09",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,9 +31,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(190)",
+      "release": "1.28.0-beta.6(191)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(190)",
+        "loader:MGCModpack": "1.28.0-beta.6(191)",
         "mod:MGCModpack": "1.2.33",
         "mod:GearNTMod": "1.0.3"
       }
@@ -338,9 +338,9 @@
       "name": "MGCModpack",
       "versions": [
         {
-          "version": "1.28.0-beta.6(190)",
-          "file": "releases/1.28.0-beta.6(190)/dll/MGCModpack.dll",
-          "sha256": "b22bb6f79e6a673d177d002c3b1e3a4fe260f3ddf8191f6af59db7faa5de79a5",
+          "version": "1.28.0-beta.6(191)",
+          "file": "releases/1.28.0-beta.6(191)/dll/MGCModpack.dll",
+          "sha256": "0bc676bf5961e0d50a135c1d24fcba5af052d84f91bee0c303a0aa18bbe6adb3",
           "size": 944640
         },
         {
@@ -437,11 +437,11 @@
   ],
   "releases": [
     {
-      "id": "1.28.0-beta.6(190)",
+      "id": "1.28.0-beta.6(191)",
       "version": "1.28.0-beta.6",
-      "build": 190,
-      "note": "hide debug jump on stable; about updates fallback cache",
-      "createdAt": "2026-12-23T19:37:05",
+      "build": 191,
+      "note": "keep jump to reward button; jump only",
+      "createdAt": "2026-12-23T19:51:32",
       "totalSize": 7606473,
       "files": [
         {
@@ -491,7 +491,7 @@
         },
         {
           "path": "dll/MGCModpack.dll",
-          "sha256": "b22bb6f79e6a673d177d002c3b1e3a4fe260f3ddf8191f6af59db7faa5de79a5",
+          "sha256": "0bc676bf5961e0d50a135c1d24fcba5af052d84f91bee0c303a0aa18bbe6adb3",
           "size": 944640
         },
         {
@@ -521,7 +521,7 @@
         },
         {
           "path": "release.lock.json",
-          "sha256": "f323d8a9274a0ba7b0ecc35bd1c06974a9fbafd65789c44d35477b3087e20658",
+          "sha256": "036f7e1689cf54e353fa9f8a398070381e6b7acd636a37aa2d145a37d600851d",
           "size": 2796
         }
       ]
