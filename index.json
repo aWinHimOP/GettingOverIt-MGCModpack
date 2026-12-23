@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "rev": 890,
-  "generatedAt": "2026-12-23T19:29:48",
+  "rev": 891,
+  "generatedAt": "2026-12-23T19:37:46",
   "channels": {
     "stable": {
       "label": "正式",
@@ -31,9 +31,9 @@
           "deviceModel:xiaomi mi note 3"
         ]
       },
-      "release": "1.28.0-beta.6(189)",
+      "release": "1.28.0-beta.6(190)",
       "pin": {
-        "loader:MGCModpack": "1.28.0-beta.6(189)",
+        "loader:MGCModpack": "1.28.0-beta.6(190)",
         "mod:MGCModpack": "1.2.33",
         "mod:GearNTMod": "1.0.3"
       }
@@ -338,6 +338,12 @@
       "name": "MGCModpack",
       "versions": [
         {
+          "version": "1.28.0-beta.6(190)",
+          "file": "releases/1.28.0-beta.6(190)/dll/MGCModpack.dll",
+          "sha256": "b22bb6f79e6a673d177d002c3b1e3a4fe260f3ddf8191f6af59db7faa5de79a5",
+          "size": 944640
+        },
+        {
           "version": "1.28.0-beta.6(189)",
           "file": "releases/1.28.0-beta.6(189)/dll/MGCModpack.dll",
           "sha256": "f8b9ac32e8bcf96d80bbd5e59929e1323d6add43bbaec518e3206ae5ee3c0ae0",
@@ -430,6 +436,96 @@
     }
   ],
   "releases": [
+    {
+      "id": "1.28.0-beta.6(190)",
+      "version": "1.28.0-beta.6",
+      "build": 190,
+      "note": "hide debug jump on stable; about updates fallback cache",
+      "createdAt": "2026-12-23T19:37:05",
+      "totalSize": 7606473,
+      "files": [
+        {
+          "path": "bundles/ui_fpspanel.unity3d",
+          "sha256": "9f7ddf0b3411a33b74e844fa9f0cd6db2a19bd41893ec8b223a0585cecfb77f2",
+          "size": 17595
+        },
+        {
+          "path": "bundles/ui_mainmenu.unity3d",
+          "sha256": "868a9c1f0c6d5844fee8a6633cf72bd67b130e851b93778f6ec33e732b82f039",
+          "size": 1244028
+        },
+        {
+          "path": "bundles/ui_pause.unity3d",
+          "sha256": "a9b8db2e8482e65a090ff60c192c964c12e2b80ff41514cfb1d25aacae8d17a0",
+          "size": 10658
+        },
+        {
+          "path": "bundles/ui_splitstimer.unity3d",
+          "sha256": "99aa2942a1bdece16683a9c9ad3a7afae578e65764a11655e8c3d819cb2f4df8",
+          "size": 7263
+        },
+        {
+          "path": "bundles/ui_uicontrols.unity3d",
+          "sha256": "21504fb640c443cc28c099c4e1c6c3aac5b0f8d9c47ff6953a3ca76b31c2af36",
+          "size": 18966
+        },
+        {
+          "path": "config/announcements.json",
+          "sha256": "d99f9fd2d3310a2a0b4927dcff6e9a9a7c004c20a81fb34cbe5f6bb928d52548",
+          "size": 3283
+        },
+        {
+          "path": "config/config.json",
+          "sha256": "71848381e33acfb6cd6a8a3b2859950ea3982dfa3b179241484078c0e44ea762",
+          "size": 674
+        },
+        {
+          "path": "config/mainpanel.json",
+          "sha256": "9d0240e0d2a8d507e522641615f16871baca99fe8cd5840b724cf20ba3edb614",
+          "size": 117
+        },
+        {
+          "path": "config/rks.json",
+          "sha256": "b5cbeea25a3930afc252a851c102fe826a1d4aba85b45f94eaf50f4c90f1b44b",
+          "size": 313
+        },
+        {
+          "path": "dll/MGCModpack.dll",
+          "sha256": "b22bb6f79e6a673d177d002c3b1e3a4fe260f3ddf8191f6af59db7faa5de79a5",
+          "size": 944640
+        },
+        {
+          "path": "language/en-US.language",
+          "sha256": "b85aed7cea515a53d174721a7bf17094e942cc579d52e98b8f887299a688f1a8",
+          "size": 26445
+        },
+        {
+          "path": "mod/MGCModpack.modpack",
+          "sha256": "678da209df95fa54999f2b3ead9511d921e700c7b6819ec7a8a6a6cee3280f00",
+          "size": 179525
+        },
+        {
+          "path": "picture/about-icon.png",
+          "sha256": "b1970021b76682295843ed10238d2968d946cbcbca6fadb97ac94998000b561c",
+          "size": 970596
+        },
+        {
+          "path": "picture/announcement-icon.png",
+          "sha256": "84e306c160ea1833f967b2c01d2a5a81951ab5f9340808bc84d61ece2939cbb5",
+          "size": 483
+        },
+        {
+          "path": "picture/panel-placeholder.png",
+          "sha256": "94967ac5ff72058d2189588b348f0b225f7c483e0f6535ae8b362f8eb3a72d8b",
+          "size": 4179091
+        },
+        {
+          "path": "release.lock.json",
+          "sha256": "f323d8a9274a0ba7b0ecc35bd1c06974a9fbafd65789c44d35477b3087e20658",
+          "size": 2796
+        }
+      ]
+    },
     {
       "id": "1.28.0-beta.6(189)",
       "version": "1.28.0-beta.6",

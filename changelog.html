@@ -23,11 +23,12 @@
 
 <header class="hero"><div class="wrap">
   <h1>更新<em>日志</em></h1>
-  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(189)。</p>
+  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(190)。</p>
 </div></header>
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-190">1.28.0-beta.6(190)<span>正式频道 · 2026-12-23 · 调试面板「跳到通关页」仅测试频道显示并修复切场景时间流速；关于页更新动态增加缓存与本地清单兜底</span></a>
     <a href="#v1280-beta6-189">1.28.0-beta.6(189)<span>正式频道 · 2026-12-23 · 通关页左上角文字 / 右上角玩家信息 / 右下角分段计时器按屏幕分辨率自适应缩放，修复低分辨率下过大的问题</span></a>
     <a href="#v1280-beta6-188">1.28.0-beta.6(188)<span>正式频道 · 2026-12-23 · 海报改为进游戏后后台下载（UGUI 左侧空白圆形进度环），loader 不再等待海报同步；替换新版主面板海报</span></a>
     <a href="#v1280-beta6-187">1.28.0-beta.6(187)<span>正式频道 · 2026-12-22 · MGCModpack 图标换用高清新版（启动图标最高 1024×1024 / 关于页图标同步更新）</span></a>
@@ -88,6 +89,15 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-190"><div class="wrap">
+    <h2>1.28.0-beta.6(190) <span class="badge">正式频道 · 2026-12-23</span></h2>
+    <p class="lead">收起正式频道的调试跳转入口；关于页「更新动态」不再因接口失败或慢网空白。</p>
+    <ul>
+      <li><b>调试面板</b>：测试入口「跳到通关页」仅测试频道显示，正式频道隐藏；跳转前强制恢复 <code>Time.timeScale = 1</code> 并解锁光标，避免从暂停菜单跳转时通关页渐变/按钮被暂停时间卡住；已在通关页时不再重复加载；</li>
+      <li><b>关于页更新动态</b>：打开关于页时先用上次成功缓存（PlayerPrefs）立刻填入；没有缓存时按本地 <code>index.json</code> 的 releases 按时间倒序取 5 条兜底，再不行用当前版本号；GitHub API 成功时覆盖并写回缓存；失败/限流/慢网时保留兜底文本，不再空白；</li>
+      <li>核心 DLL sha256 <code>b22bb6f79e6a...</code>；官方整合包 1.2.33 与蛛丝发射器 1.0.3 保持不变。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-189"><div class="wrap">
     <h2>1.28.0-beta.6(189) <span class="badge">正式频道 · 2026-12-23</span></h2>
     <p class="lead">通关页的左上角文字、右上角玩家信息和右下角分段计时器改为随屏幕分辨率等比缩放，低分辨率下不再大得离谱。</p>

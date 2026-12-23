@@ -1,0 +1,7 @@
+{
+  "version": "1.28.0-beta.6",
+  "build": 190,
+  "note": "hide debug jump on stable; about updates fallback cache",
+  "createdAt": "2026-12-23T19:37:05",
+  "from": "1.28.0-beta.6(189)"
+}
