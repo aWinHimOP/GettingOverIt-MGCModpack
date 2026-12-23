@@ -23,11 +23,12 @@
 
 <header class="hero"><div class="wrap">
   <h1>更新<em>日志</em></h1>
-  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(188)。</p>
+  <p class="sub">每个版本改了什么、为什么改。最新正式版：1.28.0-beta.6(189)。</p>
 </div></header>
 
 <section class="noline"><div class="wrap">
   <div class="toc">
+    <a href="#v1280-beta6-189">1.28.0-beta.6(189)<span>正式频道 · 2026-12-23 · 通关页左上角文字 / 右上角玩家信息 / 右下角分段计时器按屏幕分辨率自适应缩放，修复低分辨率下过大的问题</span></a>
     <a href="#v1280-beta6-188">1.28.0-beta.6(188)<span>正式频道 · 2026-12-23 · 海报改为进游戏后后台下载（UGUI 左侧空白圆形进度环），loader 不再等待海报同步；替换新版主面板海报</span></a>
     <a href="#v1280-beta6-187">1.28.0-beta.6(187)<span>正式频道 · 2026-12-22 · MGCModpack 图标换用高清新版（启动图标最高 1024×1024 / 关于页图标同步更新）</span></a>
     <a href="#v1280-beta6-186">1.28.0-beta.6(186)<span>正式频道 · 2026-12-22 · 自定义皮肤示例图改用独立预览光照（主光+补光+固定环境光/关雾），不随地图天空变化</span></a>
@@ -87,6 +88,17 @@
   </div>
 </div></section>
 
+<section id="v1280-beta6-189"><div class="wrap">
+    <h2>1.28.0-beta.6(189) <span class="badge">正式频道 · 2026-12-23</span></h2>
+    <p class="lead">通关页的左上角文字、右上角玩家信息和右下角分段计时器改为随屏幕分辨率等比缩放，低分辨率下不再大得离谱。</p>
+    <ul>
+      <li><b>统一基准</b>：以 1920×1080 为设计基准，物理缩放系数 = <code>min(屏幕宽/1920, 屏幕高/1080)</code>，再除以当前 Canvas 的 <code>scaleFactor</code> 抵消画布自带缩放；1080p 下保持原样，640×400 这类低分辨率下缩到约 1/3；</li>
+      <li><b>左上角文字</b>：<code>RewardBadge</code> 的整块文本按系数缩放，边距 60 同步缩放；</li>
+      <li><b>右上角玩家信息</b>：<code>UserInfoPanelView</code> 的副本面板按系数缩放，右上角边距 60 同步缩放，并在通关页每帧检查分辨率变化；</li>
+      <li><b>右下角分段计时器</b>：<code>SplitsTimerView</code> 通关页那份不再固定物理像素，改为与屏幕分辨率等比缩放，24 边距同步缩放；游戏内计时器行为不变；</li>
+      <li>核心 DLL sha256 <code>f8b9ac32e8bc...</code>；官方整合包 1.2.33 与蛛丝发射器 1.0.3 保持不变。</li>
+    </ul>
+  </div></section>
 <section id="v1280-beta6-188"><div class="wrap">
     <h2>1.28.0-beta.6(188) <span class="badge">正式频道 · 2026-12-23</span></h2>
     <p class="lead">主面板海报改为进入游戏后后台按需更新，不再让加载页等待海报下载；左侧空白区显示圆形下载进度环。</p>
